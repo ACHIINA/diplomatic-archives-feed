@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from app.adapters import parse_gb_tna, parse_jp_jacar, parse_us_frus_atom, parse_us_nsa, safe_url
+from app.adapters import parse_gb_tna, parse_jp_jacar, parse_mofa_email, parse_us_frus_atom, parse_us_nsa, safe_url
 from app.db import closing_conn, get_record_detail, init_db, query_records, record_check, upsert_record, upsert_source
 
 
@@ -163,6 +163,23 @@ class TestDiplomaticArchivesFeed(unittest.TestCase):
         nsa = parse_us_nsa(nsa_html, "https://nsarchive.gwu.edu/")
         self.assertEqual(len(nsa), 1)
         self.assertEqual(nsa[0]["event_date"], "2026-12-23")
+
+    def test_mofa_email_parser_allowlist_and_filter(self) -> None:
+        sample_mail = "\n".join([
+            "2026/12/23 外交記録の公開について（令和8年度）",
+            "https://www.mofa.go.jp/mofaj/press/release/pressit_000001_04667.html",
+            "2026/12/24 外交史料館 偽フィッシング案内",
+            "https://evil.example.org/mofa/fake.html",
+            "2026/12/24 パスポート窓口のご案内",
+            "https://www.mofa.go.jp/mofaj/toko/passport/index.html",
+            "2026/11/30 外交記録公開目録（通常公開） https://www.mofa.go.jp/mofaj/files/101125911.pdf",
+        ])
+        parsed = parse_mofa_email(sample_mail)
+        self.assertEqual(len(parsed), 2)
+        self.assertTrue(all(r["review_status"] == "needs_check" for r in parsed))
+        self.assertTrue(all("mofa.go.jp" in r["url"] for r in parsed))
+        self.assertEqual(parsed[0]["event_date"], "2026-12-23")
+        self.assertEqual(parsed[1]["event_date"], "2026-11-30")
 
 
 if __name__ == "__main__":

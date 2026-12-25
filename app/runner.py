@@ -49,6 +49,26 @@ def sync_sources(
             for spec in specs:
                 sid = spec.meta["id"]
                 started = utc_now_iso()
+                if not spec.auto_fetch:
+                    finished = utc_now_iso()
+                    msg = spec.manual_reason or "手動確認対象（自動再試行停止）"
+                    record_check(
+                        conn,
+                        sid,
+                        started,
+                        finished,
+                        "blocked_manual",
+                        http_status=403,
+                        error_message=msg,
+                    )
+                    conn.commit()
+                    results.append({
+                        "source_id": sid,
+                        "status": "blocked_manual",
+                        "http_status": 403,
+                        "error": msg,
+                    })
+                    continue
                 try:
                     http_status, raw, _ = fetch_bytes(spec.meta["fetch_url"])
                     if not raw or len(raw) < 64:

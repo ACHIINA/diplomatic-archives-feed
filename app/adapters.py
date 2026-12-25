@@ -45,6 +45,8 @@ class SourceSpec:
     meta: dict[str, Any]
     parser: Callable[[bytes, str], list[dict[str, Any]]]
     encoding: str = "utf-8"
+    auto_fetch: bool = True
+    manual_reason: str = ""
 
 
 def strip_tags(raw_html: str) -> str:
@@ -462,6 +464,73 @@ def parse_jp_mofa(raw: bytes, base_url: str) -> list[dict[str, Any]]:
     return items
 
 
+def _is_allowed_mofa_url(url: str) -> bool:
+    m = re.match(r"^https?://([a-z0-9.-]+)(?:/|$)", url.strip(), re.I)
+    if not m:
+        return False
+    host = m.group(1).lower()
+    return host == "mofa.go.jp" or host.endswith(".mofa.go.jp")
+
+
+MOFA_EMAIL_KEYWORDS = (
+    "外交記録",
+    "外交史料館",
+    "外交記録公開目録",
+    "日本外交文書",
+    "所蔵史料",
+    "戦後外交記録",
+)
+
+
+def parse_mofa_email(body: str, default_date: str | None = None) -> list[dict[str, Any]]:
+    """Parse Japan MOFA official daily email digest into candidate records.
+
+    Only URLs on mofa.go.jp (or subdomains) are accepted; all records start as
+    `needs_check` so a human verifies against the official catalogue before publishing.
+    (Email registration / IMAP ingestion is NOT enabled until explicitly approved.)
+    """
+    lines = [ln.strip() for ln in body.splitlines() if ln.strip()]
+    items: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for i, line in enumerate(lines):
+        if not any(kw in line for kw in MOFA_EMAIL_KEYWORDS):
+            continue
+        url_match = re.search(r"https?://[^\s<>\"'）)]+", line)
+        url = url_match.group(0).rstrip(".,;:") if url_match else ""
+        if not url and i + 1 < len(lines):
+            nxt = re.search(r"https?://[^\s<>\"'）)]+", lines[i + 1])
+            if nxt:
+                url = nxt.group(0).rstrip(".,;:")
+        if not url or not _is_allowed_mofa_url(url) or url in seen:
+            continue
+        seen.add(url)
+        title = re.sub(r"https?://[^\s<>\"'）)]+", "", line).strip(" ・-　:：")
+        if len(title) < 4 and i > 0:
+            title = lines[i - 1].strip(" ・-　:：")
+        ev_date = parse_japanese_date(line) or default_date
+        origin_id = f"mofa-mail:{hashlib.sha256(url.encode('utf-8')).hexdigest()[:12]}"
+        items.append({
+            "source_id": "jp-mofa-archives",
+            "source_country": "JP",
+            "origin_id": origin_id,
+            "title_orig": title[:240],
+            "title_ja": title[:240],
+            "summary_ja": "外務省公式新着メール配信から抽出した候補。公式ページ照合後に確定してください。",
+            "url": url,
+            "subject_countries": _guess_countries_ja(title),
+            "topics": ["外務省外交史料館", "メール候補"],
+            "record_date": None,
+            "record_date_precision": "unknown",
+            "release_kind": "公開状態未確認",
+            "access_status": "公式発表・PDFリンク要手動確認",
+            "review_status": "needs_check",
+            "event_date": ev_date,
+            "event_date_precision": "day" if ev_date else "unknown",
+            "event_note": "外務省公式メール本文パーサーによる候補登録（未照合）",
+        })
+    return items
+
+
 def _guess_countries_en(text: str) -> list[str]:
     low = text.lower()
     out: list[str] = []
@@ -532,15 +601,17 @@ SOURCES: list[SourceSpec] = [
             "name_ja": "日本・外務省外交史料館",
             "name_orig": "Diplomatic Archives of the Ministry of Foreign Affairs of Japan",
             "country": "JP",
-            "official_url": "https://www.mofa.go.jp/mofaj/annai/honsho/shiryo/shozo/ikan.html",
+            "official_url": "https://www.mofa.go.jp/mofaj/annai/honsho/shiryo/",
             "fetch_url": "https://www.mofa.go.jp/mofaj/annai/honsho/shiryo/shozo/ikan.html",
-            "method": "HTML (自動取得制限あり)",
+            "method": "手動確認＋公式メール配信予定",
             "priority": "A",
-            "cadence": "日次/手動確認",
-            "coverage_note": "戦後外交記録公開目録・報道発表（2026-12-25実測でボットUAにHTTP 403。迂回せずエラー表示・手動確認前提）",
-            "terms_note": "2026-12-25 HTTP 403 Forbidden（WAF制限・迂回禁止）",
+            "cadence": "日次メール＋年6回通常公開確認",
+            "coverage_note": "2026-12-25実測でボットUAにHTTP 403。自動再試行は停止し、blocked/manual（手動確認＋公式メール解析下地）で運用。",
+            "terms_note": "2026-12-25 HTTP 403（迂回・再試行停止）。通常公開は年5〜6回傾向。",
         },
         parser=parse_jp_mofa,
+        auto_fetch=False,
+        manual_reason="HTTP 403（自動再試行停止）：公式新着メール配信＋外交史料館お知らせの手動補完へ切替",
     ),
     SourceSpec(
         meta={
@@ -633,12 +704,12 @@ MANUAL_SEED_RECORDS: list[dict[str, Any]] = [
         "source_id": "jp-mofa-archives",
         "source_country": "JP",
         "origin_id": "mofa:pressit_000001_04667",
-        "title_orig": "令和8年度 外交記録公開（1995年外交記録 14ファイル）",
-        "title_ja": "令和8年度 外交記録公開（1995年外交記録 14ファイル）",
-        "summary_ja": "外務省の戦後外交記録公開（2026-12-23報道発表）。自動取得がHTTP 403のため手動登録シード。個別目録・原文PDFは公式発表ページで確認。",
+        "title_orig": "FY2026 Special Release of Diplomatic Records (14 Files from 1995)",
+        "title_ja": "令和8年度 特別審査外交記録公開（1995年外交記録 14ファイル）",
+        "summary_ja": "外務省の年末特別公開（2026-12-23報道発表）。1995年村山・クリントン会談、訪中、震災国際支援など14冊。自動取得停止（403）のため手動登録シード。",
         "url": "https://www.mofa.go.jp/mofaj/press/release/pressit_000001_04667.html",
         "subject_countries": ["JP", "US", "CN"],
-        "topics": ["外務省外交史料館", "戦後外交記録", "手動確認"],
+        "topics": ["外務省外交史料館", "特別公開", "戦後外交記録", "手動確認"],
         "record_date": "1995",
         "record_date_precision": "year",
         "release_kind": "原本閲覧公開",
@@ -646,6 +717,25 @@ MANUAL_SEED_RECORDS: list[dict[str, Any]] = [
         "review_status": "needs_check",
         "event_date": "2026-12-23",
         "event_date_precision": "day",
-        "event_note": "2026-12-25 Dots調査ノート記載の公式URLをシード登録（WAF 403のため未自動取得）",
+        "event_note": "2026-12-23 特別審査14冊（手動シード登録・11/30通常公開と区別）",
+    },
+    {
+        "source_id": "jp-mofa-archives",
+        "source_country": "JP",
+        "origin_id": "mofa:files-101125911",
+        "title_orig": "MOFA Regular Release of Diplomatic Records (Nov 30, 2026 Summary PDF)",
+        "title_ja": "外務省 外交記録 通常公開（2026年11月30日・概要PDF）",
+        "summary_ja": "2026年11月30日の通常公開分。シアトルAPEC日中首脳/外相会談（2026-1041）、日米半導体（1109）、中国WTO/APEC（1112）、ウルグアイラウンド農業（1113）等の概要PDF。",
+        "url": "https://www.mofa.go.jp/mofaj/files/101125911.pdf",
+        "subject_countries": ["JP", "US", "CN"],
+        "topics": ["外務省外交史料館", "通常公開", "APEC", "通商", "手動確認"],
+        "record_date": "1993-1995",
+        "record_date_precision": "range",
+        "release_kind": "原本閲覧公開",
+        "access_status": "概要PDF・個票アクセス要手動確認",
+        "review_status": "needs_check",
+        "event_date": "2026-11-30",
+        "event_date_precision": "day",
+        "event_note": "2026-11-30 通常公開（12/23特別審査14冊と区別・Dots確認済み概要PDF）",
     },
 ]

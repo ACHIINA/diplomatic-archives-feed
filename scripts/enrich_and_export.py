@@ -64,12 +64,20 @@ ENRICHMENT: dict[str, dict[str, str]] = {
     },
     # --- JP ---
     "mofa:pressit_000001_04667": {
-        "about_ja": "1995年外交記録14冊の公開",
-        "about_en": "1995 Japan diplomatic files (14)",
-        "title_ja": "令和8年度 外交記録公開（1995年外交記録 14ファイル）",
-        "title_orig_clean": "FY2026 Release of Diplomatic Records (14 Files from 1995)",
-        "summary_ja": "外務省の戦後外交記録公開（2026-12-23報道発表）。村山政権期の外交記録14ファイル。自動取得がHTTP 403のため手動登録（公式ページ確認用）。",
-        "summary_en": "Japan MOFA press release (Dec 23, 2026) opening 14 diplomatic record files from 1995. Manually seeded because automated fetch receives HTTP 403.",
+        "about_ja": "特別審査・1995年外交記録14冊",
+        "about_en": "Special release: 1995 files (14)",
+        "title_ja": "令和8年度 特別審査外交記録公開（1995年外交記録 14ファイル）",
+        "title_orig_clean": "FY2026 Special Release of Diplomatic Records (14 Files from 1995)",
+        "summary_ja": "外務省の年末特別公開（2026-12-23報道発表）。1995年村山・クリントン会談、訪中、震災国際支援など14冊。403のため手動登録（11/30通常公開と区別）。",
+        "summary_en": "Japan MOFA year-end special release (Dec 23, 2026) opening 14 diplomatic files from 1995. Manually seeded (auto-fetch paused on HTTP 403).",
+    },
+    "mofa:files-101125911": {
+        "about_ja": "通常公開・APEC/半導体/WTO等",
+        "about_en": "Regular release: APEC, chips, WTO",
+        "title_ja": "外務省 外交記録 通常公開（2026年11月30日・概要PDF）",
+        "title_orig_clean": "MOFA Regular Release of Diplomatic Records (Nov 30, 2026 Summary PDF)",
+        "summary_ja": "2026年11月30日の通常公開分。シアトルAPEC日中首脳/外相会談（2026-1041）、日米半導体（1109）、中国WTO/APEC（1112）、ウルグアイラウンド農業（1113）等。12/23特別公開とは別区分。",
+        "summary_en": "Nov 30, 2026 regular release summary PDF covering Seattle APEC talks (2026-1041), US-Japan semiconductors (1109), China WTO/APEC (1112), and Uruguay Round agriculture (1113).",
     },
     "jacar-news:2767": {
         "about_ja": "JACARオンライン講座動画",
@@ -473,6 +481,7 @@ def export_dist(db_path: Path = DEFAULT_DB_PATH) -> None:
             "by_country": by_country,
             "ok_sources": sum(1 for s in sources if s["last_status"] == "ok"),
             "error_sources": sum(1 for s in sources if s["last_status"] == "error"),
+            "manual_sources": sum(1 for s in sources if s["last_status"] == "blocked_manual"),
             "exported_at": utc_now_iso(),
         }
 

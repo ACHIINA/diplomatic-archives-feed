@@ -56,13 +56,17 @@ const I18N = {
     sourcesNote: "自動取得に失敗した機関は前回成功データを保持したまま「エラー」と表示します。取得不能を「新着なし」として扱うことはありません。",
     checkHeading: "直近の巡回ログ",
     statusOk: "取得正常",
+    statusManual: "手動確認（自動再試行停止）",
     statusErr: "エラー（前回保持）",
     statusNever: "未実行",
     logOk: "成功",
+    logManual: "手動確認",
     logErr: "失敗",
     errBadgePrefix: "エラー ",
+    manualBadgePrefix: "手動 ",
     statRecords: "件 登録済",
     statOkSources: "正常稼働 ",
+    statManualSources: "手動確認 ",
     statErrSources: "取得エラー ",
     statInstSuffix: "機関",
     ledgerHeaders: ["公開日", "国", "タイトル / 何についてか / 原典ID", "機関", "種別", "状態"],
@@ -135,13 +139,17 @@ const I18N = {
     sourcesNote: "Failed sources preserve previously fetched records and are explicitly marked as errors rather than 'no updates'.",
     checkHeading: "Recent Crawl Logs",
     statusOk: "OK",
+    statusManual: "Manual (auto-fetch paused)",
     statusErr: "Error (kept previous)",
     statusNever: "Never run",
     logOk: "OK",
+    logManual: "Manual",
     logErr: "Error",
     errBadgePrefix: "Err ",
+    manualBadgePrefix: "Manual ",
     statRecords: " records",
     statOkSources: "OK: ",
+    statManualSources: "Manual: ",
     statErrSources: "Errors: ",
     statInstSuffix: "",
     ledgerHeaders: ["Date", "Country", "Title / Topic / Ref ID", "Institution", "Type", "Status"],
@@ -163,7 +171,7 @@ const I18N = {
         "全文オンライン（対象資料による）": "Online (varies by collection)",
         "全文オンライン（一部制限あり）": "Online (some restrictions)",
         "公開データセット／一部購読制限あり": "Dataset / partial subscription",
-        "公式発表・PDFリンク要手動確認": "Official notice (manual PDF check)",
+        "概要PDF・個票アクセス要手動確認": "Summary PDF (manual verification)",
       };
       return map[v] || v;
     },
@@ -359,7 +367,12 @@ function renderSummaryAndSources() {
   const errBadge = document.getElementById("tabErrorCount");
   if (s.error_sources > 0) {
     errBadge.hidden = false;
+    errBadge.className = "nav-count error";
     errBadge.textContent = `${tr.errBadgePrefix}${s.error_sources}`;
+  } else if (s.manual_sources > 0) {
+    errBadge.hidden = false;
+    errBadge.className = "nav-count";
+    errBadge.textContent = `${tr.manualBadgePrefix}${s.manual_sources}`;
   } else {
     errBadge.hidden = true;
   }
@@ -367,14 +380,18 @@ function renderSummaryAndSources() {
   document.getElementById("sourceSummary").innerHTML = `
     <div class="stat-chip"><strong>${s.total_records || 0}</strong>${esc(tr.statRecords)}</div>
     <div class="stat-chip">${esc(tr.statOkSources)}<strong>${s.ok_sources || 0}</strong>${esc(tr.statInstSuffix)}</div>
+    <div class="stat-chip">${esc(tr.statManualSources)}<strong>${s.manual_sources || 0}</strong>${esc(tr.statInstSuffix)}</div>
     <div class="stat-chip ${s.error_sources > 0 ? "is-error" : ""}">${esc(tr.statErrSources)}<strong>${s.error_sources || 0}</strong>${esc(tr.statInstSuffix)}</div>
     <div class="stat-chip">${esc(tr.US)} <strong>${c.US || 0}</strong> / ${esc(tr.GB)} <strong>${c.GB || 0}</strong> / ${esc(tr.JP)} <strong>${c.JP || 0}</strong></div>
   `;
 
   document.getElementById("sourceList").innerHTML = state.sources.map((src) => {
     const isErr = src.last_status === "error";
+    const isManual = src.last_status === "blocked_manual";
     const statusBadge = src.last_status === "ok"
       ? `<span class="badge badge-ok">${esc(tr.statusOk)}</span>`
+      : isManual
+      ? `<span class="badge badge-warn">${esc(tr.statusManual)}</span>`
       : isErr
       ? `<span class="badge badge-err">${esc(tr.statusErr)}</span>`
       : `<span class="badge">${esc(tr.statusNever)}</span>`;
@@ -400,7 +417,7 @@ function renderSummaryAndSources() {
     <tr>
       <td class="cell-mono">${esc(ck.finished_at)}</td>
       <td class="cell-nowrap">${esc(state.lang === "en" ? (ck.name_orig || ck.name_ja) : ck.name_ja)}</td>
-      <td class="cell-nowrap">${ck.status === "ok" ? `<span class="badge badge-ok">${esc(tr.logOk)}</span>` : `<span class="badge badge-err">${esc(tr.logErr)}</span>`}</td>
+      <td class="cell-nowrap">${ck.status === "ok" ? `<span class="badge badge-ok">${esc(tr.logOk)}</span>` : ck.status === "blocked_manual" ? `<span class="badge badge-warn">${esc(tr.logManual)}</span>` : `<span class="badge badge-err">${esc(tr.logErr)}</span>`}</td>
       <td class="cell-mono">${fmtDate(ck.http_status, "-")}</td>
       <td class="cell-mono">${ck.item_count}</td>
       <td class="cell-mono">${ck.new_count}</td>
