@@ -431,7 +431,7 @@ def query_records(
         WHERE 1=1
     """
     params: list[Any] = []
-    if country and country in ("US", "GB", "JP"):
+    if country and country in ("US", "GB", "JP", "KR", "AU", "DE", "CH"):
         sql += " AND r.source_country = ?"
         params.append(country)
     if source_id:

@@ -464,6 +464,10 @@ select {
 .badge-US { background: var(--us-soft); color: var(--us); }
 .badge-GB { background: var(--gb-soft); color: var(--gb); }
 .badge-JP { background: var(--jp-soft); color: var(--jp); }
+.badge-KR { background: #eef1f9; color: #2b4580; }
+.badge-AU { background: #eaf3f0; color: #1b5c4d; }
+.badge-DE { background: #f5f2e8; color: #665214; }
+.badge-CH { background: #fbeeee; color: #9c2b2b; }
 .badge-ok { background: var(--ok-soft); color: var(--ok); }
 .badge-warn { background: var(--warn-soft); color: var(--warn); }
 .badge-err { background: var(--err-soft); color: var(--err); }

@@ -531,6 +531,179 @@ def parse_mofa_email(body: str, default_date: str | None = None) -> list[dict[st
     return items
 
 
+def parse_de_barch(raw: bytes, base_url: str) -> list[dict[str, Any]]:
+    text = decode_body(raw, "utf-8")
+    items: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for m in re.finditer(
+        r'<a[^>]+href="([^"]*(?:/nachricht/|kabinettsprotokolle\.bundesarchiv\.de/band/)[^"]+)"[^>]*>([\s\S]{0,240}?)</a>',
+        text,
+        re.I,
+    ):
+        url = safe_url(base_url, m.group(1))
+        if not url or url in seen:
+            continue
+        title = strip_tags(m.group(2))
+        if len(title) < 8:
+            continue
+        seen.add(url)
+        year_m = re.search(r"(19[4-9]\d|20[0-2]\d)", title + " " + url)
+        record_date = year_m.group(1) if year_m else None
+        is_annotated = "kommentiert" in title.lower() or "jahresband" in title.lower() or "/band/" in url
+        kind = "編集史料集公刊" if is_annotated and "unkommentiert" not in title.lower() else "新規電子化"
+        origin_id = f"barch:{hashlib.sha256(url.encode('utf-8')).hexdigest()[:12]}"
+        items.append({
+            "source_id": "de-barch",
+            "source_country": "DE",
+            "origin_id": origin_id,
+            "title_orig": title[:240],
+            "title_ja": "",
+            "summary_ja": "",
+            "url": url,
+            "subject_countries": ["DE"],
+            "topics": ["ドイツ連邦公文書館", "閣議議事録"],
+            "record_date": record_date,
+            "record_date_precision": "year" if record_date else "unknown",
+            "release_kind": kind,
+            "access_status": "全文オンライン",
+            "event_date": None,
+            "event_date_precision": "unknown",
+            "event_note": "ドイツ連邦公文書館 閣議議事録オンライン版ページ",
+        })
+        if len(items) >= 12:
+            break
+    return items
+
+
+def parse_de_aapd(raw: bytes, base_url: str) -> list[dict[str, Any]]:
+    text = decode_body(raw, "utf-8")
+    items: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for m in re.finditer(
+        r'<a[^>]+href="([^"]*(?:akten-zur-auswaertigen-politik|aapd[-_]?19\d\d|aapd[-_]?20\d\d)[^"]*)"[^>]*>([\s\S]{0,240}?)</a>',
+        text,
+        re.I,
+    ):
+        url = safe_url(base_url, m.group(1))
+        if not url or url in seen:
+            continue
+        title = strip_tags(m.group(2))
+        if len(title) < 8:
+            continue
+        seen.add(url)
+        year_m = re.search(r"(19[4-9]\d|20[0-2]\d)", title + " " + url)
+        record_date = year_m.group(1) if year_m else None
+        origin_id = f"aapd:{hashlib.sha256(url.encode('utf-8')).hexdigest()[:12]}"
+        items.append({
+            "source_id": "de-aapd",
+            "source_country": "DE",
+            "origin_id": origin_id,
+            "title_orig": title[:240],
+            "title_ja": "",
+            "summary_ja": "",
+            "url": url,
+            "subject_countries": ["DE"],
+            "topics": ["AAPD", "ドイツ外交文書"],
+            "record_date": record_date,
+            "record_date_precision": "year" if record_date else "unknown",
+            "release_kind": "編集史料集公刊",
+            "access_status": "刊行案内（本文閲覧は個別確認）",
+            "event_date": None,
+            "event_date_precision": "unknown",
+            "event_note": "IfZ AAPD（ドイツ外交文書集）ページ",
+        })
+        if len(items) >= 8:
+            break
+    return items
+
+
+def parse_ch_dodis(raw: bytes, base_url: str) -> list[dict[str, Any]]:
+    text = decode_body(raw, "utf-8")
+    items: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for m in re.finditer(
+        r'<a[^>]+href="([^"]*(?:vernissage|neue-dokumente|dds[-_]?\d|volume)[^"]*)"[^>]*>([\s\S]{0,240}?)</a>',
+        text,
+        re.I,
+    ):
+        url = safe_url(base_url, m.group(1))
+        if not url or url in seen or url.rstrip("/") == base_url.rstrip("/"):
+            continue
+        title = strip_tags(m.group(2))
+        if len(title) < 6:
+            continue
+        seen.add(url)
+        year_m = re.search(r"(19[4-9]\d|20[0-2]\d)", title + " " + url)
+        record_date = year_m.group(1) if year_m else None
+        origin_id = f"dodis:{hashlib.sha256(url.encode('utf-8')).hexdigest()[:12]}"
+        items.append({
+            "source_id": "ch-dodis",
+            "source_country": "CH",
+            "origin_id": origin_id,
+            "title_orig": title[:240],
+            "title_ja": "",
+            "summary_ja": "",
+            "url": url,
+            "subject_countries": ["CH"],
+            "topics": ["Dodis", "スイス外交文書"],
+            "record_date": record_date,
+            "record_date_precision": "year" if record_date else "unknown",
+            "release_kind": "編集史料集公刊",
+            "access_status": "全文オンライン（Dodis DB）",
+            "event_date": None,
+            "event_date_precision": "unknown",
+            "event_note": "Dodis（スイス外交文書）DDSページ",
+        })
+        if len(items) >= 10:
+            break
+    return items
+
+
+def parse_kr_mofa(raw: bytes, base_url: str) -> list[dict[str, Any]]:
+    text = decode_body(raw, "utf-8")
+    items: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for m in re.finditer(
+        r'<a[^>]+href="([^"]*(?:open/year|open/list|seq=\d+|view\.do)[^"]*)"[^>]*>([\s\S]{0,240}?)</a>',
+        text,
+        re.I,
+    ):
+        url = safe_url(base_url, m.group(1))
+        if not url or url in seen:
+            continue
+        title = strip_tags(m.group(2))
+        if len(title) < 4:
+            continue
+        seen.add(url)
+        year_m = re.search(r"(19[5-9]\d|20[0-2]\d)", title)
+        origin_id = f"kr-mofa:{hashlib.sha256(url.encode('utf-8')).hexdigest()[:12]}"
+        items.append({
+            "source_id": "kr-mofa",
+            "source_country": "KR",
+            "origin_id": origin_id,
+            "title_orig": title[:240],
+            "title_ja": "",
+            "summary_ja": "",
+            "url": url,
+            "subject_countries": ["KR"],
+            "topics": ["韓国外交史料館", "外交文書公開"],
+            "record_date": year_m.group(1) if year_m else None,
+            "record_date_precision": "year" if year_m else "unknown",
+            "release_kind": "原本閲覧公開",
+            "access_status": "目録公開・館内閲覧（個別確認）",
+            "event_date": None,
+            "event_date_precision": "unknown",
+            "event_note": "韓国外交部 外交史料館 公開目録ページ",
+        })
+        if len(items) >= 10:
+            break
+    return items
+
+
+def parse_au_naa(raw: bytes, base_url: str) -> list[dict[str, Any]]:
+    return []
+
+
 def _guess_countries_en(text: str) -> list[str]:
     low = text.lower()
     out: list[str] = []
@@ -694,6 +867,89 @@ SOURCES: list[SourceSpec] = [
         },
         parser=parse_gb_dbpo,
     ),
+    # --- Phase 2: KR / AU / DE / CH ---
+    SourceSpec(
+        meta={
+            "id": "kr-mofa",
+            "name_ja": "韓国・外交部 外交史料館",
+            "name_orig": "MOFA Diplomatic Archives (Republic of Korea)",
+            "country": "KR",
+            "official_url": "https://diplomaticarchives.mofa.go.kr/new/open/list.jsp",
+            "fetch_url": "https://diplomaticarchives.mofa.go.kr/new/open/list.jsp",
+            "method": "HTML (目録入口＋報道発表手動シード)",
+            "priority": "C",
+            "cadence": "日次/週次",
+            "coverage_note": "公開目録入口＋2026-03-31外交文書公開（1995年中心2,621冊）および大統領記録公開の手動検証シード併用",
+            "terms_note": "2026-12-25 200 OK",
+        },
+        parser=parse_kr_mofa,
+    ),
+    SourceSpec(
+        meta={
+            "id": "au-naa",
+            "name_ja": "豪州・国立公文書館 (NAA)",
+            "name_orig": "National Archives of Australia",
+            "country": "AU",
+            "official_url": "https://www.naa.gov.au/explore-collection/cabinet/latest-cabinet-release",
+            "fetch_url": "https://www.naa.gov.au/explore-collection/cabinet/latest-cabinet-release",
+            "method": "手動確認（接続タイムアウト）",
+            "priority": "C",
+            "cadence": "年次（元日前後重点確認）",
+            "coverage_note": "20年ルールに基づく年次閣議文書公開。2026-12-25実測でタイムアウトのため自動再試行停止・シード保持。",
+            "terms_note": "2026-12-25 Read timeout（自動取得停止・手動確認）",
+        },
+        parser=parse_au_naa,
+        auto_fetch=False,
+        manual_reason="Read timeout（自動取得停止）：2026年・2027年元日閣議文書公開は手動確認対象",
+    ),
+    SourceSpec(
+        meta={
+            "id": "de-barch",
+            "name_ja": "ドイツ・連邦公文書館（閣議議事録）",
+            "name_orig": "Bundesarchiv (Die Kabinettsprotokolle)",
+            "country": "DE",
+            "official_url": "https://www.bundesarchiv.de/das-bundesarchiv/aus-unserer-archivarbeit/edition-die-kabinettsprotokolle-der-bundesregierung/",
+            "fetch_url": "https://www.bundesarchiv.de/das-bundesarchiv/aus-unserer-archivarbeit/edition-die-kabinettsprotokolle-der-bundesregierung/",
+            "method": "HTML (Bundesarchiv)",
+            "priority": "C",
+            "cadence": "週次",
+            "coverage_note": "未注釈／注釈付きの連邦政府閣議議事録オンライン版（1995年・1976年等）",
+            "terms_note": "2026-12-25 200 OK",
+        },
+        parser=parse_de_barch,
+    ),
+    SourceSpec(
+        meta={
+            "id": "de-aapd",
+            "name_ja": "ドイツ・IfZ 外交文書集 (AAPD)",
+            "name_orig": "IfZ Akten zur Auswärtigen Politik der Bundesrepublik Deutschland",
+            "country": "DE",
+            "official_url": "https://www.ifz-muenchen.de/aapd",
+            "fetch_url": "https://www.ifz-muenchen.de/aapd",
+            "method": "HTML (IfZ＋シード併用)",
+            "priority": "C",
+            "cadence": "週次",
+            "coverage_note": "ドイツ外交文書集（AAPD）の刊行案内（1995年版2巻1,906頁は手動シード併用）",
+            "terms_note": "2026-12-25 200 OK",
+        },
+        parser=parse_de_aapd,
+    ),
+    SourceSpec(
+        meta={
+            "id": "ch-dodis",
+            "name_ja": "スイス・Dodis（外交文書集 DDS）",
+            "name_orig": "Diplomatic Documents of Switzerland (Dodis)",
+            "country": "CH",
+            "official_url": "https://www.dodis.ch/fr/DDS-Volumes",
+            "fetch_url": "https://www.dodis.ch/fr/DDS-Volumes",
+            "method": "HTML (Dodis＋シード併用)",
+            "priority": "C",
+            "cadence": "週次（元日前後日次）",
+            "coverage_note": "30年満了の年次DDS公開（1995年版・2027-01-01予定の1996年版は手動シード併用）",
+            "terms_note": "2026-12-25 200 OK",
+        },
+        parser=parse_ch_dodis,
+    ),
 ]
 
 SOURCES_BY_ID: dict[str, SourceSpec] = {s.meta["id"]: s for s in SOURCES}
@@ -737,5 +993,139 @@ MANUAL_SEED_RECORDS: list[dict[str, Any]] = [
         "event_date": "2026-11-30",
         "event_date_precision": "day",
         "event_note": "2026-11-30 通常公開（12/23特別審査14冊と区別・Dots確認済み概要PDF）",
+    },
+    # --- KR / AU / DE / CH verified reference seeds (v3 master) ---
+    {
+        "source_id": "kr-mofa",
+        "source_country": "KR",
+        "origin_id": "kr-mofa:press-377063",
+        "title_orig": "33rd Diplomatic Records Release (2,621 volumes, mostly 1995)",
+        "title_ja": "韓国外交部 第33次外交文書公開（1995年中心・2,621冊約37万頁）",
+        "summary_ja": "村山談話、金泳三訪米、江沢民訪韓など1995年を中心とした外交記録の一般公開（2026-03-31発表）。",
+        "url": "https://www.mofa.go.kr/www/brd/m_4080/view.do?page=4&pitem=50&seq=377063",
+        "subject_countries": ["KR", "JP", "US", "CN"],
+        "topics": ["韓国外交史料館", "外交文書公開"],
+        "record_date": "1995",
+        "record_date_precision": "year",
+        "release_kind": "原本閲覧公開",
+        "access_status": "目録公開・館内閲覧（個別確認）",
+        "review_status": "needs_check",
+        "event_date": "2026-03-31",
+        "event_date_precision": "day",
+        "event_note": "2026-12-25 v3統合仕様記載の韓国外交部公式発表",
+    },
+    {
+        "source_id": "kr-mofa",
+        "source_country": "KR",
+        "origin_id": "kr-mois:131538",
+        "title_orig": "Korea Presidential Archives Online Release (71,000 records, 2026)",
+        "title_ja": "韓国 大統領記録7.1万件オンライン公開（2026年12月）",
+        "summary_ja": "南北国連加盟、ASEAN+3/EAS、半導体・電池、物流・住宅政策等を含むオンライン公開（年間10.2万件）。2027年は年100万件目標。",
+        "url": "https://mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=131538",
+        "subject_countries": ["KR"],
+        "topics": ["大統領記録", "オンライン公開"],
+        "record_date": None,
+        "record_date_precision": "unknown",
+        "release_kind": "新規電子化",
+        "access_status": "全文オンライン（対象資料による）",
+        "review_status": "needs_check",
+        "event_date": "2026-12-08",
+        "event_date_precision": "day",
+        "event_note": "2026-12-25 v3統合仕様記載の行政安全部公式発表",
+    },
+    {
+        "source_id": "au-naa",
+        "source_country": "AU",
+        "origin_id": "au-naa:cabinet-2005",
+        "title_orig": "National Archives of Australia: 2005 Cabinet Records Release",
+        "title_ja": "豪州国立公文書館：2005年閣議文書公開（20年ルール）",
+        "summary_ja": "EAS（JH2005/34）、WTO・FTA（/85）、ASEAN TAC（/199）、対中FTA（/225）、APEC 2007方針（/257）等。公式短要約はAI生成のため原文確認要。",
+        "url": "https://www.naa.gov.au/explore-collection/cabinet/latest-cabinet-release",
+        "subject_countries": ["AU", "CN", "US"],
+        "topics": ["NAA", "閣議文書", "APEC", "FTA"],
+        "record_date": "2005",
+        "record_date_precision": "year",
+        "release_kind": "原本閲覧公開",
+        "access_status": "全文オンライン（個別確認）",
+        "review_status": "needs_check",
+        "event_date": "2026-01-01",
+        "event_date_precision": "day",
+        "event_note": "接続タイムアウトのため手動シード登録（v3統合仕様参照）",
+    },
+    {
+        "source_id": "au-naa",
+        "source_country": "AU",
+        "origin_id": "au-naa:cabinet-2006-planned",
+        "title_orig": "Australia 2006 Cabinet Records (Expected Annual Release)",
+        "title_ja": "【公開予定】豪州 2006年閣議文書（20年ルール年次公開見込み）",
+        "summary_ja": "豪州20年ルールに基づく2027年1月1日公開見込みの閣議文書。実公開・全文URLは期日後に公式確認が必要。",
+        "url": "https://www.naa.gov.au/about-us/media/annual-cabinet-records",
+        "subject_countries": ["AU"],
+        "topics": ["NAA", "公開予定", "閣議文書"],
+        "record_date": "2006",
+        "record_date_precision": "year",
+        "release_kind": "公開予定",
+        "access_status": "公開予定（未確認）",
+        "review_status": "needs_check",
+        "event_date": "2027-01-01",
+        "event_date_precision": "day",
+        "event_note": "制度上の予定日（実公開未確認）",
+    },
+    {
+        "source_id": "de-aapd",
+        "source_country": "DE",
+        "origin_id": "de-aapd:1995-vol",
+        "title_orig": "AAPD 1995: Akten zur Auswärtigen Politik der Bundesrepublik Deutschland",
+        "title_ja": "ドイツ外交文書集 AAPD 1995（2巻・1,906頁）",
+        "summary_ja": "NATO拡大、ユーロ導入議論、対露外交、国連改革、アジア外交を収録した編集史料集（2026-12-07刊行発表）。",
+        "url": "https://www.ifz-muenchen.de/publikationen/ea/akten-zur-auswaertigen-politik-der-bundesrepublik-deutschland-1995",
+        "subject_countries": ["DE", "RU"],
+        "topics": ["AAPD", "ドイツ外交文書", "NATO"],
+        "record_date": "1995",
+        "record_date_precision": "year",
+        "release_kind": "編集史料集公刊",
+        "access_status": "刊行案内（本文閲覧は個別確認）",
+        "review_status": "needs_check",
+        "event_date": "2026-12-07",
+        "event_date_precision": "day",
+        "event_note": "2026-12-25 v3統合仕様記載のIfZ公式発表",
+    },
+    {
+        "source_id": "ch-dodis",
+        "source_country": "CH",
+        "origin_id": "ch-dodis:dds-1996-planned",
+        "title_orig": "Diplomatic Documents of Switzerland (DDS) 1996 — Launch Notice",
+        "title_ja": "【公開予定】スイス外交文書集 DDS 1996年版（2027年元日刊行予定）",
+        "summary_ja": "江沢民訪問、EU交渉、スイス銀行休眠資産問題、ボスニア戦後秩序等を収録予定。実公開後に公式確認。",
+        "url": "https://www.dodis.ch/de/vernissage1996",
+        "subject_countries": ["CH", "CN"],
+        "topics": ["Dodis", "公開予定", "スイス外交文書"],
+        "record_date": "1996",
+        "record_date_precision": "year",
+        "release_kind": "公開予定",
+        "access_status": "公開予定（未確認）",
+        "review_status": "needs_check",
+        "event_date": "2027-01-01",
+        "event_date_precision": "day",
+        "event_note": "2026-12-25 v3統合仕様記載のDodis告知",
+    },
+    {
+        "source_id": "ch-dodis",
+        "source_country": "CH",
+        "origin_id": "ch-dodis:dds-1995",
+        "title_orig": "New Documents on Swiss Foreign Policy 1995 (DDS)",
+        "title_ja": "スイス外交文書集 DDS 1995年版（新規公開）",
+        "summary_ja": "EU交渉、アジア・中南米外交、難民政策等を収録した年次編集史料集（2026-01-01公開）。",
+        "url": "https://www.dodis.ch/de/neue-dokumente-zur-schweizer-aussenpolitik-1995",
+        "subject_countries": ["CH"],
+        "topics": ["Dodis", "スイス外交文書"],
+        "record_date": "1995",
+        "record_date_precision": "year",
+        "release_kind": "編集史料集公刊",
+        "access_status": "全文オンライン（Dodis DB）",
+        "review_status": "needs_check",
+        "event_date": "2026-01-01",
+        "event_date_precision": "day",
+        "event_note": "2026-12-25 v3統合仕様記載のDodis公式告知",
     },
 ]

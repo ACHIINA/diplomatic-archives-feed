@@ -2,7 +2,7 @@ const I18N = {
   ja: {
     pageTitle: "外交史料公開速報（日米英）",
     brandTitle: "外交史料公開速報",
-    brandScope: "日米英・アーカイブ速報",
+    brandScope: "日米英・韓豪独瑞",
     tabRecords: "史料一覧",
     tabSources: "巡回状況",
     syncBtn: "再巡回",
@@ -12,9 +12,12 @@ const I18N = {
     US: "米国",
     GB: "英国",
     JP: "日本",
+    KR: "韓国",
+    AU: "豪州",
+    DE: "ドイツ",
+    CH: "スイス",
     RU: "ロシア",
     CN: "中国",
-    KR: "韓国",
     searchPlaceholder: "検索：原題・日本語題・内容・原典ID（/ キーで移動）",
     viewList: "リスト",
     viewTable: "台帳",
@@ -85,7 +88,7 @@ const I18N = {
   en: {
     pageTitle: "Diplomatic Archives Feed (US / UK / JP)",
     brandTitle: "Diplomatic Archives Feed",
-    brandScope: "US / UK / JP",
+    brandScope: "US · UK · JP · KR · AU · DE · CH",
     tabRecords: "Releases",
     tabSources: "Sources",
     syncBtn: "Refresh",
@@ -94,10 +97,13 @@ const I18N = {
     all: "All",
     US: "US",
     GB: "UK",
-    JP: "Japan",
+    JP: "JP",
+    KR: "KR",
+    AU: "AU",
+    DE: "DE",
+    CH: "CH",
     RU: "Russia",
     CN: "China",
-    KR: "Korea",
     searchPlaceholder: "Search title, topic, or origin ID (/ to focus)",
     viewList: "List",
     viewTable: "Table",
@@ -258,7 +264,7 @@ function reviewBadge(status) {
 }
 
 function countryBadge(code) {
-  const cls = ["US", "GB", "JP"].includes(code) ? `badge-${code}` : "";
+  const cls = ["US", "GB", "JP", "KR", "AU", "DE", "CH"].includes(code) ? `badge-${code}` : "";
   return `<span class="badge ${cls}">${esc(t()[code] || code)}</span>`;
 }
 
@@ -360,9 +366,10 @@ function renderSummaryAndSources() {
   const c = s.by_country || {};
   document.getElementById("tabTotalCount").textContent = s.total_records || 0;
   document.getElementById("cnt-all").textContent = s.total_records || 0;
-  document.getElementById("cnt-US").textContent = c.US || 0;
-  document.getElementById("cnt-GB").textContent = c.GB || 0;
-  document.getElementById("cnt-JP").textContent = c.JP || 0;
+  for (const code of ["US", "GB", "JP", "KR", "AU", "DE", "CH"]) {
+    const el = document.getElementById(`cnt-${code}`);
+    if (el) el.textContent = c[code] || 0;
+  }
 
   const errBadge = document.getElementById("tabErrorCount");
   if (s.error_sources > 0) {

@@ -1,15 +1,19 @@
 {
   "summary": {
-    "total_records": 45,
+    "total_records": 65,
     "by_country": {
+      "AU": 2,
+      "CH": 3,
+      "DE": 12,
       "GB": 6,
       "JP": 15,
+      "KR": 3,
       "US": 24
     },
-    "ok_sources": 7,
+    "ok_sources": 11,
     "error_sources": 0,
-    "manual_sources": 1,
-    "exported_at": "2026-12-25T03:39:56+00:00"
+    "manual_sources": 2,
+    "exported_at": "2026-12-25T03:47:14+00:00"
   },
   "sources": [
     {
@@ -26,8 +30,8 @@
       "terms_note": "2026-12-25 robots.txt確認（Crawl-delay: 10s, search=yes, ai-train=no）・200 OK",
       "last_status": "ok",
       "last_http_status": 200,
-      "last_checked_at": "2026-12-25T03:39:56+00:00",
-      "last_success_at": "2026-12-25T03:39:56+00:00",
+      "last_checked_at": "2026-12-25T03:47:08+00:00",
+      "last_success_at": "2026-12-25T03:47:08+00:00",
       "last_error": null,
       "last_item_count": 4,
       "record_count": 4
@@ -46,7 +50,7 @@
       "terms_note": "2026-12-25 HTTP 403（迂回・再試行停止）。通常公開は年5〜6回傾向。",
       "last_status": "blocked_manual",
       "last_http_status": 403,
-      "last_checked_at": "2026-12-25T03:39:56+00:00",
+      "last_checked_at": "2026-12-25T03:47:08+00:00",
       "last_success_at": null,
       "last_error": "HTTP 403（自動再試行停止）：公式新着メール配信＋外交史料館お知らせの手動補完へ切替",
       "last_item_count": 0,
@@ -66,8 +70,8 @@
       "terms_note": "2026-12-25 robots.txt確認・200 OK",
       "last_status": "ok",
       "last_http_status": 200,
-      "last_checked_at": "2026-12-25T03:39:55+00:00",
-      "last_success_at": "2026-12-25T03:39:55+00:00",
+      "last_checked_at": "2026-12-25T03:47:07+00:00",
+      "last_success_at": "2026-12-25T03:47:07+00:00",
       "last_error": null,
       "last_item_count": 10,
       "record_count": 12
@@ -86,8 +90,8 @@
       "terms_note": "2026-12-25 200 OK",
       "last_status": "ok",
       "last_http_status": 200,
-      "last_checked_at": "2026-12-25T01:53:17+00:00",
-      "last_success_at": "2026-12-25T01:53:17+00:00",
+      "last_checked_at": "2026-12-25T03:47:08+00:00",
+      "last_success_at": "2026-12-25T03:47:08+00:00",
       "last_error": null,
       "last_item_count": 2,
       "record_count": 2
@@ -106,8 +110,8 @@
       "terms_note": "2026-12-25 200 OK",
       "last_status": "ok",
       "last_http_status": 200,
-      "last_checked_at": "2026-12-25T01:53:16+00:00",
-      "last_success_at": "2026-12-25T01:53:16+00:00",
+      "last_checked_at": "2026-12-25T03:47:08+00:00",
+      "last_success_at": "2026-12-25T03:47:08+00:00",
       "last_error": null,
       "last_item_count": 10,
       "record_count": 10
@@ -126,8 +130,8 @@
       "terms_note": "2026-12-25 200 OK",
       "last_status": "ok",
       "last_http_status": 200,
-      "last_checked_at": "2026-12-25T01:53:17+00:00",
-      "last_success_at": "2026-12-25T01:53:17+00:00",
+      "last_checked_at": "2026-12-25T03:47:08+00:00",
+      "last_success_at": "2026-12-25T03:47:08+00:00",
       "last_error": null,
       "last_item_count": 3,
       "record_count": 3
@@ -146,8 +150,8 @@
       "terms_note": "公式Atomフィード・200 OK（米連邦政府作成物）",
       "last_status": "ok",
       "last_http_status": 200,
-      "last_checked_at": "2026-12-25T01:53:16+00:00",
-      "last_success_at": "2026-12-25T01:53:16+00:00",
+      "last_checked_at": "2026-12-25T03:47:08+00:00",
+      "last_success_at": "2026-12-25T03:47:08+00:00",
       "last_error": null,
       "last_item_count": 10,
       "record_count": 10
@@ -166,19 +170,259 @@
       "terms_note": "2026-12-25 200 OK",
       "last_status": "ok",
       "last_http_status": 200,
-      "last_checked_at": "2026-12-25T01:53:16+00:00",
-      "last_success_at": "2026-12-25T01:53:16+00:00",
+      "last_checked_at": "2026-12-25T03:47:08+00:00",
+      "last_success_at": "2026-12-25T03:47:08+00:00",
       "last_error": null,
       "last_item_count": 2,
       "record_count": 2
+    },
+    {
+      "id": "au-naa",
+      "name_ja": "豪州・国立公文書館 (NAA)",
+      "name_orig": "National Archives of Australia",
+      "country": "AU",
+      "official_url": "https://www.naa.gov.au/explore-collection/cabinet/latest-cabinet-release",
+      "fetch_url": "https://www.naa.gov.au/explore-collection/cabinet/latest-cabinet-release",
+      "method": "手動確認（接続タイムアウト）",
+      "priority": "C",
+      "cadence": "年次（元日前後重点確認）",
+      "coverage_note": "20年ルールに基づく年次閣議文書公開。2026-12-25実測でタイムアウトのため自動再試行停止・シード保持。",
+      "terms_note": "2026-12-25 Read timeout（自動取得停止・手動確認）",
+      "last_status": "blocked_manual",
+      "last_http_status": 403,
+      "last_checked_at": "2026-12-25T03:47:09+00:00",
+      "last_success_at": null,
+      "last_error": "Read timeout（自動取得停止）：2026年・2027年元日閣議文書公開は手動確認対象",
+      "last_item_count": 0,
+      "record_count": 2
+    },
+    {
+      "id": "ch-dodis",
+      "name_ja": "スイス・Dodis（外交文書集 DDS）",
+      "name_orig": "Diplomatic Documents of Switzerland (Dodis)",
+      "country": "CH",
+      "official_url": "https://www.dodis.ch/fr/DDS-Volumes",
+      "fetch_url": "https://www.dodis.ch/fr/DDS-Volumes",
+      "method": "HTML (Dodis＋シード併用)",
+      "priority": "C",
+      "cadence": "週次（元日前後日次）",
+      "coverage_note": "30年満了の年次DDS公開（1995年版・2027-01-01予定の1996年版は手動シード併用）",
+      "terms_note": "2026-12-25 200 OK",
+      "last_status": "ok",
+      "last_http_status": 200,
+      "last_checked_at": "2026-12-25T03:47:14+00:00",
+      "last_success_at": "2026-12-25T03:47:14+00:00",
+      "last_error": null,
+      "last_item_count": 1,
+      "record_count": 3
+    },
+    {
+      "id": "de-aapd",
+      "name_ja": "ドイツ・IfZ 外交文書集 (AAPD)",
+      "name_orig": "IfZ Akten zur Auswärtigen Politik der Bundesrepublik Deutschland",
+      "country": "DE",
+      "official_url": "https://www.ifz-muenchen.de/aapd",
+      "fetch_url": "https://www.ifz-muenchen.de/aapd",
+      "method": "HTML (IfZ＋シード併用)",
+      "priority": "C",
+      "cadence": "週次",
+      "coverage_note": "ドイツ外交文書集（AAPD）の刊行案内（1995年版2巻1,906頁は手動シード併用）",
+      "terms_note": "2026-12-25 200 OK",
+      "last_status": "ok",
+      "last_http_status": 200,
+      "last_checked_at": "2026-12-25T03:47:13+00:00",
+      "last_success_at": "2026-12-25T03:47:13+00:00",
+      "last_error": null,
+      "last_item_count": 2,
+      "record_count": 3
+    },
+    {
+      "id": "de-barch",
+      "name_ja": "ドイツ・連邦公文書館（閣議議事録）",
+      "name_orig": "Bundesarchiv (Die Kabinettsprotokolle)",
+      "country": "DE",
+      "official_url": "https://www.bundesarchiv.de/das-bundesarchiv/aus-unserer-archivarbeit/edition-die-kabinettsprotokolle-der-bundesregierung/",
+      "fetch_url": "https://www.bundesarchiv.de/das-bundesarchiv/aus-unserer-archivarbeit/edition-die-kabinettsprotokolle-der-bundesregierung/",
+      "method": "HTML (Bundesarchiv)",
+      "priority": "C",
+      "cadence": "週次",
+      "coverage_note": "未注釈／注釈付きの連邦政府閣議議事録オンライン版（1995年・1976年等）",
+      "terms_note": "2026-12-25 200 OK",
+      "last_status": "ok",
+      "last_http_status": 200,
+      "last_checked_at": "2026-12-25T03:47:11+00:00",
+      "last_success_at": "2026-12-25T03:47:11+00:00",
+      "last_error": null,
+      "last_item_count": 9,
+      "record_count": 9
+    },
+    {
+      "id": "kr-mofa",
+      "name_ja": "韓国・外交部 外交史料館",
+      "name_orig": "MOFA Diplomatic Archives (Republic of Korea)",
+      "country": "KR",
+      "official_url": "https://diplomaticarchives.mofa.go.kr/new/open/list.jsp",
+      "fetch_url": "https://diplomaticarchives.mofa.go.kr/new/open/list.jsp",
+      "method": "HTML (目録入口＋報道発表手動シード)",
+      "priority": "C",
+      "cadence": "日次/週次",
+      "coverage_note": "公開目録入口＋2026-03-31外交文書公開（1995年中心2,621冊）および大統領記録公開の手動検証シード併用",
+      "terms_note": "2026-12-25 200 OK",
+      "last_status": "ok",
+      "last_http_status": 200,
+      "last_checked_at": "2026-12-25T03:47:09+00:00",
+      "last_success_at": "2026-12-25T03:47:09+00:00",
+      "last_error": null,
+      "last_item_count": 1,
+      "record_count": 3
     }
   ],
   "checks": [
     {
-      "id": 19,
+      "id": 45,
+      "source_id": "ch-dodis",
+      "started_at": "2026-12-25T03:47:13+00:00",
+      "finished_at": "2026-12-25T03:47:14+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "item_count": 1,
+      "new_count": 0,
+      "event_count": 0,
+      "error_message": null,
+      "name_ja": "スイス・Dodis（外交文書集 DDS）",
+      "name_orig": "Diplomatic Documents of Switzerland (Dodis)"
+    },
+    {
+      "id": 44,
+      "source_id": "de-aapd",
+      "started_at": "2026-12-25T03:47:11+00:00",
+      "finished_at": "2026-12-25T03:47:13+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "item_count": 2,
+      "new_count": 0,
+      "event_count": 0,
+      "error_message": null,
+      "name_ja": "ドイツ・IfZ 外交文書集 (AAPD)",
+      "name_orig": "IfZ Akten zur Auswärtigen Politik der Bundesrepublik Deutschland"
+    },
+    {
+      "id": 43,
+      "source_id": "de-barch",
+      "started_at": "2026-12-25T03:47:09+00:00",
+      "finished_at": "2026-12-25T03:47:11+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "item_count": 9,
+      "new_count": 0,
+      "event_count": 0,
+      "error_message": null,
+      "name_ja": "ドイツ・連邦公文書館（閣議議事録）",
+      "name_orig": "Bundesarchiv (Die Kabinettsprotokolle)"
+    },
+    {
+      "id": 42,
+      "source_id": "au-naa",
+      "started_at": "2026-12-25T03:47:09+00:00",
+      "finished_at": "2026-12-25T03:47:09+00:00",
+      "status": "blocked_manual",
+      "http_status": 403,
+      "item_count": 0,
+      "new_count": 0,
+      "event_count": 0,
+      "error_message": "Read timeout（自動取得停止）：2026年・2027年元日閣議文書公開は手動確認対象",
+      "name_ja": "豪州・国立公文書館 (NAA)",
+      "name_orig": "National Archives of Australia"
+    },
+    {
+      "id": 41,
+      "source_id": "kr-mofa",
+      "started_at": "2026-12-25T03:47:08+00:00",
+      "finished_at": "2026-12-25T03:47:09+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "item_count": 1,
+      "new_count": 0,
+      "event_count": 0,
+      "error_message": null,
+      "name_ja": "韓国・外交部 外交史料館",
+      "name_orig": "MOFA Diplomatic Archives (Republic of Korea)"
+    },
+    {
+      "id": 40,
+      "source_id": "gb-dbpo",
+      "started_at": "2026-12-25T03:47:08+00:00",
+      "finished_at": "2026-12-25T03:47:08+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "item_count": 2,
+      "new_count": 0,
+      "event_count": 0,
+      "error_message": null,
+      "name_ja": "英国・FCDO Historians / DBPO",
+      "name_orig": "FCDO Historians Online Publications"
+    },
+    {
+      "id": 39,
+      "source_id": "jp-naj",
+      "started_at": "2026-12-25T03:47:08+00:00",
+      "finished_at": "2026-12-25T03:47:08+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "item_count": 3,
+      "new_count": 0,
+      "event_count": 0,
+      "error_message": null,
+      "name_ja": "日本・国立公文書館",
+      "name_orig": "National Archives of Japan"
+    },
+    {
+      "id": 38,
+      "source_id": "jp-jacar",
+      "started_at": "2026-12-25T03:47:08+00:00",
+      "finished_at": "2026-12-25T03:47:08+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "item_count": 10,
+      "new_count": 0,
+      "event_count": 0,
+      "error_message": null,
+      "name_ja": "日本・アジア歴史資料センター (JACAR)",
+      "name_orig": "Japan Center for Asian Historical Records"
+    },
+    {
+      "id": 37,
+      "source_id": "us-ndc",
+      "started_at": "2026-12-25T03:47:08+00:00",
+      "finished_at": "2026-12-25T03:47:08+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "item_count": 2,
+      "new_count": 0,
+      "event_count": 0,
+      "error_message": null,
+      "name_ja": "米国・NDC 機密解除リスト",
+      "name_orig": "National Declassification Center (NARA)"
+    },
+    {
+      "id": 36,
+      "source_id": "us-frus",
+      "started_at": "2026-12-25T03:47:08+00:00",
+      "finished_at": "2026-12-25T03:47:08+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "item_count": 10,
+      "new_count": 0,
+      "event_count": 0,
+      "error_message": null,
+      "name_ja": "米国・国務省 FRUS",
+      "name_orig": "Foreign Relations of the United States (Office of the Historian)"
+    },
+    {
+      "id": 35,
       "source_id": "jp-mofa-archives",
-      "started_at": "2026-12-25T03:39:56+00:00",
-      "finished_at": "2026-12-25T03:39:56+00:00",
+      "started_at": "2026-12-25T03:47:08+00:00",
+      "finished_at": "2026-12-25T03:47:08+00:00",
       "status": "blocked_manual",
       "http_status": 403,
       "item_count": 0,
@@ -189,259 +433,304 @@
       "name_orig": "Diplomatic Archives of the Ministry of Foreign Affairs of Japan"
     },
     {
-      "id": 18,
+      "id": 34,
       "source_id": "gb-tna",
-      "started_at": "2026-12-25T03:39:55+00:00",
-      "finished_at": "2026-12-25T03:39:56+00:00",
+      "started_at": "2026-12-25T03:47:07+00:00",
+      "finished_at": "2026-12-25T03:47:08+00:00",
       "status": "ok",
       "http_status": 200,
       "item_count": 4,
       "new_count": 0,
+      "event_count": 0,
+      "error_message": null,
+      "name_ja": "英国・The National Archives",
+      "name_orig": "The National Archives (UK)"
+    },
+    {
+      "id": 33,
+      "source_id": "us-nsa",
+      "started_at": "2026-12-25T03:47:06+00:00",
+      "finished_at": "2026-12-25T03:47:07+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "item_count": 10,
+      "new_count": 0,
+      "event_count": 0,
+      "error_message": null,
+      "name_ja": "米国・National Security Archive (GWU)",
+      "name_orig": "National Security Archive (GWU)"
+    },
+    {
+      "id": 32,
+      "source_id": "ch-dodis",
+      "started_at": "2026-12-25T03:47:04+00:00",
+      "finished_at": "2026-12-25T03:47:06+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "item_count": 1,
+      "new_count": 1,
       "event_count": 1,
       "error_message": null,
-      "name_ja": "英国・The National Archives",
-      "name_orig": "The National Archives (UK)"
+      "name_ja": "スイス・Dodis（外交文書集 DDS）",
+      "name_orig": "Diplomatic Documents of Switzerland (Dodis)"
     },
     {
-      "id": 17,
-      "source_id": "us-nsa",
-      "started_at": "2026-12-25T03:39:54+00:00",
-      "finished_at": "2026-12-25T03:39:55+00:00",
-      "status": "ok",
-      "http_status": 200,
-      "item_count": 10,
-      "new_count": 1,
-      "event_count": 9,
-      "error_message": null,
-      "name_ja": "米国・National Security Archive (GWU)",
-      "name_orig": "National Security Archive (GWU)"
-    },
-    {
-      "id": 16,
-      "source_id": "gb-dbpo",
-      "started_at": "2026-12-25T01:53:17+00:00",
-      "finished_at": "2026-12-25T01:53:17+00:00",
-      "status": "ok",
-      "http_status": 200,
-      "item_count": 2,
-      "new_count": 0,
-      "event_count": 0,
-      "error_message": null,
-      "name_ja": "英国・FCDO Historians / DBPO",
-      "name_orig": "FCDO Historians Online Publications"
-    },
-    {
-      "id": 15,
-      "source_id": "jp-naj",
-      "started_at": "2026-12-25T01:53:16+00:00",
-      "finished_at": "2026-12-25T01:53:17+00:00",
-      "status": "ok",
-      "http_status": 200,
-      "item_count": 3,
-      "new_count": 0,
-      "event_count": 0,
-      "error_message": null,
-      "name_ja": "日本・国立公文書館",
-      "name_orig": "National Archives of Japan"
-    },
-    {
-      "id": 14,
-      "source_id": "jp-jacar",
-      "started_at": "2026-12-25T01:53:16+00:00",
-      "finished_at": "2026-12-25T01:53:16+00:00",
-      "status": "ok",
-      "http_status": 200,
-      "item_count": 10,
-      "new_count": 0,
-      "event_count": 0,
-      "error_message": null,
-      "name_ja": "日本・アジア歴史資料センター (JACAR)",
-      "name_orig": "Japan Center for Asian Historical Records"
-    },
-    {
-      "id": 13,
-      "source_id": "us-ndc",
-      "started_at": "2026-12-25T01:53:16+00:00",
-      "finished_at": "2026-12-25T01:53:16+00:00",
-      "status": "ok",
-      "http_status": 200,
-      "item_count": 2,
-      "new_count": 0,
-      "event_count": 0,
-      "error_message": null,
-      "name_ja": "米国・NDC 機密解除リスト",
-      "name_orig": "National Declassification Center (NARA)"
-    },
-    {
-      "id": 12,
-      "source_id": "us-frus",
-      "started_at": "2026-12-25T01:53:15+00:00",
-      "finished_at": "2026-12-25T01:53:16+00:00",
-      "status": "ok",
-      "http_status": 200,
-      "item_count": 10,
-      "new_count": 0,
-      "event_count": 0,
-      "error_message": null,
-      "name_ja": "米国・国務省 FRUS",
-      "name_orig": "Foreign Relations of the United States (Office of the Historian)"
-    },
-    {
-      "id": 11,
-      "source_id": "jp-mofa-archives",
-      "started_at": "2026-12-25T01:53:15+00:00",
-      "finished_at": "2026-12-25T01:53:15+00:00",
-      "status": "error",
-      "http_status": 403,
-      "item_count": 0,
-      "new_count": 0,
-      "event_count": 0,
-      "error_message": "HTTP 403: Forbidden",
-      "name_ja": "日本・外務省外交史料館",
-      "name_orig": "Diplomatic Archives of the Ministry of Foreign Affairs of Japan"
-    },
-    {
-      "id": 10,
-      "source_id": "gb-tna",
-      "started_at": "2026-12-25T01:53:15+00:00",
-      "finished_at": "2026-12-25T01:53:15+00:00",
-      "status": "ok",
-      "http_status": 200,
-      "item_count": 4,
-      "new_count": 0,
-      "event_count": 0,
-      "error_message": null,
-      "name_ja": "英国・The National Archives",
-      "name_orig": "The National Archives (UK)"
-    },
-    {
-      "id": 9,
-      "source_id": "us-nsa",
-      "started_at": "2026-12-25T01:53:14+00:00",
-      "finished_at": "2026-12-25T01:53:15+00:00",
-      "status": "ok",
-      "http_status": 200,
-      "item_count": 11,
-      "new_count": 0,
-      "event_count": 0,
-      "error_message": null,
-      "name_ja": "米国・National Security Archive (GWU)",
-      "name_orig": "National Security Archive (GWU)"
-    },
-    {
-      "id": 8,
-      "source_id": "gb-dbpo",
-      "started_at": "2026-12-25T01:53:14+00:00",
-      "finished_at": "2026-12-25T01:53:14+00:00",
+      "id": 31,
+      "source_id": "de-aapd",
+      "started_at": "2026-12-25T03:47:02+00:00",
+      "finished_at": "2026-12-25T03:47:04+00:00",
       "status": "ok",
       "http_status": 200,
       "item_count": 2,
       "new_count": 2,
       "event_count": 2,
       "error_message": null,
+      "name_ja": "ドイツ・IfZ 外交文書集 (AAPD)",
+      "name_orig": "IfZ Akten zur Auswärtigen Politik der Bundesrepublik Deutschland"
+    },
+    {
+      "id": 30,
+      "source_id": "de-barch",
+      "started_at": "2026-12-25T03:47:00+00:00",
+      "finished_at": "2026-12-25T03:47:02+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "item_count": 9,
+      "new_count": 9,
+      "event_count": 9,
+      "error_message": null,
+      "name_ja": "ドイツ・連邦公文書館（閣議議事録）",
+      "name_orig": "Bundesarchiv (Die Kabinettsprotokolle)"
+    },
+    {
+      "id": 29,
+      "source_id": "au-naa",
+      "started_at": "2026-12-25T03:47:00+00:00",
+      "finished_at": "2026-12-25T03:47:00+00:00",
+      "status": "blocked_manual",
+      "http_status": 403,
+      "item_count": 0,
+      "new_count": 0,
+      "event_count": 0,
+      "error_message": "Read timeout（自動取得停止）：2026年・2027年元日閣議文書公開は手動確認対象",
+      "name_ja": "豪州・国立公文書館 (NAA)",
+      "name_orig": "National Archives of Australia"
+    },
+    {
+      "id": 28,
+      "source_id": "kr-mofa",
+      "started_at": "2026-12-25T03:46:59+00:00",
+      "finished_at": "2026-12-25T03:47:00+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "item_count": 1,
+      "new_count": 1,
+      "event_count": 1,
+      "error_message": null,
+      "name_ja": "韓国・外交部 外交史料館",
+      "name_orig": "MOFA Diplomatic Archives (Republic of Korea)"
+    },
+    {
+      "id": 27,
+      "source_id": "gb-dbpo",
+      "started_at": "2026-12-25T03:46:59+00:00",
+      "finished_at": "2026-12-25T03:46:59+00:00",
+      "status": "ok",
+      "http_status": 200,
+      "item_count": 2,
+      "new_count": 0,
+      "event_count": 2,
+      "error_message": null,
       "name_ja": "英国・FCDO Historians / DBPO",
       "name_orig": "FCDO Historians Online Publications"
     },
     {
-      "id": 7,
+      "id": 26,
       "source_id": "jp-naj",
-      "started_at": "2026-12-25T01:53:14+00:00",
-      "finished_at": "2026-12-25T01:53:14+00:00",
+      "started_at": "2026-12-25T03:46:58+00:00",
+      "finished_at": "2026-12-25T03:46:59+00:00",
       "status": "ok",
       "http_status": 200,
       "item_count": 3,
-      "new_count": 3,
+      "new_count": 0,
       "event_count": 3,
       "error_message": null,
       "name_ja": "日本・国立公文書館",
       "name_orig": "National Archives of Japan"
     },
     {
-      "id": 6,
+      "id": 25,
       "source_id": "jp-jacar",
-      "started_at": "2026-12-25T01:53:14+00:00",
-      "finished_at": "2026-12-25T01:53:14+00:00",
+      "started_at": "2026-12-25T03:46:58+00:00",
+      "finished_at": "2026-12-25T03:46:58+00:00",
       "status": "ok",
       "http_status": 200,
       "item_count": 10,
-      "new_count": 10,
+      "new_count": 0,
       "event_count": 10,
       "error_message": null,
       "name_ja": "日本・アジア歴史資料センター (JACAR)",
       "name_orig": "Japan Center for Asian Historical Records"
     },
     {
-      "id": 5,
+      "id": 24,
       "source_id": "us-ndc",
-      "started_at": "2026-12-25T01:53:13+00:00",
-      "finished_at": "2026-12-25T01:53:14+00:00",
+      "started_at": "2026-12-25T03:46:58+00:00",
+      "finished_at": "2026-12-25T03:46:58+00:00",
       "status": "ok",
       "http_status": 200,
       "item_count": 2,
-      "new_count": 2,
+      "new_count": 0,
       "event_count": 2,
       "error_message": null,
       "name_ja": "米国・NDC 機密解除リスト",
       "name_orig": "National Declassification Center (NARA)"
     },
     {
-      "id": 4,
+      "id": 23,
       "source_id": "us-frus",
-      "started_at": "2026-12-25T01:53:13+00:00",
-      "finished_at": "2026-12-25T01:53:13+00:00",
+      "started_at": "2026-12-25T03:46:57+00:00",
+      "finished_at": "2026-12-25T03:46:58+00:00",
       "status": "ok",
       "http_status": 200,
       "item_count": 10,
-      "new_count": 10,
+      "new_count": 0,
       "event_count": 10,
       "error_message": null,
       "name_ja": "米国・国務省 FRUS",
       "name_orig": "Foreign Relations of the United States (Office of the Historian)"
     },
     {
-      "id": 3,
+      "id": 22,
       "source_id": "jp-mofa-archives",
-      "started_at": "2026-12-25T01:53:13+00:00",
-      "finished_at": "2026-12-25T01:53:13+00:00",
-      "status": "error",
+      "started_at": "2026-12-25T03:46:57+00:00",
+      "finished_at": "2026-12-25T03:46:57+00:00",
+      "status": "blocked_manual",
       "http_status": 403,
       "item_count": 0,
       "new_count": 0,
       "event_count": 0,
-      "error_message": "HTTP 403: Forbidden",
+      "error_message": "HTTP 403（自動再試行停止）：公式新着メール配信＋外交史料館お知らせの手動補完へ切替",
       "name_ja": "日本・外務省外交史料館",
       "name_orig": "Diplomatic Archives of the Ministry of Foreign Affairs of Japan"
     },
     {
-      "id": 2,
+      "id": 21,
       "source_id": "gb-tna",
-      "started_at": "2026-12-25T01:53:12+00:00",
-      "finished_at": "2026-12-25T01:53:13+00:00",
+      "started_at": "2026-12-25T03:46:55+00:00",
+      "finished_at": "2026-12-25T03:46:57+00:00",
       "status": "ok",
       "http_status": 200,
       "item_count": 4,
-      "new_count": 4,
-      "event_count": 4,
+      "new_count": 0,
+      "event_count": 0,
       "error_message": null,
       "name_ja": "英国・The National Archives",
       "name_orig": "The National Archives (UK)"
-    },
-    {
-      "id": 1,
-      "source_id": "us-nsa",
-      "started_at": "2026-12-25T01:53:11+00:00",
-      "finished_at": "2026-12-25T01:53:12+00:00",
-      "status": "ok",
-      "http_status": 200,
-      "item_count": 11,
-      "new_count": 11,
-      "event_count": 11,
-      "error_message": null,
-      "name_ja": "米国・National Security Archive (GWU)",
-      "name_orig": "National Security Archive (GWU)"
     }
   ],
   "records": [
+    {
+      "id": 51,
+      "source_id": "ch-dodis",
+      "source_country": "CH",
+      "origin_id": "ch-dodis:dds-1996-planned",
+      "title_orig": "Diplomatic Documents of Switzerland (DDS) 1996 — Launch Notice",
+      "title_ja": "【公開予定】スイス外交文書集 DDS 1996年版（2027年元日刊行予定）",
+      "summary_ja": "江沢民訪問、EU交渉、スイス銀行休眠資産問題、ボスニア戦後秩序等を収録予定。実公開後に公式確認。",
+      "url": "https://www.dodis.ch/de/vernissage1996",
+      "record_date": "1996",
+      "record_date_precision": "year",
+      "release_kind": "公開予定",
+      "access_status": "公開予定（未確認）",
+      "review_status": "needs_check",
+      "event_date": "2027-01-01",
+      "event_date_precision": "day",
+      "content_hash": "9d9d14eb088c033e",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-25T03:46:54+00:00",
+      "last_seen_at": "2026-12-25T03:47:06+00:00",
+      "about_ja": "予定：スイスDDS 1996年版",
+      "about_en": "Planned: Swiss DDS 1996",
+      "summary_en": "Scheduled Jan 1, 2027 launch of DDS 1996 covering EU talks, dormant accounts, Bosnia, and Jiang Zemin's visit.",
+      "source_name_ja": "スイス・Dodis（外交文書集 DDS）",
+      "source_name_orig": "Diplomatic Documents of Switzerland (Dodis)",
+      "source_official_url": "https://www.dodis.ch/fr/DDS-Volumes",
+      "source_terms_note": "2026-12-25 200 OK",
+      "aliases": [],
+      "subject_countries": [
+        "CH",
+        "CN"
+      ],
+      "topics": [
+        "Dodis",
+        "公開予定",
+        "スイス外交文書"
+      ],
+      "events": [
+        {
+          "id": 61,
+          "record_id": 51,
+          "event_type": "baseline",
+          "event_date": "2027-01-01",
+          "date_precision": "day",
+          "observed_at": "2026-12-25T03:46:54+00:00",
+          "source_url": "https://www.dodis.ch/de/vernissage1996",
+          "note": "2026-12-25 v3統合仕様記載のDodis告知",
+          "diff_hash": "25b37fc55023a844"
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "source_id": "au-naa",
+      "source_country": "AU",
+      "origin_id": "au-naa:cabinet-2006-planned",
+      "title_orig": "Australia 2006 Cabinet Records (Expected Jan 1, 2027)",
+      "title_ja": "【公開予定】豪州 2006年閣議文書（20年ルール年次公開見込み）",
+      "summary_ja": "豪州20年ルールに基づく2027年1月1日公開見込みの閣議文書。実公開・全文URLは期日後に公式確認が必要。",
+      "url": "https://www.naa.gov.au/about-us/media/annual-cabinet-records",
+      "record_date": "2006",
+      "record_date_precision": "year",
+      "release_kind": "公開予定",
+      "access_status": "公開予定（未確認）",
+      "review_status": "needs_check",
+      "event_date": "2027-01-01",
+      "event_date_precision": "day",
+      "content_hash": "9635b5e7877907ab",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-25T03:46:54+00:00",
+      "last_seen_at": "2026-12-25T03:47:06+00:00",
+      "about_ja": "予定：豪州2006年閣議文書",
+      "about_en": "Planned: AU 2006 Cabinet",
+      "summary_en": "Expected annual release of 2006 Australian Cabinet records on Jan 1, 2027 (verify after release).",
+      "source_name_ja": "豪州・国立公文書館 (NAA)",
+      "source_name_orig": "National Archives of Australia",
+      "source_official_url": "https://www.naa.gov.au/explore-collection/cabinet/latest-cabinet-release",
+      "source_terms_note": "2026-12-25 Read timeout（自動取得停止・手動確認）",
+      "aliases": [],
+      "subject_countries": [
+        "AU"
+      ],
+      "topics": [
+        "NAA",
+        "公開予定",
+        "閣議文書"
+      ],
+      "events": [
+        {
+          "id": 59,
+          "record_id": 49,
+          "event_type": "baseline",
+          "event_date": "2027-01-01",
+          "date_precision": "day",
+          "observed_at": "2026-12-25T03:46:54+00:00",
+          "source_url": "https://www.naa.gov.au/about-us/media/annual-cabinet-records",
+          "note": "制度上の予定日（実公開未確認）",
+          "diff_hash": "3393acb4a11010b7"
+        }
+      ]
+    },
     {
       "id": 2,
       "source_id": "us-nsa",
@@ -461,7 +750,7 @@
       "content_hash": "d702c0ec58b35100",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:12+00:00",
-      "last_seen_at": "2026-12-25T03:39:55+00:00",
+      "last_seen_at": "2026-12-25T03:47:07+00:00",
       "about_ja": "1999年露・プーチン後継選定",
       "about_en": "1999 Putin-Yeltsin transition",
       "summary_en": "Declassified U.S. cables and memcons on Boris Yeltsin's 1999 choice of Vladimir Putin as successor (Briefing Book #939; includes previously released records).",
@@ -521,7 +810,7 @@
       "content_hash": "12e8fe430247da1e",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:11+00:00",
-      "last_seen_at": "2026-12-25T03:39:54+00:00",
+      "last_seen_at": "2026-12-25T03:47:06+00:00",
       "about_ja": "特別審査・1995年外交記録14冊",
       "about_en": "Special release: 1995 files (14)",
       "summary_en": "Japan MOFA year-end special release (Dec 23, 2026) opening 14 diplomatic files from 1995. Manually seeded (auto-fetch paused on HTTP 403).",
@@ -584,7 +873,7 @@
       "content_hash": "2e86a7bd842e6d5a",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:12+00:00",
-      "last_seen_at": "2026-12-25T03:39:55+00:00",
+      "last_seen_at": "2026-12-25T03:47:07+00:00",
       "about_ja": "チリ軍政・人権侵害とICE",
       "about_en": "Chile junta & human rights case",
       "summary_en": "Declassified records examining human rights abuses under Chile's military regime and U.S. immigration/legal handling of Armando Fernández Larios.",
@@ -624,6 +913,106 @@
       ]
     },
     {
+      "id": 47,
+      "source_id": "kr-mofa",
+      "source_country": "KR",
+      "origin_id": "kr-mois:131538",
+      "title_orig": "ROK Presidential Archives Online Release (71,000 records)",
+      "title_ja": "韓国 大統領記録7.1万件オンライン公開（2026年12月）",
+      "summary_ja": "南北国連加盟、ASEAN+3/EAS、半導体・電池、物流・住宅政策等を含むオンライン公開（年間10.2万件）。2027年は年100万件目標。",
+      "url": "https://mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=131538",
+      "record_date": null,
+      "record_date_precision": "unknown",
+      "release_kind": "新規電子化",
+      "access_status": "全文オンライン（対象資料による）",
+      "review_status": "needs_check",
+      "event_date": "2026-12-08",
+      "event_date_precision": "day",
+      "content_hash": "d6b776851094b08a",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-25T03:46:54+00:00",
+      "last_seen_at": "2026-12-25T03:47:06+00:00",
+      "about_ja": "韓国大統領記録・7.1万件電子化",
+      "about_en": "ROK presidential online (71k)",
+      "summary_en": "Online release of 71,000 South Korean presidential records covering ASEAN+3/EAS, semiconductors, logistics, and domestic policy.",
+      "source_name_ja": "韓国・外交部 外交史料館",
+      "source_name_orig": "MOFA Diplomatic Archives (Republic of Korea)",
+      "source_official_url": "https://diplomaticarchives.mofa.go.kr/new/open/list.jsp",
+      "source_terms_note": "2026-12-25 200 OK",
+      "aliases": [],
+      "subject_countries": [
+        "KR"
+      ],
+      "topics": [
+        "大統領記録",
+        "オンライン公開"
+      ],
+      "events": [
+        {
+          "id": 57,
+          "record_id": 47,
+          "event_type": "baseline",
+          "event_date": "2026-12-08",
+          "date_precision": "day",
+          "observed_at": "2026-12-25T03:46:54+00:00",
+          "source_url": "https://mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=131538",
+          "note": "2026-12-25 v3統合仕様記載の行政安全部公式発表",
+          "diff_hash": "8d604df69ee17794"
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "source_id": "de-aapd",
+      "source_country": "DE",
+      "origin_id": "de-aapd:1995-vol",
+      "title_orig": "AAPD 1995: Documents on German Foreign Policy (2 vols)",
+      "title_ja": "ドイツ外交文書集 AAPD 1995（2巻・1,906頁）",
+      "summary_ja": "NATO拡大、ユーロ導入議論、対露外交、国連改革、アジア外交を収録した編集史料集（2026-12-07刊行発表）。",
+      "url": "https://www.ifz-muenchen.de/publikationen/ea/akten-zur-auswaertigen-politik-der-bundesrepublik-deutschland-1995",
+      "record_date": "1995",
+      "record_date_precision": "year",
+      "release_kind": "編集史料集公刊",
+      "access_status": "刊行案内（本文閲覧は個別確認）",
+      "review_status": "needs_check",
+      "event_date": "2026-12-07",
+      "event_date_precision": "day",
+      "content_hash": "5a9ef51b75324d41",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-25T03:46:54+00:00",
+      "last_seen_at": "2026-12-25T03:47:06+00:00",
+      "about_ja": "独外交文書集 AAPD 1995（2巻）",
+      "about_en": "Germany AAPD 1995 (2 vols)",
+      "summary_en": "Two-volume edited compilation of 1995 German foreign policy documents covering NATO enlargement, the euro, Russia, and Asia.",
+      "source_name_ja": "ドイツ・IfZ 外交文書集 (AAPD)",
+      "source_name_orig": "IfZ Akten zur Auswärtigen Politik der Bundesrepublik Deutschland",
+      "source_official_url": "https://www.ifz-muenchen.de/aapd",
+      "source_terms_note": "2026-12-25 200 OK",
+      "aliases": [],
+      "subject_countries": [
+        "DE",
+        "RU"
+      ],
+      "topics": [
+        "AAPD",
+        "ドイツ外交文書",
+        "NATO"
+      ],
+      "events": [
+        {
+          "id": 60,
+          "record_id": 50,
+          "event_type": "baseline",
+          "event_date": "2026-12-07",
+          "date_precision": "day",
+          "observed_at": "2026-12-25T03:46:54+00:00",
+          "source_url": "https://www.ifz-muenchen.de/publikationen/ea/akten-zur-auswaertigen-politik-der-bundesrepublik-deutschland-1995",
+          "note": "2026-12-25 v3統合仕様記載のIfZ公式発表",
+          "diff_hash": "d84ce52998acbcfd"
+        }
+      ]
+    },
+    {
       "id": 5,
       "source_id": "us-nsa",
       "source_country": "US",
@@ -642,7 +1031,7 @@
       "content_hash": "0799ca29f3f72993",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:12+00:00",
-      "last_seen_at": "2026-12-25T03:39:55+00:00",
+      "last_seen_at": "2026-12-25T03:47:07+00:00",
       "about_ja": "米露外交・タルボット追悼特集",
       "about_en": "Strobe Talbott & Russia diplomacy",
       "summary_en": "Documentary appreciation and archival retrospective honoring former Deputy Secretary of State Strobe Talbott.",
@@ -691,7 +1080,7 @@
       "content_hash": "b6ea7d2457aec131",
       "is_baseline": 0,
       "first_seen_at": "2026-12-25T03:39:54+00:00",
-      "last_seen_at": "2026-12-25T03:39:54+00:00",
+      "last_seen_at": "2026-12-25T03:47:06+00:00",
       "about_ja": "通常公開・APEC/半導体/WTO等",
       "about_en": "Regular release: APEC, chips, WTO",
       "summary_en": "Nov 30, 2026 regular release summary PDF covering Seattle APEC talks (2026-1041), US-Japan semiconductors (1109), China WTO/APEC (1112), and Uruguay Round agriculture (1113).",
@@ -745,7 +1134,7 @@
       "content_hash": "d08107c2aaf0cc24",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:12+00:00",
-      "last_seen_at": "2026-12-25T03:39:55+00:00",
+      "last_seen_at": "2026-12-25T03:47:07+00:00",
       "about_ja": "イラン・コントラ事件40周年",
       "about_en": "Iran-Contra 40th anniversary",
       "summary_en": "40th-anniversary briefing book on the Reagan administration's Iran-Contra affair.",
@@ -805,7 +1194,7 @@
       "content_hash": "e74b88c6329efb19",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:14+00:00",
-      "last_seen_at": "2026-12-25T01:53:16+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "JACARオンライン講座動画",
       "about_en": "JACAR seminar video release",
       "summary_en": "Notice that a recorded JACAR online seminar video is now available (commentary resource, not a new primary file).",
@@ -822,6 +1211,17 @@
         "デジタル公開"
       ],
       "events": [
+        {
+          "id": 84,
+          "record_id": 29,
+          "event_type": "状態変更",
+          "event_date": "2026-11-17",
+          "date_precision": "day",
+          "observed_at": "2026-12-25T03:46:58+00:00",
+          "source_url": "https://www.jacar.go.jp/wp/janews/contents/2767/",
+          "note": "原題更新",
+          "diff_hash": "9c927809a20d4552"
+        },
         {
           "id": 29,
           "record_id": 29,
@@ -854,7 +1254,7 @@
       "content_hash": "bace3ad6a7cd6d58",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:12+00:00",
-      "last_seen_at": "2026-12-25T03:39:55+00:00",
+      "last_seen_at": "2026-12-25T03:47:07+00:00",
       "about_ja": "CIA対キューバ秘密工作史料",
       "about_en": "CIA covert ops in Cuba",
       "summary_en": "Declassified documents on the CIA's covert operations playbook in Cuba, focusing on the AMTRUNK precedent.",
@@ -914,7 +1314,7 @@
       "content_hash": "897bb80744ddd16e",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:14+00:00",
-      "last_seen_at": "2026-12-25T01:53:16+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "大分大史料の閲覧復旧案内",
       "about_en": "Archive access outage resolved",
       "summary_en": "Service notice confirming temporary access interruption and restoration for Oita University's archival collection.",
@@ -931,6 +1331,17 @@
         "デジタル公開"
       ],
       "events": [
+        {
+          "id": 85,
+          "record_id": 30,
+          "event_type": "状態変更",
+          "event_date": "2026-11-10",
+          "date_precision": "day",
+          "observed_at": "2026-12-25T03:46:58+00:00",
+          "source_url": "https://www.jacar.go.jp/wp/janews/service/2763/",
+          "note": "原題更新",
+          "diff_hash": "b1397be0ffee0c03"
+        },
         {
           "id": 30,
           "record_id": 30,
@@ -963,7 +1374,7 @@
       "content_hash": "336b93ed8270565c",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:12+00:00",
-      "last_seen_at": "2026-12-25T03:39:55+00:00",
+      "last_seen_at": "2026-12-25T03:47:07+00:00",
       "about_ja": "コロンビア紛争・最高幹部関与",
       "about_en": "Colombia conflict accountability",
       "summary_en": "Briefing book compiling U.S. reporting on senior-level ties to violence and paramilitary activity in Colombia.",
@@ -1021,7 +1432,7 @@
       "content_hash": "6c66b240cc1cbf21",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:14+00:00",
-      "last_seen_at": "2026-12-25T01:53:16+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "JACAR検索機能の改修案内",
       "about_en": "JACAR search feature update",
       "summary_en": "Announcement of search functionality updates to the JACAR digital archive database.",
@@ -1038,6 +1449,17 @@
         "デジタル公開"
       ],
       "events": [
+        {
+          "id": 87,
+          "record_id": 32,
+          "event_type": "状態変更",
+          "event_date": "2026-10-30",
+          "date_precision": "day",
+          "observed_at": "2026-12-25T03:46:58+00:00",
+          "source_url": "https://www.jacar.go.jp/wp/janews/others/2736/",
+          "note": "原題更新",
+          "diff_hash": "e50a880f1a947676"
+        },
         {
           "id": 32,
           "record_id": 32,
@@ -1070,7 +1492,7 @@
       "content_hash": "e23a044eccbbd239",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:14+00:00",
-      "last_seen_at": "2026-12-25T01:53:16+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "福田康夫元首相の追悼掲載",
       "about_en": "Memorial notice (Yasuo Fukuda)",
       "summary_en": "JACAR memorial post regarding former Prime Minister Yasuo Fukuda (institutional news, not a record release).",
@@ -1087,6 +1509,17 @@
         "デジタル公開"
       ],
       "events": [
+        {
+          "id": 86,
+          "record_id": 31,
+          "event_type": "状態変更",
+          "event_date": "2026-10-30",
+          "date_precision": "day",
+          "observed_at": "2026-12-25T03:46:58+00:00",
+          "source_url": "https://www.jacar.go.jp/wp/janews/others/2748/",
+          "note": "原題更新",
+          "diff_hash": "2456589b295d0a32"
+        },
         {
           "id": 31,
           "record_id": 31,
@@ -1119,7 +1552,7 @@
       "content_hash": "a04ff27c37941525",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:12+00:00",
-      "last_seen_at": "2026-12-25T03:39:55+00:00",
+      "last_seen_at": "2026-12-25T03:47:07+00:00",
       "about_ja": "クバーナ航空455便爆破50年",
       "about_en": "Cubana Flight 455 bombing",
       "summary_en": "50th-anniversary collection of declassified U.S. documents on the 1976 bombing of Cubana Flight 455.",
@@ -1177,7 +1610,7 @@
       "content_hash": "b2db82a389bda6a4",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:12+00:00",
-      "last_seen_at": "2026-12-25T03:39:55+00:00",
+      "last_seen_at": "2026-12-25T03:47:07+00:00",
       "about_ja": "レイキャビク米ソ首脳会談40年",
       "about_en": "1986 Reykjavik Summit (40 yrs)",
       "summary_en": "40th-anniversary briefing book revisiting the 1986 Reagan-Gorbachev summit in Reykjavik.",
@@ -1237,7 +1670,7 @@
       "content_hash": "4bdfb0415bdadaad",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:13+00:00",
-      "last_seen_at": "2026-12-25T01:53:16+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "南米外交（1981–88・第16巻）",
       "about_en": "South America (1981-88, Vol. XVI)",
       "summary_en": "Official U.S. State Department compilation covering U.S. policy toward South America (1981–1988).",
@@ -1254,6 +1687,17 @@
         "外交文書集"
       ],
       "events": [
+        {
+          "id": 72,
+          "record_id": 17,
+          "event_type": "状態変更",
+          "event_date": "2026-09-18",
+          "date_precision": "day",
+          "observed_at": "2026-12-25T03:46:58+00:00",
+          "source_url": "https://history.state.gov/historicaldocuments/frus1981-88v16",
+          "note": "原題更新",
+          "diff_hash": "2ca9b113a99711f4"
+        },
         {
           "id": 17,
           "record_id": 17,
@@ -1286,7 +1730,7 @@
       "content_hash": "4e72746c8d799c60",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:14+00:00",
-      "last_seen_at": "2026-12-25T01:53:16+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "JACARオンライン講座案内",
       "about_en": "JACAR seminar notice (ended)",
       "summary_en": "Past event notice for a JACAR online seminar.",
@@ -1303,6 +1747,17 @@
         "デジタル公開"
       ],
       "events": [
+        {
+          "id": 88,
+          "record_id": 33,
+          "event_type": "状態変更",
+          "event_date": "2026-09-16",
+          "date_precision": "day",
+          "observed_at": "2026-12-25T03:46:58+00:00",
+          "source_url": "https://www.jacar.go.jp/wp/janews/others/2729/",
+          "note": "原題更新",
+          "diff_hash": "7f4a8d4b088db914"
+        },
         {
           "id": 33,
           "record_id": 33,
@@ -1335,7 +1790,7 @@
       "content_hash": "eee91d10e6f43ccc",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:14+00:00",
-      "last_seen_at": "2026-12-25T01:53:16+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "JACAR広報誌・第50号発行",
       "about_en": "JACAR Newsletter No. 50",
       "summary_en": "Publication notice for JACAR Newsletter issue No. 50.",
@@ -1352,6 +1807,17 @@
         "デジタル公開"
       ],
       "events": [
+        {
+          "id": 89,
+          "record_id": 34,
+          "event_type": "状態変更",
+          "event_date": "2026-08-31",
+          "date_precision": "day",
+          "observed_at": "2026-12-25T03:46:58+00:00",
+          "source_url": "https://www.jacar.go.jp/wp/janews/newsletter/2715/",
+          "note": "原題更新",
+          "diff_hash": "a19a5666b3cf6d28"
+        },
         {
           "id": 34,
           "record_id": 34,
@@ -1384,7 +1850,7 @@
       "content_hash": "79d603e926939398",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:14+00:00",
-      "last_seen_at": "2026-12-25T01:53:16+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "昭和100年展「日本とアジア」",
       "about_en": "Online exhibit: Postwar Asia",
       "summary_en": "Digital exhibition by JACAR exploring postwar relations between Japan and neighboring Asian nations.",
@@ -1401,6 +1867,17 @@
         "デジタル公開"
       ],
       "events": [
+        {
+          "id": 90,
+          "record_id": 35,
+          "event_type": "状態変更",
+          "event_date": "2026-08-14",
+          "date_precision": "day",
+          "observed_at": "2026-12-25T03:46:58+00:00",
+          "source_url": "https://www.jacar.go.jp/wp/janews/contents/2694/",
+          "note": "原題更新",
+          "diff_hash": "8b66bf62df85eadb"
+        },
         {
           "id": 35,
           "record_id": 35,
@@ -1433,7 +1910,7 @@
       "content_hash": "34f4398cca7b7951",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:14+00:00",
-      "last_seen_at": "2026-12-25T01:53:16+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "多言語ブラウザ翻訳の案内",
       "about_en": "Multilingual browsing guide",
       "summary_en": "Usage note explaining how to browse JACAR in multiple languages via browser translation tools.",
@@ -1450,6 +1927,17 @@
         "デジタル公開"
       ],
       "events": [
+        {
+          "id": 91,
+          "record_id": 36,
+          "event_type": "状態変更",
+          "event_date": "2026-07-16",
+          "date_precision": "day",
+          "observed_at": "2026-12-25T03:46:58+00:00",
+          "source_url": "https://www.jacar.go.jp/wp/janews/others/2689/",
+          "note": "原題更新",
+          "diff_hash": "338b3e55e9e213ff"
+        },
         {
           "id": 36,
           "record_id": 36,
@@ -1482,7 +1970,7 @@
       "content_hash": "17ca5f4ad3dc74e8",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:14+00:00",
-      "last_seen_at": "2026-12-25T01:53:16+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "返還映画コレクション上映",
       "about_en": "Returned film collection event",
       "summary_en": "Event announcement for a screening series featuring repatriated historical films.",
@@ -1499,6 +1987,17 @@
         "デジタル公開"
       ],
       "events": [
+        {
+          "id": 92,
+          "record_id": 37,
+          "event_type": "状態変更",
+          "event_date": "2026-07-03",
+          "date_precision": "day",
+          "observed_at": "2026-12-25T03:46:58+00:00",
+          "source_url": "https://www.jacar.go.jp/wp/janews/others/2683/",
+          "note": "原題更新",
+          "diff_hash": "05a2775e31644950"
+        },
         {
           "id": 37,
           "record_id": 37,
@@ -1531,7 +2030,7 @@
       "content_hash": "5b71dbf4852a4706",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:14+00:00",
-      "last_seen_at": "2026-12-25T01:53:16+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "インドネシア代表団の訪問",
       "about_en": "Indonesian delegation visit",
       "summary_en": "Visit report of an Indonesian Foreign Ministry delegation to the National Archives of Japan.",
@@ -1549,6 +2048,17 @@
       ],
       "events": [
         {
+          "id": 93,
+          "record_id": 38,
+          "event_type": "状態変更",
+          "event_date": "2026-06-26",
+          "date_precision": "day",
+          "observed_at": "2026-12-25T03:46:58+00:00",
+          "source_url": "https://www.jacar.go.jp/wp/janews/others/2680/",
+          "note": "原題更新",
+          "diff_hash": "6f4a4c237916647a"
+        },
+        {
           "id": 38,
           "record_id": 38,
           "event_type": "baseline",
@@ -1558,6 +2068,160 @@
           "source_url": "https://www.jacar.go.jp/wp/janews/others/2680/",
           "note": "JACAR新着情報フィード（/wp/janews/）",
           "diff_hash": "c16bd500ece92da9"
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "source_id": "kr-mofa",
+      "source_country": "KR",
+      "origin_id": "kr-mofa:press-377063",
+      "title_orig": "33rd ROK Diplomatic Records Release (2,621 vols, 1995)",
+      "title_ja": "韓国外交部 第33次外交文書公開（1995年中心・2,621冊約37万頁）",
+      "summary_ja": "村山談話、金泳三訪米、江沢民訪韓など1995年を中心とした外交記録の一般公開（2026-03-31発表）。",
+      "url": "https://www.mofa.go.kr/www/brd/m_4080/view.do?page=4&pitem=50&seq=377063",
+      "record_date": "1995",
+      "record_date_precision": "year",
+      "release_kind": "原本閲覧公開",
+      "access_status": "目録公開・館内閲覧（個別確認）",
+      "review_status": "needs_check",
+      "event_date": "2026-03-31",
+      "event_date_precision": "day",
+      "content_hash": "7e37bfb6ee12e58c",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-25T03:46:54+00:00",
+      "last_seen_at": "2026-12-25T03:47:06+00:00",
+      "about_ja": "韓国1995年外交文書・2,621冊",
+      "about_en": "ROK 1995 release (2,621 vols)",
+      "summary_en": "2026-03-31 release of 2,621 volumes (~370k pages) of South Korean diplomatic records centered on 1995.",
+      "source_name_ja": "韓国・外交部 外交史料館",
+      "source_name_orig": "MOFA Diplomatic Archives (Republic of Korea)",
+      "source_official_url": "https://diplomaticarchives.mofa.go.kr/new/open/list.jsp",
+      "source_terms_note": "2026-12-25 200 OK",
+      "aliases": [],
+      "subject_countries": [
+        "KR",
+        "JP",
+        "US",
+        "CN"
+      ],
+      "topics": [
+        "韓国外交史料館",
+        "外交文書公開"
+      ],
+      "events": [
+        {
+          "id": 56,
+          "record_id": 46,
+          "event_type": "baseline",
+          "event_date": "2026-03-31",
+          "date_precision": "day",
+          "observed_at": "2026-12-25T03:46:54+00:00",
+          "source_url": "https://www.mofa.go.kr/www/brd/m_4080/view.do?page=4&pitem=50&seq=377063",
+          "note": "2026-12-25 v3統合仕様記載の韓国外交部公式発表",
+          "diff_hash": "ce6646e3e96cdc0f"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "source_id": "ch-dodis",
+      "source_country": "CH",
+      "origin_id": "ch-dodis:dds-1995",
+      "title_orig": "New Documents on Swiss Foreign Policy 1995 (DDS)",
+      "title_ja": "スイス外交文書集 DDS 1995年版（新規公開）",
+      "summary_ja": "EU交渉、アジア・中南米外交、難民政策等を収録した年次編集史料集（2026-01-01公開）。",
+      "url": "https://www.dodis.ch/de/neue-dokumente-zur-schweizer-aussenpolitik-1995",
+      "record_date": "1995",
+      "record_date_precision": "year",
+      "release_kind": "編集史料集公刊",
+      "access_status": "全文オンライン（Dodis DB）",
+      "review_status": "needs_check",
+      "event_date": "2026-01-01",
+      "event_date_precision": "day",
+      "content_hash": "2804b9219e029ac5",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-25T03:46:54+00:00",
+      "last_seen_at": "2026-12-25T03:47:06+00:00",
+      "about_ja": "スイス外交文書集 DDS 1995年版",
+      "about_en": "Swiss DDS 1995 volume",
+      "summary_en": "Annual DDS 1995 edited collection covering Swiss EU negotiations, Asia/Latin America, and refugee policy.",
+      "source_name_ja": "スイス・Dodis（外交文書集 DDS）",
+      "source_name_orig": "Diplomatic Documents of Switzerland (Dodis)",
+      "source_official_url": "https://www.dodis.ch/fr/DDS-Volumes",
+      "source_terms_note": "2026-12-25 200 OK",
+      "aliases": [],
+      "subject_countries": [
+        "CH"
+      ],
+      "topics": [
+        "Dodis",
+        "スイス外交文書"
+      ],
+      "events": [
+        {
+          "id": 62,
+          "record_id": 52,
+          "event_type": "baseline",
+          "event_date": "2026-01-01",
+          "date_precision": "day",
+          "observed_at": "2026-12-25T03:46:54+00:00",
+          "source_url": "https://www.dodis.ch/de/neue-dokumente-zur-schweizer-aussenpolitik-1995",
+          "note": "2026-12-25 v3統合仕様記載のDodis公式告知",
+          "diff_hash": "1ad6b8a3af983578"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "source_id": "au-naa",
+      "source_country": "AU",
+      "origin_id": "au-naa:cabinet-2005",
+      "title_orig": "National Archives of Australia: 2005 Cabinet Records Release",
+      "title_ja": "豪州国立公文書館：2005年閣議文書公開（20年ルール）",
+      "summary_ja": "EAS（JH2005/34）、WTO・FTA（/85）、ASEAN TAC（/199）、対中FTA（/225）、APEC 2007方針（/257）等。公式短要約はAI生成のため原文確認要。",
+      "url": "https://www.naa.gov.au/explore-collection/cabinet/latest-cabinet-release",
+      "record_date": "2005",
+      "record_date_precision": "year",
+      "release_kind": "原本閲覧公開",
+      "access_status": "全文オンライン（個別確認）",
+      "review_status": "needs_check",
+      "event_date": "2026-01-01",
+      "event_date_precision": "day",
+      "content_hash": "b9b29172561dab92",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-25T03:46:54+00:00",
+      "last_seen_at": "2026-12-25T03:47:06+00:00",
+      "about_ja": "豪州2005年閣議文書（20年規則）",
+      "about_en": "AU 2005 Cabinet records",
+      "summary_en": "2005 Australian Cabinet release under the 20-year rule covering EAS, WTO/FTAs, China FTA, and APEC 2007 policy.",
+      "source_name_ja": "豪州・国立公文書館 (NAA)",
+      "source_name_orig": "National Archives of Australia",
+      "source_official_url": "https://www.naa.gov.au/explore-collection/cabinet/latest-cabinet-release",
+      "source_terms_note": "2026-12-25 Read timeout（自動取得停止・手動確認）",
+      "aliases": [],
+      "subject_countries": [
+        "AU",
+        "CN",
+        "US"
+      ],
+      "topics": [
+        "NAA",
+        "閣議文書",
+        "APEC",
+        "FTA"
+      ],
+      "events": [
+        {
+          "id": 58,
+          "record_id": 48,
+          "event_type": "baseline",
+          "event_date": "2026-01-01",
+          "date_precision": "day",
+          "observed_at": "2026-12-25T03:46:54+00:00",
+          "source_url": "https://www.naa.gov.au/explore-collection/cabinet/latest-cabinet-release",
+          "note": "接続タイムアウトのため手動シード登録（v3統合仕様参照）",
+          "diff_hash": "c0efdc1bb6602b87"
         }
       ]
     },
@@ -1580,7 +2244,7 @@
       "content_hash": "ad8eabda8b98032d",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:13+00:00",
-      "last_seen_at": "2026-12-25T01:53:16+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "START I核軍縮（ブッシュ父期）",
       "about_en": "START I talks (1989-91, Vol. XXXI)",
       "summary_en": "Official FRUS volume documenting the George H.W. Bush administration's START I negotiations (1989–1991).",
@@ -1597,6 +2261,17 @@
         "外交文書集"
       ],
       "events": [
+        {
+          "id": 73,
+          "record_id": 18,
+          "event_type": "状態変更",
+          "event_date": "2025-09-30",
+          "date_precision": "day",
+          "observed_at": "2026-12-25T03:46:58+00:00",
+          "source_url": "https://history.state.gov/historicaldocuments/frus1989-92v31",
+          "note": "原題更新",
+          "diff_hash": "ed99608fd9778866"
+        },
         {
           "id": 18,
           "record_id": 18,
@@ -1629,7 +2304,7 @@
       "content_hash": "e2492549087bbf65",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:13+00:00",
-      "last_seen_at": "2026-12-25T01:53:16+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "西欧外交（カーター期・第27巻）",
       "about_en": "Western Europe (1977-80, Vol. XXVII)",
       "summary_en": "Official FRUS volume covering U.S. relations with Western Europe during the Carter administration.",
@@ -1646,6 +2321,17 @@
         "外交文書集"
       ],
       "events": [
+        {
+          "id": 74,
+          "record_id": 19,
+          "event_type": "状態変更",
+          "event_date": "2025-08-22",
+          "date_precision": "day",
+          "observed_at": "2026-12-25T03:46:58+00:00",
+          "source_url": "https://history.state.gov/historicaldocuments/frus1977-80v27",
+          "note": "原題更新",
+          "diff_hash": "34d001cde4ee9060"
+        },
         {
           "id": 19,
           "record_id": 19,
@@ -1678,7 +2364,7 @@
       "content_hash": "94bf279cf2bc5f5d",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:13+00:00",
-      "last_seen_at": "2026-12-25T01:53:16+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "米国家安全保障政策（1985–88）",
       "about_en": "U.S. Natl Security (1985-88)",
       "summary_en": "Official FRUS volume on U.S. national security policy during the second Reagan term (1985–1988).",
@@ -1695,6 +2381,17 @@
         "外交文書集"
       ],
       "events": [
+        {
+          "id": 75,
+          "record_id": 20,
+          "event_type": "状態変更",
+          "event_date": "2025-08-01",
+          "date_precision": "day",
+          "observed_at": "2026-12-25T03:46:58+00:00",
+          "source_url": "https://history.state.gov/historicaldocuments/frus1981-88v44p1",
+          "note": "原題更新",
+          "diff_hash": "01714f4aa2acbcca"
+        },
         {
           "id": 20,
           "record_id": 20,
@@ -1727,7 +2424,7 @@
       "content_hash": "9afa408442d16583",
       "is_baseline": 0,
       "first_seen_at": "2026-12-25T03:39:55+00:00",
-      "last_seen_at": "2026-12-25T03:39:55+00:00",
+      "last_seen_at": "2026-12-25T03:47:07+00:00",
       "about_ja": "",
       "about_en": "",
       "summary_en": "",
@@ -1776,7 +2473,7 @@
       "content_hash": "52a96e81236b4831",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:13+00:00",
-      "last_seen_at": "2026-12-25T01:53:16+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "北アフリカ外交（1981–88）",
       "about_en": "North Africa (1981-88, Vol. XXIV)",
       "summary_en": "Official FRUS volume on U.S. policy toward North Africa (1981–1988).",
@@ -1793,6 +2490,17 @@
         "外交文書集"
       ],
       "events": [
+        {
+          "id": 76,
+          "record_id": 21,
+          "event_type": "状態変更",
+          "event_date": "2024-12-06",
+          "date_precision": "day",
+          "observed_at": "2026-12-25T03:46:58+00:00",
+          "source_url": "https://history.state.gov/historicaldocuments/frus1981-88v24",
+          "note": "原題更新",
+          "diff_hash": "9ac7fdd111512b73"
+        },
         {
           "id": 21,
           "record_id": 21,
@@ -1825,7 +2533,7 @@
       "content_hash": "9e00387149ab2201",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:13+00:00",
-      "last_seen_at": "2026-12-25T01:53:16+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "国際経済・累積債務・対外援助",
       "about_en": "Int'l Econ / Debt / Aid (1981-88)",
       "summary_en": "Official FRUS volume covering international economic development, debt crises, and foreign assistance (1981–1988).",
@@ -1842,6 +2550,17 @@
         "外交文書集"
       ],
       "events": [
+        {
+          "id": 77,
+          "record_id": 22,
+          "event_type": "状態変更",
+          "event_date": "2024-09-03",
+          "date_precision": "day",
+          "observed_at": "2026-12-25T03:46:58+00:00",
+          "source_url": "https://history.state.gov/historicaldocuments/frus1981-88v38",
+          "note": "原題更新",
+          "diff_hash": "adddb1e99c5e60af"
+        },
         {
           "id": 22,
           "record_id": 22,
@@ -1874,7 +2593,7 @@
       "content_hash": "69c3bbbd2763f241",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:13+00:00",
-      "last_seen_at": "2026-12-25T01:53:16+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "米国家安全保障政策（1977–80）",
       "about_en": "U.S. Natl Security (1977-80)",
       "summary_en": "Official FRUS volume on U.S. national security policy during the Carter administration.",
@@ -1891,6 +2610,17 @@
         "外交文書集"
       ],
       "events": [
+        {
+          "id": 78,
+          "record_id": 23,
+          "event_type": "状態変更",
+          "event_date": "2024-03-06",
+          "date_precision": "day",
+          "observed_at": "2026-12-25T03:46:58+00:00",
+          "source_url": "https://history.state.gov/historicaldocuments/frus1977-80v04",
+          "note": "原題更新",
+          "diff_hash": "5b021d1088fcbf0f"
+        },
         {
           "id": 23,
           "record_id": 23,
@@ -1923,7 +2653,7 @@
       "content_hash": "f31d0eae72d5c8e6",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:13+00:00",
-      "last_seen_at": "2026-12-25T01:53:16+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "東欧外交（冷戦末期・第10巻）",
       "about_en": "Eastern Europe (1981-88, Vol. X)",
       "summary_en": "Official FRUS volume on U.S. policy toward Eastern Europe (1981–1988).",
@@ -1940,6 +2670,17 @@
         "外交文書集"
       ],
       "events": [
+        {
+          "id": 79,
+          "record_id": 24,
+          "event_type": "状態変更",
+          "event_date": "2023-12-07",
+          "date_precision": "day",
+          "observed_at": "2026-12-25T03:46:58+00:00",
+          "source_url": "https://history.state.gov/historicaldocuments/frus1981-88v10",
+          "note": "原題更新",
+          "diff_hash": "720a205d35686c2e"
+        },
         {
           "id": 24,
           "record_id": 24,
@@ -1972,7 +2713,7 @@
       "content_hash": "81975b20cc72b8eb",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:13+00:00",
-      "last_seen_at": "2026-12-25T01:53:16+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "レーガン外交政策の基礎（第1巻）",
       "about_en": "Foundations of Reagan Policy",
       "summary_en": "Official FRUS volume compiling foundational policy documents of the Reagan administration.",
@@ -1989,6 +2730,17 @@
         "外交文書集"
       ],
       "events": [
+        {
+          "id": 80,
+          "record_id": 25,
+          "event_type": "状態変更",
+          "event_date": "2022-09-09",
+          "date_precision": "day",
+          "observed_at": "2026-12-25T03:46:58+00:00",
+          "source_url": "https://history.state.gov/historicaldocuments/frus1981-88v01",
+          "note": "原題更新",
+          "diff_hash": "1cccef99d04242b8"
+        },
         {
           "id": 25,
           "record_id": 25,
@@ -2021,7 +2773,7 @@
       "content_hash": "cac86a6607c234b0",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:12+00:00",
-      "last_seen_at": "2026-12-25T03:39:55+00:00",
+      "last_seen_at": "2026-12-25T03:47:07+00:00",
       "about_ja": "NATOサイバー支援作戦文書",
       "about_en": "NATO cyberspace ops (Baltic Ghost)",
       "summary_en": "NSA Cyber Vault briefing book documenting U.S. and NATO cyberspace support efforts (Baltic Ghost).",
@@ -2128,7 +2880,7 @@
       "content_hash": "8113bf461cc3cd27",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:13+00:00",
-      "last_seen_at": "2026-12-25T01:53:16+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "START I核軍縮（レーガン期）",
       "about_en": "START I talks (1981-88, Vol. XI)",
       "summary_en": "Official FRUS volume covering START I arms control negotiations (1981–1988).",
@@ -2145,6 +2897,17 @@
         "外交文書集"
       ],
       "events": [
+        {
+          "id": 81,
+          "record_id": 26,
+          "event_type": "状態変更",
+          "event_date": "2021-04-22",
+          "date_precision": "day",
+          "observed_at": "2026-12-25T03:46:58+00:00",
+          "source_url": "https://history.state.gov/historicaldocuments/frus1981-88v11",
+          "note": "原題更新",
+          "diff_hash": "3f3c8d4db7e96812"
+        },
         {
           "id": 26,
           "record_id": 26,
@@ -2208,6 +2971,643 @@
       ]
     },
     {
+      "id": 65,
+      "source_id": "ch-dodis",
+      "source_country": "CH",
+      "origin_id": "dodis:d5b1d935c1cf",
+      "title_orig": "Citation des documents",
+      "title_ja": "",
+      "summary_ja": "",
+      "url": "https://www.dodis.ch/fr/citations-des-volumes-dds-et-de-la-base-de-donnees-dodis",
+      "record_date": null,
+      "record_date_precision": "unknown",
+      "release_kind": "編集史料集公刊",
+      "access_status": "全文オンライン（Dodis DB）",
+      "review_status": "pending",
+      "event_date": null,
+      "event_date_precision": "unknown",
+      "content_hash": "3fa09cd0861d65c5",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-25T03:47:06+00:00",
+      "last_seen_at": "2026-12-25T03:47:14+00:00",
+      "about_ja": "",
+      "about_en": "",
+      "summary_en": "",
+      "source_name_ja": "スイス・Dodis（外交文書集 DDS）",
+      "source_name_orig": "Diplomatic Documents of Switzerland (Dodis)",
+      "source_official_url": "https://www.dodis.ch/fr/DDS-Volumes",
+      "source_terms_note": "2026-12-25 200 OK",
+      "aliases": [],
+      "subject_countries": [
+        "CH"
+      ],
+      "topics": [
+        "Dodis",
+        "スイス外交文書"
+      ],
+      "events": [
+        {
+          "id": 111,
+          "record_id": 65,
+          "event_type": "baseline",
+          "event_date": null,
+          "date_precision": "unknown",
+          "observed_at": "2026-12-25T03:47:06+00:00",
+          "source_url": "https://www.dodis.ch/fr/citations-des-volumes-dds-et-de-la-base-de-donnees-dodis",
+          "note": "Dodis（スイス外交文書）DDSページ",
+          "diff_hash": "4d022c2a74c801b7"
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "source_id": "de-aapd",
+      "source_country": "DE",
+      "origin_id": "aapd:c50f1aad9977",
+      "title_orig": "Zur Bandübersicht",
+      "title_ja": "",
+      "summary_ja": "",
+      "url": "https://www.ifz-muenchen.de/publikationen/editionen/akten-zur-auswaertigen-politik-der-bundesrepublik-deutschland",
+      "record_date": null,
+      "record_date_precision": "unknown",
+      "release_kind": "編集史料集公刊",
+      "access_status": "刊行案内（本文閲覧は個別確認）",
+      "review_status": "pending",
+      "event_date": null,
+      "event_date_precision": "unknown",
+      "content_hash": "cb161ccdaa229a1e",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-25T03:47:04+00:00",
+      "last_seen_at": "2026-12-25T03:47:13+00:00",
+      "about_ja": "",
+      "about_en": "",
+      "summary_en": "",
+      "source_name_ja": "ドイツ・IfZ 外交文書集 (AAPD)",
+      "source_name_orig": "IfZ Akten zur Auswärtigen Politik der Bundesrepublik Deutschland",
+      "source_official_url": "https://www.ifz-muenchen.de/aapd",
+      "source_terms_note": "2026-12-25 200 OK",
+      "aliases": [],
+      "subject_countries": [
+        "DE"
+      ],
+      "topics": [
+        "AAPD",
+        "ドイツ外交文書"
+      ],
+      "events": [
+        {
+          "id": 110,
+          "record_id": 64,
+          "event_type": "baseline",
+          "event_date": null,
+          "date_precision": "unknown",
+          "observed_at": "2026-12-25T03:47:04+00:00",
+          "source_url": "https://www.ifz-muenchen.de/publikationen/editionen/akten-zur-auswaertigen-politik-der-bundesrepublik-deutschland",
+          "note": "IfZ AAPD（ドイツ外交文書集）ページ",
+          "diff_hash": "53e93741928ef6b9"
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "source_id": "de-aapd",
+      "source_country": "DE",
+      "origin_id": "aapd:50964b1a2502",
+      "title_orig": "Forschungen mit den AAPD",
+      "title_ja": "",
+      "summary_ja": "",
+      "url": "https://www.ifz-muenchen.de/aktuelles/themen/akten-zur-auswaertigen-politik/forschungen-mit-den-aapd",
+      "record_date": null,
+      "record_date_precision": "unknown",
+      "release_kind": "編集史料集公刊",
+      "access_status": "刊行案内（本文閲覧は個別確認）",
+      "review_status": "pending",
+      "event_date": null,
+      "event_date_precision": "unknown",
+      "content_hash": "13242bcdae443183",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-25T03:47:04+00:00",
+      "last_seen_at": "2026-12-25T03:47:13+00:00",
+      "about_ja": "",
+      "about_en": "",
+      "summary_en": "",
+      "source_name_ja": "ドイツ・IfZ 外交文書集 (AAPD)",
+      "source_name_orig": "IfZ Akten zur Auswärtigen Politik der Bundesrepublik Deutschland",
+      "source_official_url": "https://www.ifz-muenchen.de/aapd",
+      "source_terms_note": "2026-12-25 200 OK",
+      "aliases": [],
+      "subject_countries": [
+        "DE"
+      ],
+      "topics": [
+        "AAPD",
+        "ドイツ外交文書"
+      ],
+      "events": [
+        {
+          "id": 109,
+          "record_id": 63,
+          "event_type": "baseline",
+          "event_date": null,
+          "date_precision": "unknown",
+          "observed_at": "2026-12-25T03:47:04+00:00",
+          "source_url": "https://www.ifz-muenchen.de/aktuelles/themen/akten-zur-auswaertigen-politik/forschungen-mit-den-aapd",
+          "note": "IfZ AAPD（ドイツ外交文書集）ページ",
+          "diff_hash": "fb8ee40d21aca025"
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "source_id": "de-barch",
+      "source_country": "DE",
+      "origin_id": "barch:447679d6892d",
+      "title_orig": "Jahresband 1974",
+      "title_ja": "",
+      "summary_ja": "",
+      "url": "https://www.bundesarchiv.de/nachricht/kabinettsprotokolle-der-bundesregierung-des-jahres-1974-erschienen/",
+      "record_date": "1974",
+      "record_date_precision": "year",
+      "release_kind": "編集史料集公刊",
+      "access_status": "全文オンライン",
+      "review_status": "pending",
+      "event_date": null,
+      "event_date_precision": "unknown",
+      "content_hash": "8c5f2b09045be962",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-25T03:47:02+00:00",
+      "last_seen_at": "2026-12-25T03:47:11+00:00",
+      "about_ja": "",
+      "about_en": "",
+      "summary_en": "",
+      "source_name_ja": "ドイツ・連邦公文書館（閣議議事録）",
+      "source_name_orig": "Bundesarchiv (Die Kabinettsprotokolle)",
+      "source_official_url": "https://www.bundesarchiv.de/das-bundesarchiv/aus-unserer-archivarbeit/edition-die-kabinettsprotokolle-der-bundesregierung/",
+      "source_terms_note": "2026-12-25 200 OK",
+      "aliases": [],
+      "subject_countries": [
+        "DE"
+      ],
+      "topics": [
+        "ドイツ連邦公文書館",
+        "閣議議事録"
+      ],
+      "events": [
+        {
+          "id": 108,
+          "record_id": 62,
+          "event_type": "baseline",
+          "event_date": null,
+          "date_precision": "unknown",
+          "observed_at": "2026-12-25T03:47:02+00:00",
+          "source_url": "https://www.bundesarchiv.de/nachricht/kabinettsprotokolle-der-bundesregierung-des-jahres-1974-erschienen/",
+          "note": "ドイツ連邦公文書館 閣議議事録オンライン版ページ",
+          "diff_hash": "590ba85487fb0a10"
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "source_id": "de-barch",
+      "source_country": "DE",
+      "origin_id": "barch:cea259932575",
+      "title_orig": "unkommentierten Kabinettsprotokolle des Jahres 1990",
+      "title_ja": "",
+      "summary_ja": "",
+      "url": "https://www.bundesarchiv.de/nachricht/die-kabinettsprotokolle-der-bundesregierung-des-jahres-1990-sind-online/",
+      "record_date": "1990",
+      "record_date_precision": "year",
+      "release_kind": "新規電子化",
+      "access_status": "全文オンライン",
+      "review_status": "pending",
+      "event_date": null,
+      "event_date_precision": "unknown",
+      "content_hash": "51556ca7f1c4d716",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-25T03:47:02+00:00",
+      "last_seen_at": "2026-12-25T03:47:11+00:00",
+      "about_ja": "",
+      "about_en": "",
+      "summary_en": "",
+      "source_name_ja": "ドイツ・連邦公文書館（閣議議事録）",
+      "source_name_orig": "Bundesarchiv (Die Kabinettsprotokolle)",
+      "source_official_url": "https://www.bundesarchiv.de/das-bundesarchiv/aus-unserer-archivarbeit/edition-die-kabinettsprotokolle-der-bundesregierung/",
+      "source_terms_note": "2026-12-25 200 OK",
+      "aliases": [],
+      "subject_countries": [
+        "DE"
+      ],
+      "topics": [
+        "ドイツ連邦公文書館",
+        "閣議議事録"
+      ],
+      "events": [
+        {
+          "id": 107,
+          "record_id": 61,
+          "event_type": "baseline",
+          "event_date": null,
+          "date_precision": "unknown",
+          "observed_at": "2026-12-25T03:47:02+00:00",
+          "source_url": "https://www.bundesarchiv.de/nachricht/die-kabinettsprotokolle-der-bundesregierung-des-jahres-1990-sind-online/",
+          "note": "ドイツ連邦公文書館 閣議議事録オンライン版ページ",
+          "diff_hash": "f823adf525bdb92e"
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "source_id": "de-barch",
+      "source_country": "DE",
+      "origin_id": "barch:d962b201a3c1",
+      "title_orig": "unkommentierten Kabinettsprotokolle des Jahres 1991",
+      "title_ja": "",
+      "summary_ja": "",
+      "url": "https://www.bundesarchiv.de/nachricht/jahr-eins-der-deutschen-einheit/",
+      "record_date": "1991",
+      "record_date_precision": "year",
+      "release_kind": "新規電子化",
+      "access_status": "全文オンライン",
+      "review_status": "pending",
+      "event_date": null,
+      "event_date_precision": "unknown",
+      "content_hash": "64e8d7052534e7b5",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-25T03:47:02+00:00",
+      "last_seen_at": "2026-12-25T03:47:11+00:00",
+      "about_ja": "",
+      "about_en": "",
+      "summary_en": "",
+      "source_name_ja": "ドイツ・連邦公文書館（閣議議事録）",
+      "source_name_orig": "Bundesarchiv (Die Kabinettsprotokolle)",
+      "source_official_url": "https://www.bundesarchiv.de/das-bundesarchiv/aus-unserer-archivarbeit/edition-die-kabinettsprotokolle-der-bundesregierung/",
+      "source_terms_note": "2026-12-25 200 OK",
+      "aliases": [],
+      "subject_countries": [
+        "DE"
+      ],
+      "topics": [
+        "ドイツ連邦公文書館",
+        "閣議議事録"
+      ],
+      "events": [
+        {
+          "id": 106,
+          "record_id": 60,
+          "event_type": "baseline",
+          "event_date": null,
+          "date_precision": "unknown",
+          "observed_at": "2026-12-25T03:47:02+00:00",
+          "source_url": "https://www.bundesarchiv.de/nachricht/jahr-eins-der-deutschen-einheit/",
+          "note": "ドイツ連邦公文書館 閣議議事録オンライン版ページ",
+          "diff_hash": "1796103d3a270c85"
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "source_id": "de-barch",
+      "source_country": "DE",
+      "origin_id": "barch:b4c1fc52a339",
+      "title_orig": "Jahresband 1974",
+      "title_ja": "",
+      "summary_ja": "",
+      "url": "https://kabinettsprotokolle.bundesarchiv.de/band/vol_27_1974",
+      "record_date": "1974",
+      "record_date_precision": "year",
+      "release_kind": "編集史料集公刊",
+      "access_status": "全文オンライン",
+      "review_status": "pending",
+      "event_date": null,
+      "event_date_precision": "unknown",
+      "content_hash": "8c5f2b09045be962",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-25T03:47:02+00:00",
+      "last_seen_at": "2026-12-25T03:47:11+00:00",
+      "about_ja": "",
+      "about_en": "",
+      "summary_en": "",
+      "source_name_ja": "ドイツ・連邦公文書館（閣議議事録）",
+      "source_name_orig": "Bundesarchiv (Die Kabinettsprotokolle)",
+      "source_official_url": "https://www.bundesarchiv.de/das-bundesarchiv/aus-unserer-archivarbeit/edition-die-kabinettsprotokolle-der-bundesregierung/",
+      "source_terms_note": "2026-12-25 200 OK",
+      "aliases": [],
+      "subject_countries": [
+        "DE"
+      ],
+      "topics": [
+        "ドイツ連邦公文書館",
+        "閣議議事録"
+      ],
+      "events": [
+        {
+          "id": 105,
+          "record_id": 59,
+          "event_type": "baseline",
+          "event_date": null,
+          "date_precision": "unknown",
+          "observed_at": "2026-12-25T03:47:02+00:00",
+          "source_url": "https://kabinettsprotokolle.bundesarchiv.de/band/vol_27_1974",
+          "note": "ドイツ連邦公文書館 閣議議事録オンライン版ページ",
+          "diff_hash": "12374b61e2993961"
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "source_id": "de-barch",
+      "source_country": "DE",
+      "origin_id": "barch:7d4affcd5b59",
+      "title_orig": "Jahresband 1975",
+      "title_ja": "",
+      "summary_ja": "",
+      "url": "https://kabinettsprotokolle.bundesarchiv.de/band/vol_28_1975",
+      "record_date": "1975",
+      "record_date_precision": "year",
+      "release_kind": "編集史料集公刊",
+      "access_status": "全文オンライン",
+      "review_status": "pending",
+      "event_date": null,
+      "event_date_precision": "unknown",
+      "content_hash": "13983d158cdba0a4",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-25T03:47:02+00:00",
+      "last_seen_at": "2026-12-25T03:47:11+00:00",
+      "about_ja": "",
+      "about_en": "",
+      "summary_en": "",
+      "source_name_ja": "ドイツ・連邦公文書館（閣議議事録）",
+      "source_name_orig": "Bundesarchiv (Die Kabinettsprotokolle)",
+      "source_official_url": "https://www.bundesarchiv.de/das-bundesarchiv/aus-unserer-archivarbeit/edition-die-kabinettsprotokolle-der-bundesregierung/",
+      "source_terms_note": "2026-12-25 200 OK",
+      "aliases": [],
+      "subject_countries": [
+        "DE"
+      ],
+      "topics": [
+        "ドイツ連邦公文書館",
+        "閣議議事録"
+      ],
+      "events": [
+        {
+          "id": 104,
+          "record_id": 58,
+          "event_type": "baseline",
+          "event_date": null,
+          "date_precision": "unknown",
+          "observed_at": "2026-12-25T03:47:02+00:00",
+          "source_url": "https://kabinettsprotokolle.bundesarchiv.de/band/vol_28_1975",
+          "note": "ドイツ連邦公文書館 閣議議事録オンライン版ページ",
+          "diff_hash": "afe03bf89542a912"
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "source_id": "de-barch",
+      "source_country": "DE",
+      "origin_id": "barch:fd33539856ae",
+      "title_orig": "unkommentierten Kabinettsprotokolle des Jahres 1993",
+      "title_ja": "",
+      "summary_ja": "",
+      "url": "https://www.bundesarchiv.de/nachricht/neuer-band-der-kabinettsprotokolle-der-bundesregierung-zum-jahr-1993-ist-online/",
+      "record_date": "1993",
+      "record_date_precision": "year",
+      "release_kind": "新規電子化",
+      "access_status": "全文オンライン",
+      "review_status": "pending",
+      "event_date": null,
+      "event_date_precision": "unknown",
+      "content_hash": "3256c4529c28fce8",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-25T03:47:02+00:00",
+      "last_seen_at": "2026-12-25T03:47:11+00:00",
+      "about_ja": "",
+      "about_en": "",
+      "summary_en": "",
+      "source_name_ja": "ドイツ・連邦公文書館（閣議議事録）",
+      "source_name_orig": "Bundesarchiv (Die Kabinettsprotokolle)",
+      "source_official_url": "https://www.bundesarchiv.de/das-bundesarchiv/aus-unserer-archivarbeit/edition-die-kabinettsprotokolle-der-bundesregierung/",
+      "source_terms_note": "2026-12-25 200 OK",
+      "aliases": [],
+      "subject_countries": [
+        "DE"
+      ],
+      "topics": [
+        "ドイツ連邦公文書館",
+        "閣議議事録"
+      ],
+      "events": [
+        {
+          "id": 103,
+          "record_id": 57,
+          "event_type": "baseline",
+          "event_date": null,
+          "date_precision": "unknown",
+          "observed_at": "2026-12-25T03:47:02+00:00",
+          "source_url": "https://www.bundesarchiv.de/nachricht/neuer-band-der-kabinettsprotokolle-der-bundesregierung-zum-jahr-1993-ist-online/",
+          "note": "ドイツ連邦公文書館 閣議議事録オンライン版ページ",
+          "diff_hash": "b0af91a0326e1db7"
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "source_id": "de-barch",
+      "source_country": "DE",
+      "origin_id": "barch:22b4832fda6b",
+      "title_orig": "unkommentierten Kabinettsprotokolle des Jahres 1994",
+      "title_ja": "",
+      "summary_ja": "",
+      "url": "https://www.bundesarchiv.de/nachricht/ein-schwieriges-hartes-jahr/",
+      "record_date": "1994",
+      "record_date_precision": "year",
+      "release_kind": "新規電子化",
+      "access_status": "全文オンライン",
+      "review_status": "pending",
+      "event_date": null,
+      "event_date_precision": "unknown",
+      "content_hash": "b7ac124c338b43bc",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-25T03:47:02+00:00",
+      "last_seen_at": "2026-12-25T03:47:11+00:00",
+      "about_ja": "",
+      "about_en": "",
+      "summary_en": "",
+      "source_name_ja": "ドイツ・連邦公文書館（閣議議事録）",
+      "source_name_orig": "Bundesarchiv (Die Kabinettsprotokolle)",
+      "source_official_url": "https://www.bundesarchiv.de/das-bundesarchiv/aus-unserer-archivarbeit/edition-die-kabinettsprotokolle-der-bundesregierung/",
+      "source_terms_note": "2026-12-25 200 OK",
+      "aliases": [],
+      "subject_countries": [
+        "DE"
+      ],
+      "topics": [
+        "ドイツ連邦公文書館",
+        "閣議議事録"
+      ],
+      "events": [
+        {
+          "id": 102,
+          "record_id": 56,
+          "event_type": "baseline",
+          "event_date": null,
+          "date_precision": "unknown",
+          "observed_at": "2026-12-25T03:47:02+00:00",
+          "source_url": "https://www.bundesarchiv.de/nachricht/ein-schwieriges-hartes-jahr/",
+          "note": "ドイツ連邦公文書館 閣議議事録オンライン版ページ",
+          "diff_hash": "2db8d6d843b852a7"
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "source_id": "de-barch",
+      "source_country": "DE",
+      "origin_id": "barch:f2e7e372e625",
+      "title_orig": "unkommentierten Kabinettsprotokolle des Jahres 1995",
+      "title_ja": "",
+      "summary_ja": "",
+      "url": "https://www.bundesarchiv.de/nachricht/mit-grosser-entschiedenheit-aber-auch-gelassenheit-unkommentierter-jahrgang-1995-der-kabinettsprotokolle-online/",
+      "record_date": "1995",
+      "record_date_precision": "year",
+      "release_kind": "新規電子化",
+      "access_status": "全文オンライン",
+      "review_status": "pending",
+      "event_date": null,
+      "event_date_precision": "unknown",
+      "content_hash": "bf1c1617a4c7e18d",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-25T03:47:02+00:00",
+      "last_seen_at": "2026-12-25T03:47:11+00:00",
+      "about_ja": "",
+      "about_en": "",
+      "summary_en": "",
+      "source_name_ja": "ドイツ・連邦公文書館（閣議議事録）",
+      "source_name_orig": "Bundesarchiv (Die Kabinettsprotokolle)",
+      "source_official_url": "https://www.bundesarchiv.de/das-bundesarchiv/aus-unserer-archivarbeit/edition-die-kabinettsprotokolle-der-bundesregierung/",
+      "source_terms_note": "2026-12-25 200 OK",
+      "aliases": [],
+      "subject_countries": [
+        "DE"
+      ],
+      "topics": [
+        "ドイツ連邦公文書館",
+        "閣議議事録"
+      ],
+      "events": [
+        {
+          "id": 101,
+          "record_id": 55,
+          "event_type": "baseline",
+          "event_date": null,
+          "date_precision": "unknown",
+          "observed_at": "2026-12-25T03:47:02+00:00",
+          "source_url": "https://www.bundesarchiv.de/nachricht/mit-grosser-entschiedenheit-aber-auch-gelassenheit-unkommentierter-jahrgang-1995-der-kabinettsprotokolle-online/",
+          "note": "ドイツ連邦公文書館 閣議議事録オンライン版ページ",
+          "diff_hash": "33d222375e17c44d"
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "source_id": "de-barch",
+      "source_country": "DE",
+      "origin_id": "barch:6fa8ceaf5097",
+      "title_orig": "Jahresband 1976",
+      "title_ja": "",
+      "summary_ja": "",
+      "url": "https://www.bundesarchiv.de/nachricht/das-erreichte-sichern-das-jahr-1976-der-edition-die-kabinettsprotokolle-der-bundesregierung-ist-jetzt-kommentiert-online/",
+      "record_date": "1976",
+      "record_date_precision": "year",
+      "release_kind": "編集史料集公刊",
+      "access_status": "全文オンライン",
+      "review_status": "pending",
+      "event_date": null,
+      "event_date_precision": "unknown",
+      "content_hash": "8b1e997c58048324",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-25T03:47:02+00:00",
+      "last_seen_at": "2026-12-25T03:47:11+00:00",
+      "about_ja": "",
+      "about_en": "",
+      "summary_en": "",
+      "source_name_ja": "ドイツ・連邦公文書館（閣議議事録）",
+      "source_name_orig": "Bundesarchiv (Die Kabinettsprotokolle)",
+      "source_official_url": "https://www.bundesarchiv.de/das-bundesarchiv/aus-unserer-archivarbeit/edition-die-kabinettsprotokolle-der-bundesregierung/",
+      "source_terms_note": "2026-12-25 200 OK",
+      "aliases": [],
+      "subject_countries": [
+        "DE"
+      ],
+      "topics": [
+        "ドイツ連邦公文書館",
+        "閣議議事録"
+      ],
+      "events": [
+        {
+          "id": 100,
+          "record_id": 54,
+          "event_type": "baseline",
+          "event_date": null,
+          "date_precision": "unknown",
+          "observed_at": "2026-12-25T03:47:02+00:00",
+          "source_url": "https://www.bundesarchiv.de/nachricht/das-erreichte-sichern-das-jahr-1976-der-edition-die-kabinettsprotokolle-der-bundesregierung-ist-jetzt-kommentiert-online/",
+          "note": "ドイツ連邦公文書館 閣議議事録オンライン版ページ",
+          "diff_hash": "429653cbe6b367ef"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "source_id": "kr-mofa",
+      "source_country": "KR",
+      "origin_id": "kr-mofa:39098450c9fe",
+      "title_orig": "연도별 공개목록",
+      "title_ja": "",
+      "summary_ja": "",
+      "url": "https://diplomaticarchives.mofa.go.kr/new/open/year.jsp",
+      "record_date": null,
+      "record_date_precision": "unknown",
+      "release_kind": "原本閲覧公開",
+      "access_status": "目録公開・館内閲覧（個別確認）",
+      "review_status": "pending",
+      "event_date": null,
+      "event_date_precision": "unknown",
+      "content_hash": "3d29334452126f41",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-25T03:47:00+00:00",
+      "last_seen_at": "2026-12-25T03:47:09+00:00",
+      "about_ja": "",
+      "about_en": "",
+      "summary_en": "",
+      "source_name_ja": "韓国・外交部 外交史料館",
+      "source_name_orig": "MOFA Diplomatic Archives (Republic of Korea)",
+      "source_official_url": "https://diplomaticarchives.mofa.go.kr/new/open/list.jsp",
+      "source_terms_note": "2026-12-25 200 OK",
+      "aliases": [],
+      "subject_countries": [
+        "KR"
+      ],
+      "topics": [
+        "韓国外交史料館",
+        "外交文書公開"
+      ],
+      "events": [
+        {
+          "id": 99,
+          "record_id": 53,
+          "event_type": "baseline",
+          "event_date": null,
+          "date_precision": "unknown",
+          "observed_at": "2026-12-25T03:47:00+00:00",
+          "source_url": "https://diplomaticarchives.mofa.go.kr/new/open/year.jsp",
+          "note": "韓国外交部 外交史料館 公開目録ページ",
+          "diff_hash": "04b42b093fbff5f8"
+        }
+      ]
+    },
+    {
       "id": 43,
       "source_id": "gb-dbpo",
       "source_country": "GB",
@@ -2226,7 +3626,7 @@
       "content_hash": "1863e19b5fb424de",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:14+00:00",
-      "last_seen_at": "2026-12-25T01:53:17+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "英国外交官名簿データ（XML）",
       "about_en": "British Diplomats Directory XML",
       "summary_en": "XML reference dataset of British diplomats and postings, hosted by the Office of the Historian.",
@@ -2243,6 +3643,17 @@
         "英国外交文書"
       ],
       "events": [
+        {
+          "id": 98,
+          "record_id": 43,
+          "event_type": "状態変更",
+          "event_date": null,
+          "date_precision": "unknown",
+          "observed_at": "2026-12-25T03:46:59+00:00",
+          "source_url": "https://static.history.state.gov/temp/bdd/british-diplomats-directory.xml",
+          "note": "原題更新",
+          "diff_hash": "d944a448dda4073f"
+        },
         {
           "id": 43,
           "record_id": 43,
@@ -2275,7 +3686,7 @@
       "content_hash": "c13b90cc4d5cb132",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:14+00:00",
-      "last_seen_at": "2026-12-25T01:53:17+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "英外務省DBPO出版物一覧CSV",
       "about_en": "FCDO publications dataset CSV",
       "summary_en": "Structured CSV dataset listing online historical publications by the UK FCDO Historians.",
@@ -2292,6 +3703,17 @@
         "英国外交文書"
       ],
       "events": [
+        {
+          "id": 97,
+          "record_id": 42,
+          "event_type": "状態変更",
+          "event_date": null,
+          "date_precision": "unknown",
+          "observed_at": "2026-12-25T03:46:59+00:00",
+          "source_url": "https://assets.publishing.service.gov.uk/media/5b9692dc40f0b678692eb582/Historian_Report_dataset_csv.csv",
+          "note": "原題更新",
+          "diff_hash": "ad1ebae22511213d"
+        },
         {
           "id": 42,
           "record_id": 42,
@@ -2324,7 +3746,7 @@
       "content_hash": "9cc4b41635ebb8ff",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:14+00:00",
-      "last_seen_at": "2026-12-25T01:53:17+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "国立公文書館・検索トップ",
       "about_en": "NAJ archive search link",
       "summary_en": "Digital archive link referenced from the NAJ newly digitized images page.",
@@ -2341,6 +3763,17 @@
         "デジタル画像"
       ],
       "events": [
+        {
+          "id": 96,
+          "record_id": 41,
+          "event_type": "状態変更",
+          "event_date": null,
+          "date_precision": "unknown",
+          "observed_at": "2026-12-25T03:46:59+00:00",
+          "source_url": "https://www.digital.archives.go.jp/",
+          "note": "原題更新",
+          "diff_hash": "bb18b227af6dd6a6"
+        },
         {
           "id": 41,
           "record_id": 41,
@@ -2373,7 +3806,7 @@
       "content_hash": "9849272aa47ae25a",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:14+00:00",
-      "last_seen_at": "2026-12-25T01:53:17+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "国立公文書館・電子アーカイブ",
       "about_en": "NAJ digital archive portal",
       "summary_en": "Main entrance of the National Archives of Japan digital archive service.",
@@ -2390,6 +3823,17 @@
         "デジタル画像"
       ],
       "events": [
+        {
+          "id": 95,
+          "record_id": 40,
+          "event_type": "状態変更",
+          "event_date": null,
+          "date_precision": "unknown",
+          "observed_at": "2026-12-25T03:46:59+00:00",
+          "source_url": "https://www.digital.archives.go.jp",
+          "note": "原題更新",
+          "diff_hash": "0b8e75f300e27e1f"
+        },
         {
           "id": 40,
           "record_id": 40,
@@ -2422,7 +3866,7 @@
       "content_hash": "b21d631c0fdd1355",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:14+00:00",
-      "last_seen_at": "2026-12-25T01:53:17+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "国立公文書館・所蔵目録入口",
       "about_en": "NAJ catalogue portal",
       "summary_en": "Portal to the National Archives of Japan holdings catalogue and digital images.",
@@ -2439,6 +3883,17 @@
         "デジタル画像"
       ],
       "events": [
+        {
+          "id": 94,
+          "record_id": 39,
+          "event_type": "状態変更",
+          "event_date": null,
+          "date_precision": "unknown",
+          "observed_at": "2026-12-25T03:46:59+00:00",
+          "source_url": "http://www.digital.archives.go.jp/",
+          "note": "原題更新",
+          "diff_hash": "dd7c990127d16160"
+        },
         {
           "id": 39,
           "record_id": 39,
@@ -2471,7 +3926,7 @@
       "content_hash": "3469f865c270a4dd",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:14+00:00",
-      "last_seen_at": "2026-12-25T01:53:16+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "米NDC・FY26第4四半期目録Excel",
       "about_en": "NDC FY2026-Q4 list (Excel)",
       "summary_en": "Excel spreadsheet version of the NDC FY2026 Q4 release list for sorting and filtering.",
@@ -2488,6 +3943,17 @@
         "機密解除リスト"
       ],
       "events": [
+        {
+          "id": 83,
+          "record_id": 28,
+          "event_type": "状態変更",
+          "event_date": null,
+          "date_precision": "unknown",
+          "observed_at": "2026-12-25T03:46:58+00:00",
+          "source_url": "https://www.archives.gov/files/4th-quarter-release-list-fy-26.xlsx",
+          "note": "原題更新",
+          "diff_hash": "459079c42f790994"
+        },
         {
           "id": 28,
           "record_id": 28,
@@ -2520,7 +3986,7 @@
       "content_hash": "9d26460261503b5b",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:14+00:00",
-      "last_seen_at": "2026-12-25T01:53:16+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "米NDC・FY26第4四半期目録PDF",
       "about_en": "NDC FY2026-Q4 list (PDF)",
       "summary_en": "PDF release list of records processed for opening by NARA's National Declassification Center in FY2026 Q4.",
@@ -2537,6 +4003,17 @@
         "機密解除リスト"
       ],
       "events": [
+        {
+          "id": 82,
+          "record_id": 27,
+          "event_type": "状態変更",
+          "event_date": null,
+          "date_precision": "unknown",
+          "observed_at": "2026-12-25T03:46:58+00:00",
+          "source_url": "https://www.archives.gov/files/4th-quarter-release-list-fy26.pdf",
+          "note": "原題更新",
+          "diff_hash": "190ffefca992ed8a"
+        },
         {
           "id": 27,
           "record_id": 27,
@@ -2569,7 +4046,7 @@
       "content_hash": "71cbd3901224e5d4",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:13+00:00",
-      "last_seen_at": "2026-12-25T03:39:56+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "英MI5（情報機関）文書公開",
       "about_en": "UK MI5 intelligence files",
       "summary_en": "TNA announcement of newly released UK Security Service (MI5) records.",
@@ -2618,7 +4095,7 @@
       "content_hash": "6aef09f43064bc52",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:13+00:00",
-      "last_seen_at": "2026-12-25T03:39:56+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "英首相・内閣府文書の新規公開",
       "about_en": "PM & Cabinet Office papers",
       "summary_en": "Announcement of newly transferred UK Cabinet Office and Prime Ministers' papers at The National Archives.",
@@ -2678,7 +4155,7 @@
       "content_hash": "8336884266cdafd9",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:13+00:00",
-      "last_seen_at": "2026-12-25T03:39:56+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "英20年ルール・600点超公開",
       "about_en": "20-year rule: 600+ UK files",
       "summary_en": "Release notice for more than 600 UK government files opened under the 20-year rule.",
@@ -2727,7 +4204,7 @@
       "content_hash": "f717391b04625d22",
       "is_baseline": 1,
       "first_seen_at": "2026-12-25T01:53:13+00:00",
-      "last_seen_at": "2026-12-25T03:39:56+00:00",
+      "last_seen_at": "2026-12-25T03:47:08+00:00",
       "about_ja": "英内閣府の機密解除公開告知",
       "about_en": "UK Cabinet Office release notice",
       "summary_en": "TNA news announcement covering newly opened UK Cabinet Office files. Check linked catalogue entries for references and digital availability.",
