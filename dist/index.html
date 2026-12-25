@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>外交史料公開速報 / Diplomatic Archives Feed</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1 id="brandTitle">外交史料公開速報</h1>
+        <span id="brandScope" class="brand-scope">日米英</span>
+      </div>
+      <nav class="nav-tabs" role="tablist" aria-label="Navigation">
+        <button class="nav-tab active" data-tab="records" type="button">
+          <span id="tabRecordsLabel">史料一覧</span> <span id="tabTotalCount" class="nav-count">-</span>
+        </button>
+        <button class="nav-tab" data-tab="sources" type="button">
+          <span id="tabSourcesLabel">巡回状況</span> <span id="tabErrorCount" class="nav-count error" hidden>0</span>
+        </button>
+      </nav>
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="ja" type="button">日本語</button>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+        </div>
+        <button id="syncBtn" class="btn btn-outline" type="button">再巡回</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Records Tab -->
+    <section id="tab-records" class="tab-panel active">
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="segmented" role="group" aria-label="Country filter">
+            <button class="seg-btn active" data-country="" type="button"><span data-i18n="all">全て</span> <span id="cnt-all">0</span></button>
+            <button class="seg-btn" data-country="US" type="button"><span data-i18n="US">米国</span> <span id="cnt-US">0</span></button>
+            <button class="seg-btn" data-country="GB" type="button"><span data-i18n="GB">英国</span> <span id="cnt-GB">0</span></button>
+            <button class="seg-btn" data-country="JP" type="button"><span data-i18n="JP">日本</span> <span id="cnt-JP">0</span></button>
+          </div>
+          <div class="search-box">
+            <input id="searchInput" type="search" placeholder="検索：原題・内容・原典ID（/ キーで移動）" aria-label="Search">
+          </div>
+          <div class="view-switch" role="group" aria-label="View mode">
+            <button class="view-btn active" data-view="list" type="button" id="viewListBtn">リスト</button>
+            <button class="view-btn" data-view="table" type="button" id="viewTableBtn">台帳</button>
+          </div>
+        </div>
+        <div class="toolbar-row secondary">
+          <select id="sourceSelect" aria-label="Archive filter"></select>
+          <select id="kindSelect" aria-label="Release kind filter"></select>
+          <select id="reviewSelect" aria-label="Review status filter"></select>
+          <button id="resetFilterBtn" class="btn-link" type="button" hidden>条件をクリア</button>
+          <span id="recordCount" class="toolbar-meta"></span>
+        </div>
+      </div>
+
+      <div id="syncNotice" class="banner" hidden></div>
+
+      <div id="deskLayout" class="desk-layout">
+        <div class="pane-list">
+          <div id="recordList" class="record-list"></div>
+          <div id="recordTableWrap" class="table-wrap" hidden>
+            <table class="ledger-table">
+              <thead>
+                <tr id="ledgerHeaderRow"></tr>
+              </thead>
+              <tbody id="recordTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside id="detailPane" class="pane-detail" aria-label="Record details">
+          <div id="detailEmpty" class="detail-empty"></div>
+          <div id="detailContent" hidden></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Sources Tab -->
+    <section id="tab-sources" class="tab-panel">
+      <div class="status-summary" id="sourceSummary"></div>
+      <div id="sourcesNote" class="panel-note"></div>
+      <div id="sourceList" class="source-grid"></div>
+      <h2 id="checkHeading" class="sub-heading">直近の巡回ログ</h2>
+      <div class="table-wrap">
+        <table class="ledger-table">
+          <thead>
+            <tr id="checkHeaderRow"></tr>
+          </thead>
+          <tbody id="checkTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
