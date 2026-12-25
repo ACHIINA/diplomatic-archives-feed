@@ -136,6 +136,31 @@ ENRICHMENT: dict[str, dict[str, str]] = {
         "summary_ja": "EU交渉、アジア・中南米外交、難民政策等を収録した年次編集史料集（2026-01-01公開）。",
         "summary_en": "Annual DDS 1995 edited collection covering Swiss EU negotiations, Asia/Latin America, and refugee policy.",
     },
+    # --- 2027 U.S. PRA Upcoming ---
+    "nara-pra:plwjc-2026-127": {
+        "about_ja": "予定：クリントン対中・対日通商1.2万頁",
+        "about_en": "Planned: Clinton China/Japan (12.8k pp.)",
+        "title_ja": "【公開予定】クリントン図書館 PA 2026-127（12,788頁＋電子資料2,855点）",
+        "title_orig_clean": "Clinton Library PA 2026-127 (12,788 pp. + 2,855 electronic)",
+        "summary_ja": "Bader対中2,015頁（1998–99・アジア通貨危機含む）、Lieberthalアジア2,464頁、Suettinger対日通商179頁、福祉改革727頁、政府閉鎖551頁等。期日到来のみで公開済にしない。",
+        "summary_en": "Upcoming PRA release: Bader China (2,015 pp., 1998–99), Lieberthal Asia (2,464 pp.), Suettinger Japan trade (179 pp.), welfare reform & shutdown files.",
+    },
+    "nara-pra:plgwb-2027-013": {
+        "about_ja": "予定：ブッシュ子IT・対中7.7万頁",
+        "about_en": "Planned: Bush43 IT/China (77k pp.)",
+        "title_ja": "【公開予定】ブッシュ子図書館 PA 2027-013（77,002頁予定）",
+        "title_orig_clean": "Bush43 Library PA 2027-013 (77,002 pp. scheduled)",
+        "summary_ja": "IT・計算技術9,735頁、対中政策3,359頁、国内政策評議会10,382頁等を含む開示予告。処理済みと実公開を区別。",
+        "summary_en": "Scheduled PRA release covering IT/computing (9,735 pp.), China policy (3,359 pp.), and Domestic Policy Council (10,382 pp.).",
+    },
+    "nara-pra:plbho-2027-017": {
+        "about_ja": "予定：オバマイラン核合意64頁",
+        "about_en": "Planned: Obama Iran deal (64 pp.)",
+        "title_ja": "【公開予定】オバマ図書館 PA 2027-017（イラン核合意関連64頁開示予定）",
+        "title_orig_clean": "Obama Library PA 2027-017 (Iran deal: 64 pp. open)",
+        "summary_ja": "イラン核合意関連64頁の開示予定、7,477頁は非公開維持予定のPRA通知。",
+        "summary_en": "PRA notification proposing release of 64 pages on the Iran nuclear deal (7,477 pages proposed withheld).",
+    },
     "jacar-news:2767": {
         "about_ja": "JACARオンライン講座動画",
         "about_en": "JACAR seminar video release",

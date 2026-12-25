@@ -17,6 +17,9 @@
         <button class="nav-tab active" data-tab="records" type="button">
           <span id="tabRecordsLabel">史料一覧</span> <span id="tabTotalCount" class="nav-count">-</span>
         </button>
+        <button class="nav-tab" data-tab="upcoming" type="button">
+          <span id="tabUpcomingLabel">公開予定</span> <span id="tabUpcomingCount" class="nav-count">0</span>
+        </button>
         <button class="nav-tab" data-tab="sources" type="button">
           <span id="tabSourcesLabel">巡回状況</span> <span id="tabErrorCount" class="nav-count error" hidden>0</span>
         </button>
@@ -83,6 +86,12 @@
           <div id="detailContent" hidden></div>
         </aside>
       </div>
+    </section>
+
+    <!-- Upcoming Releases Tab -->
+    <section id="tab-upcoming" class="tab-panel">
+      <div id="upcomingNote" class="panel-note"></div>
+      <div id="upcomingList" class="record-list"></div>
     </section>
 
     <!-- Sources Tab -->

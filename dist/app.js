@@ -4,7 +4,15 @@ const I18N = {
     brandTitle: "外交史料公開速報",
     brandScope: "日米英・韓豪独瑞",
     tabRecords: "史料一覧",
+    tabUpcoming: "公開予定",
     tabSources: "巡回状況",
+    upcomingNote: "公式予告・20年/30年ルールに基づく予定一覧です。期日到来だけで「公開済み」へは自動変更せず、公式目録で確認後に切り替えます。",
+    copyFontes: "Fontes用JSONコピー",
+    copiedFontes: "Scan Pending JSONをコピー済",
+    digOnline: "全文オンライン",
+    digPartial: "一部・条件付",
+    digOffline: "館内・目録",
+    digPlanned: "予定",
     syncBtn: "再巡回",
     syncing: "巡回中…",
     staticSnapshotNote: "公開スナップショット閲覧モード（最新データ取得日時：{date}）",
@@ -90,7 +98,15 @@ const I18N = {
     brandTitle: "Diplomatic Archives Feed",
     brandScope: "US · UK · JP · KR · AU · DE · CH",
     tabRecords: "Releases",
+    tabUpcoming: "Upcoming",
     tabSources: "Sources",
+    upcomingNote: "Scheduled releases based on official PRA notifications and 20/30-year rules. Items are never marked 'opened' automatically when the date arrives.",
+    copyFontes: "Copy for Fontes",
+    copiedFontes: "Copied Scan Pending JSON",
+    digOnline: "Online full",
+    digPartial: "Partial / restricted",
+    digOffline: "Onsite / list",
+    digPlanned: "Scheduled",
     syncBtn: "Refresh",
     syncing: "Syncing…",
     staticSnapshotNote: "Public static snapshot mode (exported: {date})",
@@ -272,6 +288,21 @@ function kindLabel(k) {
   return t().releaseKind[k] || k;
 }
 
+function digitalBadge(r) {
+  const tr = t();
+  if (r.release_kind === "公開予定") {
+    return `<span class="badge badge-warn">${esc(tr.digPlanned)}</span>`;
+  }
+  const a = String(r.access_status || "");
+  if (a.includes("全文オンライン") && !a.includes("一部制限") && !a.includes("対象資料による")) {
+    return `<span class="badge badge-ok">${esc(tr.digOnline)}</span>`;
+  }
+  if (a.includes("一部") || a.includes("対象資料による") || a.includes("個別確認")) {
+    return `<span class="badge">${esc(tr.digPartial)}</span>`;
+  }
+  return `<span class="badge">${esc(tr.digOffline)}</span>`;
+}
+
 async function fetchJson(url, opts) {
   const res = await fetch(url, opts);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -314,7 +345,9 @@ function applyI18nChrome() {
   document.getElementById("brandTitle").textContent = tr.brandTitle;
   document.getElementById("brandScope").textContent = tr.brandScope;
   document.getElementById("tabRecordsLabel").textContent = tr.tabRecords;
+  document.getElementById("tabUpcomingLabel").textContent = tr.tabUpcoming;
   document.getElementById("tabSourcesLabel").textContent = tr.tabSources;
+  document.getElementById("upcomingNote").textContent = tr.upcomingNote;
   document.getElementById("syncBtn").textContent = tr.syncBtn;
   document.getElementById("syncBtn").hidden = state.staticMode;
   document.getElementById("searchInput").placeholder = tr.searchPlaceholder;
@@ -364,12 +397,16 @@ function renderSummaryAndSources() {
   const tr = t();
   const s = state.summary;
   const c = s.by_country || {};
-  document.getElementById("tabTotalCount").textContent = s.total_records || 0;
-  document.getElementById("cnt-all").textContent = s.total_records || 0;
+  const releasedCount = state.allRecords.filter((r) => r.release_kind !== "公開予定").length;
+  const upcomingCount = state.allRecords.filter((r) => r.release_kind === "公開予定").length;
+  document.getElementById("tabTotalCount").textContent = releasedCount;
+  document.getElementById("tabUpcomingCount").textContent = upcomingCount;
+  document.getElementById("cnt-all").textContent = releasedCount;
   for (const code of ["US", "GB", "JP", "KR", "AU", "DE", "CH"]) {
     const el = document.getElementById(`cnt-${code}`);
-    if (el) el.textContent = c[code] || 0;
+    if (el) el.textContent = state.allRecords.filter((r) => r.release_kind !== "公開予定" && r.source_country === code).length;
   }
+  renderUpcoming();
 
   const errBadge = document.getElementById("tabErrorCount");
   if (s.error_sources > 0) {
@@ -434,9 +471,46 @@ function renderSummaryAndSources() {
   `).join("");
 }
 
+function renderUpcoming() {
+  const tr = t();
+  const list = document.getElementById("upcomingList");
+  const items = state.allRecords
+    .filter((r) => r.release_kind === "公開予定")
+    .sort((a, b) => String(a.event_date || "9999").localeCompare(String(b.event_date || "9999")));
+  if (items.length === 0) {
+    list.innerHTML = `<div class="list-empty">${esc(tr.noMatches)}</div>`;
+    return;
+  }
+  list.innerHTML = items.map((r) => {
+    const about = displayAbout(r);
+    return `
+      <article class="record-row" data-upcoming-id="${r.id}">
+        <div class="row-date-col">
+          <span class="row-date">${fmtDate(r.event_date)}</span>
+          ${countryBadge(r.source_country)}
+        </div>
+        <div class="row-main">
+          <div class="title-line">
+            <h3 class="row-title">${esc(displayTitle(r))}</h3>
+            ${about ? `<span class="about-tag">${esc(about)}</span>` : ""}
+          </div>
+          <p class="row-orig">${esc(displaySummary(r))}</p>
+          <div class="row-foot">
+            <span class="row-id">${esc(r.origin_id)}</span>
+            <span>${esc(displaySourceName(r))}</span>
+            ${digitalBadge(r)}
+            <a href="${safeHref(r.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${esc(tr.openSource)}</a>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
 function filterRecords() {
   const tokens = norm(state.q).split(/\s+/).filter(Boolean);
   const rows = state.allRecords.filter((r) => {
+    if (r.release_kind === "公開予定" && state.release_kind !== "公開予定") return false;
     if (state.country && r.source_country !== state.country) return false;
     if (state.source_id && r.source_id !== state.source_id) return false;
     if (state.release_kind && r.release_kind !== state.release_kind) return false;
@@ -556,6 +630,7 @@ function renderRecords() {
                 <span class="row-id">${esc(r.origin_id)}</span>
                 <span>${esc(displaySourceName(r))}</span>
                 <span class="badge">${esc(kindLabel(r.release_kind))}</span>
+                ${digitalBadge(r)}
                 ${reviewBadge(r.review_status)}
               </div>
             </div>
@@ -612,6 +687,7 @@ async function selectRecord(id, openOnMobile) {
       <div class="detail-actions">
         <a class="btn btn-primary" href="${safeHref(d.url)}" target="_blank" rel="noopener noreferrer">${esc(tr.openSource)}</a>
         <button id="copyIdBtn" class="btn btn-outline" type="button">${esc(tr.copyId)}</button>
+        <button id="copyFontesBtn" class="btn btn-outline" type="button">${esc(tr.copyFontes)}</button>
       </div>
     </div>
 
@@ -667,6 +743,30 @@ async function selectRecord(id, openOnMobile) {
       setTimeout(() => { e.target.textContent = tr.copyId; }, 1400);
     } catch {
       e.target.textContent = d.origin_id;
+    }
+  });
+
+  document.getElementById("copyFontesBtn").addEventListener("click", async (e) => {
+    const payload = JSON.stringify({
+      schema: "fontes-scan-pending/v1",
+      status: "scan_pending",
+      origin_id: d.origin_id,
+      institution: d.source_name_orig || d.source_name_ja,
+      country: d.source_country,
+      title: d.title_orig || d.title_ja,
+      title_ja: d.title_ja || "",
+      record_date: d.record_date || null,
+      release_date: d.event_date || null,
+      release_kind: d.release_kind,
+      access_status: d.access_status,
+      source_url: d.url,
+    }, null, 2);
+    try {
+      await navigator.clipboard.writeText(payload);
+      e.target.textContent = tr.copiedFontes;
+      setTimeout(() => { e.target.textContent = tr.copyFontes; }, 1800);
+    } catch {
+      e.target.textContent = tr.copyFontes;
     }
   });
 
