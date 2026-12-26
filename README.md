@@ -1,6 +1,6 @@
 # Diplomatic Archives Feed / 外交史料公開速報
 
-[公開版を開く](https://diplomatic-archives-feed.archive-notes.workers.dev/) · [収集元の定義](app/adapters.py) · [公開データ](dist/data/snapshot.json)
+[公開版を開く](https://diplomatic-archives-feed.archive-notes.workers.dev/) · [電子化状況](https://diplomatic-archives-feed.archive-notes.workers.dev/#digitization) · [収集元の定義](app/adapters.py) · [公開データ](dist/data/snapshot.json)
 
 **7か国・13の情報源**から、外交文書の公開、機密解除、電子化、史料集の刊行を日英で確認できる目録です。公開予定と公開済みの情報を分け、各項目から原典を参照できます。掲載対象は各機関の告知や目録の一部です。
 
@@ -26,6 +26,27 @@ A Japanese–English catalog of diplomatic records, declassification notices, di
 - **公開種別とデジタル公開状況**を分けて表示します。館内で閲覧可能でも、オンラインで全文を読めるとは限りません。史料の作成時期と公開日も区別しています。
 - **詳細画面**では原典IDとURLを確認し、Fontes向けの未スキャン史料情報（`fontes-scan-pending/v1`）をJSONとしてコピーできます。
 
+## 電子化状況 / Digitization
+
+[電子化状況タブ](https://diplomatic-archives-feed.archive-notes.workers.dev/#digitization)では、米国大統領図書館14館（フーヴァー〜オバマ）の文書資料を比較できます。年代順のほか、推定ページ数・公開スキャン数・公開率の降順に並べ替えられます。棒の右端は最高公開率または100%に切り替えられます。
+
+The Digitization tab compares estimated textual holdings and online scans at 14 U.S. presidential libraries. Its dated NARA snapshot is independent of the release feed. The share measures catalog coverage, not the proportion digitized across all platforms.
+
+### 設計マップ
+
+```mermaid
+flowchart LR
+    nav[上部タブ] --> feed[史料一覧・公開予定・巡回状況]
+    nav --> dig[電子化状況]
+    api[ローカルAPI または 公開用の史料データ] --> feed
+    data[館別の集計データ digitization.json] --> dig
+    dig --> totals[14館の合計と館別比較]
+    totals -->|館名を選択| nara[NARAの館別ページ]
+```
+
+- [NARAの館別一覧](https://www.archives.gov/findingaid/presidential-library-explorer/list)の2026年12月26日取得分を使用。全体の公開率は、公開スキャン数合計3,100,563 ÷ 推定ページ数合計673,521,400 × 100 ≈ **0.460%** です。NARA目録に未掲載の電子化資料は含みません。
+- [単体パネルの取得時点のデータ](https://github.com/ACHIINA/presidential-libraries-panel/blob/34895bc2411e3acb2e5fd7a516a548d60d99c3f4/index.html#L238)を [static/digitization.json](static/digitization.json) に転記しています。史料の再巡回では更新されません。更新時は原表の取得日と14館の件数を同時に差し替え、公開用ファイルを再出力します。
+
 ## 起動 / Local usage
 
 リポジトリのルートで実行します。Python 3.10以降の標準ライブラリを使用します。巡回処理には `fcntl` が必要です（macOS・Linux）。
@@ -50,7 +71,7 @@ python3 -m app.server 8795
 ```bash
 python3 -m app.runner                  # 2回目以降の差分取得
 python3 -m scripts.enrich_and_export   # 日英の解説を付けて dist/ を再生成
-python3 -m unittest -v tests/test_core.py
+python3 -m unittest discover -s tests -v
 ```
 
 公開版は [Cloudflare Workers の静的アセット設定](wrangler.jsonc)で `dist/` を配信します。公開データの更新には再出力と再デプロイ（`npx wrangler deploy`）が必要です。出力時点と各情報源の状態は [snapshot.json](dist/data/snapshot.json) の `summary.exported_at` と `sources[].last_status` で確認できます。

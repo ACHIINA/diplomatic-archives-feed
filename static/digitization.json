@@ -1,0 +1,118 @@
+{
+  "retrieved": "2026-12-26",
+  "source": "https://www.archives.gov/findingaid/presidential-library-explorer/list",
+  "libraries": [
+    {
+      "order": 31,
+      "name": "Herbert Hoover",
+      "term": "29–33",
+      "code": "pl-hh",
+      "total": 14694725,
+      "scans": 28322
+    },
+    {
+      "order": 32,
+      "name": "F. D. Roosevelt",
+      "term": "33–45",
+      "code": "pl-fdr",
+      "total": 24990875,
+      "scans": 65708
+    },
+    {
+      "order": 33,
+      "name": "Harry S. Truman",
+      "term": "45–53",
+      "code": "pl-hst",
+      "total": 23479125,
+      "scans": 286600
+    },
+    {
+      "order": 34,
+      "name": "Dwight Eisenhower",
+      "term": "53–61",
+      "code": "pl-dde",
+      "total": 38941750,
+      "scans": 4014
+    },
+    {
+      "order": 35,
+      "name": "John F. Kennedy",
+      "term": "61–63",
+      "code": "pl-jfk",
+      "total": 60365875,
+      "scans": 10535
+    },
+    {
+      "order": 36,
+      "name": "Lyndon B. Johnson",
+      "term": "63–69",
+      "code": "pl-lbj",
+      "total": 71294375,
+      "scans": 93559
+    },
+    {
+      "order": 37,
+      "name": "Richard Nixon",
+      "term": "69–74",
+      "code": "pl-rn",
+      "total": 61975975,
+      "scans": 190341
+    },
+    {
+      "order": 38,
+      "name": "Gerald R. Ford",
+      "term": "74–77",
+      "code": "pl-grf",
+      "total": 34536325,
+      "scans": 30344
+    },
+    {
+      "order": 39,
+      "name": "Jimmy Carter",
+      "term": "77–81",
+      "code": "pl-jc",
+      "total": 33281625,
+      "scans": 20849
+    },
+    {
+      "order": 40,
+      "name": "Ronald Reagan",
+      "term": "81–89",
+      "code": "pl-rr",
+      "total": 57722950,
+      "scans": 40691
+    },
+    {
+      "order": 41,
+      "name": "George H.W. Bush",
+      "term": "89–93",
+      "code": "pl-gb",
+      "total": 69035325,
+      "scans": 33700
+    },
+    {
+      "order": 42,
+      "name": "William J. Clinton",
+      "term": "93–01",
+      "code": "pl-wjc",
+      "total": 78936500,
+      "scans": 2286991
+    },
+    {
+      "order": 43,
+      "name": "George W. Bush",
+      "term": "01–09",
+      "code": "pl-gwb",
+      "total": 65093125,
+      "scans": 8290
+    },
+    {
+      "order": 44,
+      "name": "Barack Obama",
+      "term": "09–17",
+      "code": "pl-bho",
+      "total": 39172850,
+      "scans": 619
+    }
+  ]
+}

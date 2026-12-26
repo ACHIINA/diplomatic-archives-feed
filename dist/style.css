@@ -776,3 +776,96 @@ code {
   .kv-grid { grid-template-columns: 1fr; gap: 2px; }
   .kv-grid dt { margin-top: 6px; }
 }
+
+/* Presidential library coverage */
+.dig-head, .dig-controls, .dig-controls label, .dig-axis {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dig-head { flex-wrap: wrap; margin-bottom: 12px; }
+.dig-head h2 { font-size: 17px; letter-spacing: -.015em; margin: 0; }
+.dig-controls { flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--text-secondary); }
+.dig-sheet {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.dig-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  padding: 13px 16px;
+  gap: 12px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.dig-summary strong { display: block; font-size: 21px; color: var(--text); line-height: 1.35; }
+.dig-summary > :first-child strong { color: var(--accent); }
+.dig-source { text-align: right; align-self: center; }
+.dig-source span { display: block; margin-bottom: 3px; }
+#tab-digitization a { color: var(--accent); text-underline-offset: 3px; }
+#tab-digitization a:hover { color: var(--accent-hover); }
+.dig-table { width: 100%; border-collapse: collapse; text-align: right; white-space: nowrap; }
+.dig-table td, .dig-table th { border-top: 1px solid var(--border); padding: 5px 16px; }
+.dig-table th { font-size: 13px; font-weight: 600; }
+.dig-table thead th { background: var(--surface-subtle); font-size: 12px; color: var(--text-secondary); }
+.dig-table th:first-child { text-align: left; }
+.dig-table tr > :last-child { width: 38%; }
+.dig-table tbody tr:hover { background: var(--accent-soft); }
+.dig-table a { text-decoration-color: var(--border-strong); }
+.dig-table small, .dig-order { font-size: 11px; font-weight: 400; color: var(--text-secondary); }
+.dig-order { display: inline-block; width: 25px; }
+.dig-rate { font-weight: 650; }
+.dig-table svg { display: block; background: var(--accent-soft); fill: var(--accent); }
+.dig-method { color: var(--text-secondary); font-size: 12px; margin-top: 12px; }
+.dig-method p { margin: 3px 0; }
+.dig-method a { white-space: nowrap; }
+.nav-tab { white-space: nowrap; }
+@media (max-width: 1160px) {
+  .brand-scope { display: none; }
+  .topbar-inner { gap: 12px; }
+  .nav-tab { padding: 0 8px; }
+  .dig-table tr > :last-child { width: 28%; }
+}
+@media (max-width: 980px) {
+  .topbar-inner { height: auto; padding-top: 9px; flex-wrap: wrap; gap: 4px; }
+  .nav-tabs { order: 3; width: 100%; min-height: 39px; gap: 0; }
+  .nav-tab { justify-content: center; }
+  .dig-table td, .dig-table th { padding: 6px 9px; }
+  .dig-table tr > :last-child { width: 23%; }
+  .segmented { flex-wrap: wrap; }
+}
+@media (max-width: 780px) {
+  .dig-summary { grid-template-columns: 1fr 1fr; padding: 11px; gap: 8px; }
+  .dig-summary strong { font-size: 18px; }
+  .dig-source { text-align: left; grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 10px; }
+  .dig-summary > :first-child { grid-column: 1 / -1; }
+  .dig-table, .dig-table tbody, .dig-table thead { display: block; }
+  .dig-table tr { display: grid; grid-template-columns: 1.25fr 1.1fr 1fr; align-items: center; }
+  .dig-table tr { border-top: 1px solid var(--border); padding: 6px 10px 9px; }
+  .dig-table td, .dig-table th, .dig-table thead th { border: 0; padding: 1px 0; font-size: 12px; }
+  .dig-table thead { background: var(--surface-subtle); }
+  .dig-table thead th { white-space: normal; font-size: 11px; }
+  .dig-table thead tr { padding-bottom: 4px; }
+  .dig-table thead th:first-child { display: none; }
+  .dig-table tbody th { grid-column: 1 / -1; font-size: 13px; }
+  .dig-table tr > :last-child { width: 100%; grid-column: 1 / -1; padding-top: 4px; }
+  .dig-axis { font-size: 10px; }
+  .dig-table svg { height: 5px; }
+  .dig-controls { width: 100%; gap: 5px; }
+  .dig-controls label { flex-direction: column; align-items: start; gap: 2px; }
+  .dig-controls select { font-size: 12px; padding: 5px; }
+  .nav-tab { font-size: 12px; flex: 1; padding: 0 3px; gap: 2px; }
+  .nav-count { padding: 1px 3px; font-size: 10px; }
+  .brand h1 { font-size: 14px; }
+  .topbar-actions { gap: 4px; }
+  .topbar-actions button { padding: 5px 6px; font-size: 11px; }
+}
+@media (max-width: 420px) {
+  .nav-count { display: none; }
+  .dig-head h2 { font-size: 15px; }
+  .source-grid { grid-template-columns: minmax(0, 1fr); }
+}

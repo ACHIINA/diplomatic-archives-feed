@@ -20,6 +20,7 @@
         <button class="nav-tab" data-tab="upcoming" type="button">
           <span id="tabUpcomingLabel">公開予定</span> <span id="tabUpcomingCount" class="nav-count">0</span>
         </button>
+        <button class="nav-tab" data-tab="digitization" type="button" data-i18n="tabDigitization">電子化状況</button>
         <button class="nav-tab" data-tab="sources" type="button">
           <span id="tabSourcesLabel">巡回状況</span> <span id="tabErrorCount" class="nav-count error" hidden>0</span>
         </button>
@@ -92,6 +93,29 @@
     <section id="tab-upcoming" class="tab-panel">
       <div id="upcomingNote" class="panel-note"></div>
       <div id="upcomingList" class="record-list"></div>
+    </section>
+
+    <section id="tab-digitization" class="tab-panel">
+      <div class="dig-head">
+        <h2 data-i18n="digTitle">米国大統領図書館のオンライン公開率</h2>
+        <div class="dig-controls">
+          <label><span data-i18n="digSort">並び順</span>
+            <select id="digSort">
+              <option value="order" data-i18n="digOrder">年代順</option>
+              <option value="total" data-i18n="digByPages">推定ページ数順</option>
+              <option value="scans" data-i18n="digByScans">公開スキャン数順</option>
+              <option value="rate" data-i18n="digByRate">公開率順</option>
+            </select>
+          </label>
+          <label><span data-i18n="digScale">棒の右端</span>
+            <select id="digScale">
+              <option value="relative" data-i18n="digMax">最高公開率</option>
+              <option value="absolute">100%</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div id="digResult" aria-busy="true"></div>
     </section>
 
     <!-- Sources Tab -->

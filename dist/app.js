@@ -1,10 +1,22 @@
 const I18N = {
   ja: {
-    pageTitle: "外交史料公開速報（日米英）",
+    pageTitle: "外交史料公開速報",
     brandTitle: "外交史料公開速報",
     brandScope: "日米英・韓豪独瑞",
     tabRecords: "史料一覧",
     tabUpcoming: "公開予定",
+    tabDigitization: "電子化状況",
+    digTitle: "米国大統領図書館のオンライン公開率",
+    digSort: "並び順", digOrder: "年代順", digByPages: "推定ページ数順",
+    digByScans: "公開スキャン数順", digByRate: "公開率順",
+    digScale: "棒の右端", digMax: "最高公開率",
+    digCombined: "全体の公開率", digUnit: "館", digPages: "推定ページ数", digScans: "公開スキャン数",
+    digRetrieved: "取得日", digSource: "米国国立公文書館（NARA）館別一覧",
+    digLibrary: "図書館（在任年）", digRate: "公開率",
+    digFormula: "全体の公開率 ＝ 公開スキャン数の合計 ÷ 推定ページ数の合計 × 100",
+    digNote: "フーヴァーからオバマまでの文書資料を対象に、所蔵量を1立方フィートあたり2,500ページで推計。各館の独自サイトなどで公開中でも、NARA目録に未掲載の画像は除きます。",
+    digMethod: "推計方法", digData: "集計データ（JSON）",
+    digLoading: "館別データを読み込み中…", digError: "館別データを読み込めませんでした。", digRetry: "再試行",
     tabSources: "巡回状況",
     upcomingNote: "公式予告・20年/30年ルールに基づく予定一覧です。期日到来だけで「公開済み」へは自動変更せず、公式目録で確認後に切り替えます。",
     copyFontes: "Fontes用JSONコピー",
@@ -94,11 +106,23 @@ const I18N = {
     accessLabel: (v) => v,
   },
   en: {
-    pageTitle: "Diplomatic Archives Feed (US / UK / JP)",
+    pageTitle: "Diplomatic Archives Feed",
     brandTitle: "Diplomatic Archives Feed",
     brandScope: "US · UK · JP · KR · AU · DE · CH",
     tabRecords: "Releases",
     tabUpcoming: "Upcoming",
+    tabDigitization: "Digitization",
+    digTitle: "U.S. presidential libraries · Online coverage",
+    digSort: "Sort by", digOrder: "Chronology", digByPages: "Estimated pages",
+    digByScans: "Online scans", digByRate: "Online share",
+    digScale: "Bar maximum", digMax: "Highest share",
+    digCombined: "Online share", digUnit: " libraries", digPages: "Estimated pages", digScans: "Online scans",
+    digRetrieved: "Retrieved", digSource: "NARA library list",
+    digLibrary: "Library (term)", digRate: "Online share",
+    digFormula: "Online share = total online scans ÷ total estimated pages × 100",
+    digNote: "Textual records from Hoover through Obama. NARA estimates 2,500 pages per cubic foot. Only scans in the National Archives Catalog count. Images available on separate library sites may be missing.",
+    digMethod: "Methodology", digData: "Source data (JSON)",
+    digLoading: "Loading library data…", digError: "Could not load library data.", digRetry: "Retry",
     tabSources: "Sources",
     upcomingNote: "Scheduled releases based on official PRA notifications and 20/30-year rules. Items are never marked 'opened' automatically when the date arrives.",
     copyFontes: "Copy for Fontes",
@@ -349,7 +373,7 @@ function applyI18nChrome() {
   document.getElementById("tabSourcesLabel").textContent = tr.tabSources;
   document.getElementById("upcomingNote").textContent = tr.upcomingNote;
   document.getElementById("syncBtn").textContent = tr.syncBtn;
-  document.getElementById("syncBtn").hidden = state.staticMode;
+  document.getElementById("syncBtn").hidden = state.staticMode || location.hash === "#digitization";
   document.getElementById("searchInput").placeholder = tr.searchPlaceholder;
   document.getElementById("viewListBtn").textContent = tr.viewList;
   document.getElementById("viewTableBtn").textContent = tr.viewTable;
@@ -795,19 +819,144 @@ async function selectRecord(id, openOnMobile) {
 
 function rerenderAll() {
   applyI18nChrome();
+  renderDigitization();
   renderSummaryAndSources();
   filterRecords();
 }
 
-function bindEvents() {
-  document.querySelectorAll(".nav-tab").forEach((btn) => {
+let digitization = null;
+let digitizationFailed = false;
+
+async function loadDigitization() {
+  digitizationFailed = false;
+  renderDigitization();
+  try {
+    const data = await fetchJson("./digitization.json");
+    const rows = data.libraries;
+    if (!Array.isArray(rows) || rows.length !== 14 ||
+        new Set(rows.map(r => r.code)).size !== 14 ||
+        !rows.every(r => Number.isSafeInteger(r.total) && r.total > 0 &&
+          Number.isSafeInteger(r.scans) && r.scans >= 0)) {
+      throw new Error("Incomplete library snapshot");
+    }
+    digitization = data;
+  } catch {
+    digitizationFailed = true;
+  }
+  renderDigitization();
+}
+
+function renderDigitization() {
+  const el = document.getElementById("digResult");
+  const tr = t();
+  el.setAttribute("aria-busy", String(!digitization && !digitizationFailed));
+  if (!digitization) {
+    if (!digitizationFailed) {
+      el.textContent = tr.digLoading;
+      return;
+    }
+    el.innerHTML = `<div class="banner" role="alert">${tr.digError} <button class="btn" type="button">${tr.digRetry}</button></div>`;
+    el.querySelector("button").addEventListener("click", loadDigitization);
+    return;
+  }
+  const { libraries, source, retrieved } = digitization;
+  const fmt = n => n.toLocaleString("en-US");
+  const pct = r => 100 * r.scans / r.total;
+  const percent = r => pct(r).toFixed(3) + "%";
+  const sum = libraries.reduce((a, r) => ({
+    total: a.total + r.total, scans: a.scans + r.scans
+  }), { total: 0, scans: 0 });
+  const sort = document.getElementById("digSort").value;
+  const rows = libraries.slice().sort((a, b) => {
+    if (sort === "order") return a.order - b.order;
+    if (sort === "rate") return pct(b) - pct(a);
+    return b[sort] - a[sort];
+  });
+  const relative = document.getElementById("digScale").value === "relative";
+  const maxRate = Math.max(...libraries.map(pct));
+  const limit = relative && maxRate ? maxRate : 100;
+  const scale = limit === 100 ? "100%" : limit.toFixed(3) + "%";
+  const link = (url, label) => `<a href="${safeHref(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
+  el.innerHTML = `
+    <div class="dig-sheet">
+      <div class="dig-summary">
+        <div><span>${tr.digCombined} · ${libraries.length}${tr.digUnit}</span><strong>${percent(sum)}</strong></div>
+        <div><span>${tr.digPages}</span><strong>${fmt(sum.total)}</strong></div>
+        <div><span>${tr.digScans}</span><strong>${fmt(sum.scans)}</strong></div>
+        <div class="dig-source"><span>${tr.digRetrieved} ${esc(retrieved)}</span>${link(source, tr.digSource)}</div>
+      </div>
+      <table class="dig-table" aria-label="${tr.digTitle}">
+        <thead><tr>
+          <th scope="col">${tr.digLibrary}</th>
+          <th scope="col">${tr.digPages}</th>
+          <th scope="col">${tr.digScans}</th>
+          <th scope="col">${tr.digRate}</th>
+          <th scope="col"><div class="dig-axis"><span>0%</span><span>${scale}</span></div></th>
+        </tr></thead>
+        <tbody>${rows.map(r => `
+          <tr>
+            <th scope="row"><span class="dig-order">${r.order}</span>${link(source + "/" + r.code, r.name)} <small>${esc(r.term)}</small></th>
+            <td>${fmt(r.total)}</td>
+            <td>${fmt(r.scans)}</td>
+            <td class="dig-rate">${percent(r)}</td>
+            <td><svg width="100%" height="7" aria-hidden="true"><rect width="${100 * pct(r) / limit}%" height="7"/></svg></td>
+          </tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+    <div class="dig-method">
+      <strong>${tr.digFormula}　${fmt(sum.scans)} ÷ ${fmt(sum.total)} × 100 ≈ ${percent(sum)}</strong>
+      <p>${tr.digNote} ${link(source.replace(/\/list$/, ""), tr.digMethod)} · ${link("./digitization.json", tr.digData)}</p>
+    </div>`;
+}
+
+function selectTab() {
+  const tabs = [...document.querySelectorAll(".nav-tab")];
+  const active = tabs.find(b => b.dataset.tab === location.hash.slice(1)) || tabs[0];
+  tabs.forEach(b => {
+    const selected = b === active;
+    b.classList.toggle("active", selected);
+    b.tabIndex = selected ? 0 : -1;
+    b.setAttribute("aria-selected", String(selected));
+    document.getElementById(b.getAttribute("aria-controls")).classList.toggle("active", selected);
+  });
+  document.getElementById("syncBtn").hidden = state.staticMode || active.dataset.tab === "digitization";
+}
+
+function bindTabs() {
+  const tabs = [...document.querySelectorAll(".nav-tab")];
+  tabs.forEach((btn, i) => {
+    const name = btn.dataset.tab;
+    const panel = document.getElementById("tab-" + name);
+    btn.id = "nav-" + name;
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-controls", panel.id);
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", btn.id);
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".nav-tab").forEach((b) => b.classList.remove("active"));
-      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+      if (!btn.classList.contains("active")) {
+        history.pushState(null, "", "#" + name);
+        selectTab();
+        window.scrollTo(0, 0);
+      }
+    });
+    btn.addEventListener("keydown", e => {
+      const target = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (target === undefined) return;
+      e.preventDefault();
+      const next = tabs[(target + tabs.length) % tabs.length];
+      next.focus();
+      next.click();
     });
   });
+  window.addEventListener("hashchange", selectTab);
+  selectTab();
+}
+
+function bindEvents() {
+  bindTabs();
+  document.getElementById("digSort").addEventListener("change", renderDigitization);
+  document.getElementById("digScale").addEventListener("change", renderDigitization);
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -876,7 +1025,7 @@ function bindEvents() {
     btn.disabled = true;
     btn.textContent = t().syncing;
     notice.hidden = false;
-    notice.textContent = state.lang === "en" ? "Checking US / UK / JP archive sources…" : "日米英の各ソースを確認しています…";
+    notice.textContent = state.lang === "en" ? "Checking archive sources…" : "各情報源を確認しています…";
     try {
       const res = await fetchJson("/api/sync", { method: "POST" });
       const ok = res.results.filter((r) => r.status === "ok").length;
@@ -896,6 +1045,7 @@ function bindEvents() {
   });
 
   document.addEventListener("keydown", (e) => {
+    if (!document.getElementById("tab-records").classList.contains("active")) return;
     const tag = (document.activeElement && document.activeElement.tagName) || "";
     const inInput = ["INPUT", "SELECT", "TEXTAREA"].includes(tag);
     if (e.key === "/" && !inInput) {
@@ -922,6 +1072,8 @@ function bindEvents() {
 
 (async function init() {
   bindEvents();
+  applyI18nChrome();
+  loadDigitization();
   await loadInitialData();
   rerenderAll();
 })();
