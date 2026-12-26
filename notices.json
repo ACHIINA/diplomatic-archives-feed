@@ -1,0 +1,177 @@
+{
+  "checked": "2026-12-26",
+  "sources": {
+    "US": {
+      "url": "https://www.archives.gov/foia/pra-notifications",
+      "status": "ok",
+      "success": "2026-12-26"
+    },
+    "JP": {
+      "url": "https://www.mofa.go.jp/mofaj/public/suishiniinkai.html",
+      "status": "error"
+    },
+    "CH": {
+      "url": "https://www.dodis.ch/de",
+      "status": "ok",
+      "success": "2026-12-26"
+    },
+    "AU": {
+      "url": "https://www.naa.gov.au/about-us/media/annual-cabinet-records",
+      "status": "error"
+    },
+    "GB": {
+      "url": "https://www.nationalarchives.gov.uk/news/document-releases/",
+      "status": "ok",
+      "success": "2026-12-26"
+    },
+    "DE": {
+      "url": "https://www.ifz-muenchen.de/aapd",
+      "status": "ok",
+      "success": "2026-12-26"
+    },
+    "KR": {
+      "url": "https://diplomaticarchives.mofa.go.kr/new/board/notice.jsp",
+      "status": "ok",
+      "success": "2026-12-26"
+    }
+  },
+  "items": [
+    {
+      "origin_id": "pa:2026-126",
+      "source_country": "US",
+      "url": "https://www.archives.gov/files/foia/pra-notifications/pdf/clinton/rn-plwjc-2026-126.pdf",
+      "title_ja": "クリントン大統領の1995年の写真とノルマンディー上陸50周年の映像（PA 2026-126）",
+      "title_orig": "Clinton · White House photos and the D-Day anniversary (PA 2026-126)",
+      "event_date": "2026-12-28",
+      "kind": "notice"
+    },
+    {
+      "origin_id": "pa:2026-119",
+      "source_country": "US",
+      "url": "https://www.archives.gov/files/foia/pra-notifications/pdf/bidenvp/rn-pabvp-2026-119.pdf",
+      "title_ja": "バイデン副大統領のウクライナ議会演説草稿と電子メール（PA 2026-119）",
+      "title_orig": "Biden · Ukrainian parliament speech drafts and vice presidential emails (PA 2026-119)",
+      "event_date": "2026-12-28",
+      "kind": "notice"
+    },
+    {
+      "origin_id": "pa:2026-120",
+      "source_country": "US",
+      "url": "https://www.archives.gov/files/foia/pra-notifications/pdf/cheney/rn-pacvp-2026-120.pdf",
+      "title_ja": "チェイニー副大統領の報道対応とFRB理事就任式（PA 2026-120）",
+      "title_orig": "Cheney · Press remarks and a Federal Reserve swearing-in (PA 2026-120)",
+      "event_date": "2026-12-29",
+      "kind": "notice"
+    },
+    {
+      "origin_id": "pa:2027-003",
+      "source_country": "US",
+      "url": "https://www.archives.gov/files/foia/pra-notifications/pdf/bidenvp/rn-pabvp-2027-003.pdf",
+      "title_ja": "バイデン副大統領の電子メールと日程調整（PA 2027-003）",
+      "title_orig": "Biden · Vice presidential correspondence and scheduling (PA 2027-003)",
+      "event_date": "2027-01-27",
+      "kind": "notice"
+    },
+    {
+      "origin_id": "pa:2027-002",
+      "source_country": "US",
+      "url": "https://www.archives.gov/files/foia/pra-notifications/pdf/cheney/rn-pacvp-2027-002.pdf",
+      "title_ja": "チェイニー副大統領の専用機搭乗記録（PA 2027-002）",
+      "title_orig": "Cheney · Air Force Two passenger manifest (PA 2027-002)",
+      "event_date": "2027-01-27",
+      "kind": "notice"
+    },
+    {
+      "origin_id": "pa:2027-007",
+      "source_country": "US",
+      "url": "https://www.archives.gov/files/foia/pra-notifications/pdf/obama/rn-plbho-2027-007.pdf",
+      "title_ja": "オバマ政権の宇宙政策、医療政策、基地訪問（PA 2027-007）",
+      "title_orig": "Obama · Space policy, healthcare and military visits (PA 2027-007)",
+      "event_date": "2027-02-09",
+      "kind": "notice"
+    },
+    {
+      "origin_id": "pa:2027-010",
+      "source_country": "US",
+      "url": "https://www.archives.gov/files/foia/pra-notifications/pdf/bidenvp/rn-pabvp-2027-010.pdf",
+      "title_ja": "バイデン副大統領のメールとベン・ハリスとの写真（PA 2027-010）",
+      "title_orig": "Biden · Emails and photographs with Ben Harris (PA 2027-010)",
+      "event_date": "2027-02-23",
+      "kind": "notice"
+    },
+    {
+      "origin_id": "pa:2027-012",
+      "source_country": "US",
+      "url": "https://www.archives.gov/files/foia/pra-notifications/pdf/obama/rn-plbho-2027-012.pdf",
+      "title_ja": "オバマ大統領のカナダ訪問と景気回復をめぐる会見（PA 2027-012）",
+      "title_orig": "Obama · Canada visit and economic recovery press conference (PA 2027-012)",
+      "event_date": "2027-03-01",
+      "kind": "notice"
+    },
+    {
+      "origin_id": "pa:2027-015",
+      "source_country": "US",
+      "url": "https://www.archives.gov/files/foia/pra-notifications/pdf/bidenvp/rn-pabvp-2027-015.pdf",
+      "title_ja": "バイデン副大統領のメールとKindle書籍の遠隔削除問題（PA 2027-015）",
+      "title_orig": "Biden · Vice presidential emails and Kindle book deletions (PA 2027-015)",
+      "event_date": "2027-03-22",
+      "kind": "notice"
+    },
+    {
+      "origin_id": "pa:2026-127",
+      "source_country": "US",
+      "url": "https://www.archives.gov/files/rn-plwjc-2026-127.pdf",
+      "title_ja": "【公開予定】クリントン図書館 PA 2026-127（12,788頁＋電子資料2,855点）",
+      "title_orig": "Clinton Library PA 2026-127 (12,788 pp. + 2,855 electronic records)",
+      "event_date": "2027-01-06",
+      "kind": "notice"
+    },
+    {
+      "origin_id": "pa:2027-013",
+      "source_country": "US",
+      "url": "https://www.archives.gov/files/foia/pra-notifications/pdf/bush43/rn-plgwb-2027-013.pdf",
+      "title_ja": "【公開予定】ブッシュ子図書館 PA 2027-013（77,002頁予定）",
+      "title_orig": "Bush43 Library PA 2027-013 (77,002 pp. scheduled)",
+      "event_date": "2027-03-12",
+      "kind": "notice"
+    },
+    {
+      "origin_id": "pa:2027-017",
+      "source_country": "US",
+      "url": "https://www.archives.gov/files/foia/pra-notifications/pdf/obama/rn-plbho-2027-017.pdf",
+      "title_ja": "【公開予定】オバマ図書館 PA 2027-017（イラン核合意関連64頁開示予定）",
+      "title_orig": "Obama Library PA 2027-017 (Iran deal: 64 pp. open, 7,477 pp. withheld)",
+      "event_date": "2027-03-22",
+      "kind": "notice"
+    },
+    {
+      "origin_id": "mofa:41",
+      "source_country": "JP",
+      "url": "https://www.mofa.go.jp/mofaj/press/release/pressit_000001_04416.html",
+      "title_ja": "外交記録公開推進委員会 第41回会合",
+      "title_orig": "Diplomatic records disclosure committee · Meeting 41",
+      "event_date": null,
+      "kind": "review",
+      "summary_ja": "2026年11月4日、1996年の要人往来に関するファイルを審査。公開日は未発表です。",
+      "summary_en": "Files concerning high-level visits in 1996 were reviewed on 4 November 2026. No release date announced."
+    },
+    {
+      "origin_id": "ch-dodis:dds-1996-planned",
+      "source_country": "CH",
+      "url": "https://www.dodis.ch/de/vernissage1996",
+      "title_ja": "【公開予定】スイス外交文書集 DDS 1996年版（2027年元日刊行予定）",
+      "title_orig": "Diplomatic Documents of Switzerland (DDS) 1996 — Launch Notice",
+      "event_date": "2027-01-01",
+      "kind": "notice"
+    },
+    {
+      "origin_id": "au-naa:cabinet-2006-planned",
+      "source_country": "AU",
+      "url": "https://www.naa.gov.au/about-us/media/annual-cabinet-records",
+      "title_ja": "【公開予定】豪州 2006年閣議文書（20年ルール年次公開見込み）",
+      "title_orig": "Australia 2006 Cabinet Records (Expected Annual Release)",
+      "event_date": "2027-01-01",
+      "kind": "estimate"
+    }
+  ]
+}
