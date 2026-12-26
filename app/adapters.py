@@ -15,6 +15,8 @@ from dataclasses import dataclass
 from typing import Any, Callable
 from urllib.parse import urljoin
 
+from .pra import PRA_NOTICES
+
 USER_AGENT = "DiplomaticArchivesFeedMVP/0.1 (research prototype; low-rate; contact: local)"
 REQUEST_TIMEOUT = 20
 
@@ -956,6 +958,7 @@ SOURCES_BY_ID: dict[str, SourceSpec] = {s.meta["id"]: s for s in SOURCES}
 
 # Manually verified reference seed for sources blocked by WAF (no bypass performed)
 MANUAL_SEED_RECORDS: list[dict[str, Any]] = [
+    *PRA_NOTICES,
     {
         "source_id": "jp-mofa-archives",
         "source_country": "JP",

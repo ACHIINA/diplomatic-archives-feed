@@ -223,12 +223,12 @@ def upsert_record(
         cur = conn.execute(
             """
             INSERT INTO records (
-                source_id, source_country, origin_id, title_orig, title_ja, summary_ja,
+                source_id, source_country, origin_id, title_orig, title_ja, summary_ja, summary_en,
                 url, aliases_json, subject_countries_json, topics_json,
                 record_date, record_date_precision, release_kind, access_status,
                 review_status, event_date, event_date_precision, content_hash,
                 search_blob, is_baseline, first_seen_at, last_seen_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 source_id,
@@ -237,6 +237,7 @@ def upsert_record(
                 item["title_orig"],
                 item.get("title_ja", ""),
                 item.get("summary_ja", ""),
+                item.get("summary_en", ""),
                 url,
                 json.dumps([], ensure_ascii=False),
                 json.dumps(item.get("subject_countries") or [], ensure_ascii=False),

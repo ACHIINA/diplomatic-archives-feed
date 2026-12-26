@@ -1,6 +1,6 @@
 {
   "summary": {
-    "total_records": 68,
+    "total_records": 77,
     "by_country": {
       "AU": 2,
       "CH": 3,
@@ -8,12 +8,12 @@
       "GB": 6,
       "JP": 15,
       "KR": 3,
-      "US": 27
+      "US": 36
     },
     "ok_sources": 11,
     "error_sources": 0,
     "manual_sources": 2,
-    "exported_at": "2026-12-25T04:07:25+00:00"
+    "exported_at": "2026-12-26T09:03:16+00:00"
   },
   "sources": [
     {
@@ -174,7 +174,7 @@
       "last_success_at": "2026-12-25T03:47:08+00:00",
       "last_error": null,
       "last_item_count": 2,
-      "record_count": 5
+      "record_count": 14
     },
     {
       "id": "au-naa",
@@ -680,6 +680,54 @@
       ]
     },
     {
+      "id": 77,
+      "source_id": "us-ndc",
+      "source_country": "US",
+      "origin_id": "nara-pra:pabvp-2027-015",
+      "title_orig": "Biden · Vice presidential emails and Kindle book deletions (PA 2027-015)",
+      "title_ja": "バイデン副大統領のメールとKindle書籍の遠隔削除問題（PA 2027-015）",
+      "summary_ja": "2009年にAmazonが購入済みのオーウェル作品を遠隔削除した問題に関する副大統領府の連絡や報道資料など。",
+      "summary_en": "Includes communications and press coverage concerning the 2009 remote deletion of purchased Orwell books from Kindle devices.",
+      "about_ja": "",
+      "about_en": "",
+      "url": "https://www.archives.gov/files/foia/pra-notifications/pdf/bidenvp/rn-pabvp-2027-015.pdf",
+      "record_date": null,
+      "record_date_precision": "unknown",
+      "release_kind": "公開予定",
+      "access_status": "公開予定（未確認）",
+      "review_status": "needs_check",
+      "event_date": "2027-03-22",
+      "event_date_precision": "day",
+      "content_hash": "f14f8abfa1a65799",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-26T09:03:16+00:00",
+      "last_seen_at": "2026-12-26T09:03:16+00:00",
+      "source_name_ja": "米国・NDC 機密解除リスト",
+      "source_name_orig": "National Declassification Center (NARA)",
+      "source_official_url": "https://www.archives.gov/declassification/ndc/release-lists",
+      "source_terms_note": "2026-12-25 200 OK",
+      "aliases": [],
+      "subject_countries": [
+        "US"
+      ],
+      "topics": [
+        "PRA予告"
+      ],
+      "events": [
+        {
+          "id": 127,
+          "record_id": 77,
+          "event_type": "baseline",
+          "event_date": "2027-03-22",
+          "date_precision": "day",
+          "observed_at": "2026-12-26T09:03:16+00:00",
+          "source_url": "https://www.archives.gov/files/foia/pra-notifications/pdf/bidenvp/rn-pabvp-2027-015.pdf",
+          "note": "NARA公開意向通知の日付。延長・特権主張による変更の可能性あり。",
+          "diff_hash": "3e5cb1859c1e5a12"
+        }
+      ]
+    },
+    {
       "id": 67,
       "source_id": "us-ndc",
       "source_country": "US",
@@ -727,6 +775,246 @@
           "source_url": "https://www.archives.gov/files/foia/pra-notifications/pdf/bush43/rn-plgwb-2027-013.pdf",
           "note": "44 USC 2208に基づくPRA通知（予定到来のみで公開済にしない）",
           "diff_hash": "fcd0d35970f6fa18"
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "source_id": "us-ndc",
+      "source_country": "US",
+      "origin_id": "nara-pra:plbho-2027-012",
+      "title_orig": "Obama · Canada visit and economic recovery press conference (PA 2027-012)",
+      "title_ja": "オバマ大統領のカナダ訪問と景気回復をめぐる会見（PA 2027-012）",
+      "summary_ja": "2016年6月29日のカナダ訪問写真3,134点、2009年1月28日の記者会見映像など。",
+      "summary_en": "Includes 3,134 photographs of the 29 June 2016 Canada visit and footage of the 28 January 2009 press conference.",
+      "about_ja": "",
+      "about_en": "",
+      "url": "https://www.archives.gov/files/foia/pra-notifications/pdf/obama/rn-plbho-2027-012.pdf",
+      "record_date": null,
+      "record_date_precision": "unknown",
+      "release_kind": "公開予定",
+      "access_status": "公開予定（未確認）",
+      "review_status": "needs_check",
+      "event_date": "2027-03-01",
+      "event_date_precision": "day",
+      "content_hash": "dbb02127693aa063",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-26T09:03:16+00:00",
+      "last_seen_at": "2026-12-26T09:03:16+00:00",
+      "source_name_ja": "米国・NDC 機密解除リスト",
+      "source_name_orig": "National Declassification Center (NARA)",
+      "source_official_url": "https://www.archives.gov/declassification/ndc/release-lists",
+      "source_terms_note": "2026-12-25 200 OK",
+      "aliases": [],
+      "subject_countries": [
+        "US"
+      ],
+      "topics": [
+        "PRA予告"
+      ],
+      "events": [
+        {
+          "id": 126,
+          "record_id": 76,
+          "event_type": "baseline",
+          "event_date": "2027-03-01",
+          "date_precision": "day",
+          "observed_at": "2026-12-26T09:03:16+00:00",
+          "source_url": "https://www.archives.gov/files/foia/pra-notifications/pdf/obama/rn-plbho-2027-012.pdf",
+          "note": "NARA公開意向通知の日付。延長・特権主張による変更の可能性あり。",
+          "diff_hash": "3db1364eab3c77fd"
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "source_id": "us-ndc",
+      "source_country": "US",
+      "origin_id": "nara-pra:pabvp-2027-010",
+      "title_orig": "Biden · Emails and photographs with Ben Harris (PA 2027-010)",
+      "title_ja": "バイデン副大統領のメールとベン・ハリスとの写真（PA 2027-010）",
+      "summary_ja": "日程やメモなどを含む電子メール28通と写真19点の全面開示、メール17通の部分開示を予告。",
+      "summary_en": "The notice proposes full release of 28 emails and 19 photos, plus partial release of 17 emails.",
+      "about_ja": "",
+      "about_en": "",
+      "url": "https://www.archives.gov/files/foia/pra-notifications/pdf/bidenvp/rn-pabvp-2027-010.pdf",
+      "record_date": null,
+      "record_date_precision": "unknown",
+      "release_kind": "公開予定",
+      "access_status": "公開予定（未確認）",
+      "review_status": "needs_check",
+      "event_date": "2027-02-23",
+      "event_date_precision": "day",
+      "content_hash": "4a0b38a349666a5c",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-26T09:03:16+00:00",
+      "last_seen_at": "2026-12-26T09:03:16+00:00",
+      "source_name_ja": "米国・NDC 機密解除リスト",
+      "source_name_orig": "National Declassification Center (NARA)",
+      "source_official_url": "https://www.archives.gov/declassification/ndc/release-lists",
+      "source_terms_note": "2026-12-25 200 OK",
+      "aliases": [],
+      "subject_countries": [
+        "US"
+      ],
+      "topics": [
+        "PRA予告"
+      ],
+      "events": [
+        {
+          "id": 125,
+          "record_id": 75,
+          "event_type": "baseline",
+          "event_date": "2027-02-23",
+          "date_precision": "day",
+          "observed_at": "2026-12-26T09:03:16+00:00",
+          "source_url": "https://www.archives.gov/files/foia/pra-notifications/pdf/bidenvp/rn-pabvp-2027-010.pdf",
+          "note": "NARA公開意向通知の日付。延長・特権主張による変更の可能性あり。",
+          "diff_hash": "445fa9c30e967e41"
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "source_id": "us-ndc",
+      "source_country": "US",
+      "origin_id": "nara-pra:plbho-2027-007",
+      "title_orig": "Obama · Space policy, healthcare and military visits (PA 2027-007)",
+      "title_ja": "オバマ政権の宇宙政策、医療政策、基地訪問（PA 2027-007）",
+      "summary_ja": "NASAや宇宙探査をめぐる議会・市民との書簡、医療政策会合、エルメンドルフ空軍基地やペンサコーラ海軍基地での写真など。",
+      "summary_en": "Congressional and public correspondence about NASA, a healthcare meeting and photographs from Elmendorf and Pensacola.",
+      "about_ja": "",
+      "about_en": "",
+      "url": "https://www.archives.gov/files/foia/pra-notifications/pdf/obama/rn-plbho-2027-007.pdf",
+      "record_date": null,
+      "record_date_precision": "unknown",
+      "release_kind": "公開予定",
+      "access_status": "公開予定（未確認）",
+      "review_status": "needs_check",
+      "event_date": "2027-02-09",
+      "event_date_precision": "day",
+      "content_hash": "4822144f8cc79b17",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-26T09:03:16+00:00",
+      "last_seen_at": "2026-12-26T09:03:16+00:00",
+      "source_name_ja": "米国・NDC 機密解除リスト",
+      "source_name_orig": "National Declassification Center (NARA)",
+      "source_official_url": "https://www.archives.gov/declassification/ndc/release-lists",
+      "source_terms_note": "2026-12-25 200 OK",
+      "aliases": [],
+      "subject_countries": [
+        "US"
+      ],
+      "topics": [
+        "PRA予告"
+      ],
+      "events": [
+        {
+          "id": 124,
+          "record_id": 74,
+          "event_type": "baseline",
+          "event_date": "2027-02-09",
+          "date_precision": "day",
+          "observed_at": "2026-12-26T09:03:16+00:00",
+          "source_url": "https://www.archives.gov/files/foia/pra-notifications/pdf/obama/rn-plbho-2027-007.pdf",
+          "note": "NARA公開意向通知の日付。延長・特権主張による変更の可能性あり。",
+          "diff_hash": "7a95f0fde124333d"
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "source_id": "us-ndc",
+      "source_country": "US",
+      "origin_id": "nara-pra:pabvp-2027-003",
+      "title_orig": "Biden · Vice presidential correspondence and scheduling (PA 2027-003)",
+      "title_ja": "バイデン副大統領の電子メールと日程調整（PA 2027-003）",
+      "summary_ja": "2014〜2016年の連絡、日程、記事、メモを含むメール。14通の全面開示と24通の部分開示を予告。",
+      "summary_en": "Scheduling, articles and memos from 2014–2016. Fourteen emails proposed for full release and 24 for partial release.",
+      "about_ja": "",
+      "about_en": "",
+      "url": "https://www.archives.gov/files/foia/pra-notifications/pdf/bidenvp/rn-pabvp-2027-003.pdf",
+      "record_date": null,
+      "record_date_precision": "unknown",
+      "release_kind": "公開予定",
+      "access_status": "公開予定（未確認）",
+      "review_status": "needs_check",
+      "event_date": "2027-01-27",
+      "event_date_precision": "day",
+      "content_hash": "f81ceb106b8994cd",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-26T09:03:16+00:00",
+      "last_seen_at": "2026-12-26T09:03:16+00:00",
+      "source_name_ja": "米国・NDC 機密解除リスト",
+      "source_name_orig": "National Declassification Center (NARA)",
+      "source_official_url": "https://www.archives.gov/declassification/ndc/release-lists",
+      "source_terms_note": "2026-12-25 200 OK",
+      "aliases": [],
+      "subject_countries": [
+        "US"
+      ],
+      "topics": [
+        "PRA予告"
+      ],
+      "events": [
+        {
+          "id": 122,
+          "record_id": 72,
+          "event_type": "baseline",
+          "event_date": "2027-01-27",
+          "date_precision": "day",
+          "observed_at": "2026-12-26T09:03:16+00:00",
+          "source_url": "https://www.archives.gov/files/foia/pra-notifications/pdf/bidenvp/rn-pabvp-2027-003.pdf",
+          "note": "NARA公開意向通知の日付。延長・特権主張による変更の可能性あり。",
+          "diff_hash": "2bf5f2311358e4c4"
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "source_id": "us-ndc",
+      "source_country": "US",
+      "origin_id": "nara-pra:pacvp-2027-002",
+      "title_orig": "Cheney · Air Force Two passenger manifest (PA 2027-002)",
+      "title_ja": "チェイニー副大統領の専用機搭乗記録（PA 2027-002）",
+      "summary_ja": "2004年1月13日の米国太平洋岸北西部訪問時の搭乗者名簿に関するメール1通の部分開示。",
+      "summary_en": "Partial release of one email concerning flight manifests for the Pacific Northwest visit on 13 January 2004.",
+      "about_ja": "",
+      "about_en": "",
+      "url": "https://www.archives.gov/files/foia/pra-notifications/pdf/cheney/rn-pacvp-2027-002.pdf",
+      "record_date": null,
+      "record_date_precision": "unknown",
+      "release_kind": "公開予定",
+      "access_status": "公開予定（未確認）",
+      "review_status": "needs_check",
+      "event_date": "2027-01-27",
+      "event_date_precision": "day",
+      "content_hash": "31c79e6bb0e005b9",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-26T09:03:16+00:00",
+      "last_seen_at": "2026-12-26T09:03:16+00:00",
+      "source_name_ja": "米国・NDC 機密解除リスト",
+      "source_name_orig": "National Declassification Center (NARA)",
+      "source_official_url": "https://www.archives.gov/declassification/ndc/release-lists",
+      "source_terms_note": "2026-12-25 200 OK",
+      "aliases": [],
+      "subject_countries": [
+        "US"
+      ],
+      "topics": [
+        "PRA予告"
+      ],
+      "events": [
+        {
+          "id": 123,
+          "record_id": 73,
+          "event_type": "baseline",
+          "event_date": "2027-01-27",
+          "date_precision": "day",
+          "observed_at": "2026-12-26T09:03:16+00:00",
+          "source_url": "https://www.archives.gov/files/foia/pra-notifications/pdf/cheney/rn-pacvp-2027-002.pdf",
+          "note": "NARA公開意向通知の日付。延長・特権主張による変更の可能性あり。",
+          "diff_hash": "ce974eb5ebcb4ee9"
         }
       ]
     },
@@ -892,6 +1180,150 @@
           "source_url": "https://www.naa.gov.au/about-us/media/annual-cabinet-records",
           "note": "制度上の予定日（実公開未確認）",
           "diff_hash": "3393acb4a11010b7"
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "source_id": "us-ndc",
+      "source_country": "US",
+      "origin_id": "nara-pra:pacvp-2026-120",
+      "title_orig": "Cheney · Press remarks and a Federal Reserve swearing-in (PA 2026-120)",
+      "title_ja": "チェイニー副大統領の報道対応とFRB理事就任式（PA 2026-120）",
+      "summary_ja": "2005年12月の発言音声、2006年2月のケビン・ウォーシュFRB理事就任式の写真38点、報道記事を含むメールなど。",
+      "summary_en": "Audio of December 2005 remarks, 38 photos of Kevin Warsh taking office in February 2006 and emails with news coverage.",
+      "about_ja": "",
+      "about_en": "",
+      "url": "https://www.archives.gov/files/foia/pra-notifications/pdf/cheney/rn-pacvp-2026-120.pdf",
+      "record_date": null,
+      "record_date_precision": "unknown",
+      "release_kind": "公開予定",
+      "access_status": "公開予定（未確認）",
+      "review_status": "needs_check",
+      "event_date": "2026-12-29",
+      "event_date_precision": "day",
+      "content_hash": "81bb7bc05fd64826",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-26T09:03:16+00:00",
+      "last_seen_at": "2026-12-26T09:03:16+00:00",
+      "source_name_ja": "米国・NDC 機密解除リスト",
+      "source_name_orig": "National Declassification Center (NARA)",
+      "source_official_url": "https://www.archives.gov/declassification/ndc/release-lists",
+      "source_terms_note": "2026-12-25 200 OK",
+      "aliases": [],
+      "subject_countries": [
+        "US"
+      ],
+      "topics": [
+        "PRA予告"
+      ],
+      "events": [
+        {
+          "id": 121,
+          "record_id": 71,
+          "event_type": "baseline",
+          "event_date": "2026-12-29",
+          "date_precision": "day",
+          "observed_at": "2026-12-26T09:03:16+00:00",
+          "source_url": "https://www.archives.gov/files/foia/pra-notifications/pdf/cheney/rn-pacvp-2026-120.pdf",
+          "note": "NARA公開意向通知の日付。延長・特権主張による変更の可能性あり。",
+          "diff_hash": "239d1a2cc69c1a21"
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "source_id": "us-ndc",
+      "source_country": "US",
+      "origin_id": "nara-pra:plwjc-2026-126",
+      "title_orig": "Clinton · White House photos and the D-Day anniversary (PA 2026-126)",
+      "title_ja": "クリントン大統領の1995年の写真とノルマンディー上陸50周年の映像（PA 2026-126）",
+      "summary_ja": "1995年のホワイトハウス写真の一部と、1994年6月のフランスでの記念行事を記録した映像テープ21本。",
+      "summary_en": "Selected White House photographs from 1995 and 21 videotapes of the June 1994 commemorations in France.",
+      "about_ja": "",
+      "about_en": "",
+      "url": "https://www.archives.gov/files/foia/pra-notifications/pdf/clinton/rn-plwjc-2026-126.pdf",
+      "record_date": null,
+      "record_date_precision": "unknown",
+      "release_kind": "公開予定",
+      "access_status": "公開予定（未確認）",
+      "review_status": "needs_check",
+      "event_date": "2026-12-28",
+      "event_date_precision": "day",
+      "content_hash": "be5a932179e3599f",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-26T09:03:16+00:00",
+      "last_seen_at": "2026-12-26T09:03:16+00:00",
+      "source_name_ja": "米国・NDC 機密解除リスト",
+      "source_name_orig": "National Declassification Center (NARA)",
+      "source_official_url": "https://www.archives.gov/declassification/ndc/release-lists",
+      "source_terms_note": "2026-12-25 200 OK",
+      "aliases": [],
+      "subject_countries": [
+        "US"
+      ],
+      "topics": [
+        "PRA予告"
+      ],
+      "events": [
+        {
+          "id": 119,
+          "record_id": 69,
+          "event_type": "baseline",
+          "event_date": "2026-12-28",
+          "date_precision": "day",
+          "observed_at": "2026-12-26T09:03:16+00:00",
+          "source_url": "https://www.archives.gov/files/foia/pra-notifications/pdf/clinton/rn-plwjc-2026-126.pdf",
+          "note": "NARA公開意向通知の日付。延長・特権主張による変更の可能性あり。",
+          "diff_hash": "98a5af845532dd18"
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "source_id": "us-ndc",
+      "source_country": "US",
+      "origin_id": "nara-pra:pabvp-2026-119",
+      "title_orig": "Biden · Ukrainian parliament speech drafts and vice presidential emails (PA 2026-119)",
+      "title_ja": "バイデン副大統領のウクライナ議会演説草稿と電子メール（PA 2026-119）",
+      "summary_ja": "2015年12月9日の演説に関する草稿、訪問日程、説明資料など。演説関係は558ページの全面開示と8ページの部分開示を予告。",
+      "summary_en": "Drafts and briefing materials for the 9 December 2015 address. The speech file includes 558 pages proposed for full release and eight for partial release.",
+      "about_ja": "",
+      "about_en": "",
+      "url": "https://www.archives.gov/files/foia/pra-notifications/pdf/bidenvp/rn-pabvp-2026-119.pdf",
+      "record_date": null,
+      "record_date_precision": "unknown",
+      "release_kind": "公開予定",
+      "access_status": "公開予定（未確認）",
+      "review_status": "needs_check",
+      "event_date": "2026-12-28",
+      "event_date_precision": "day",
+      "content_hash": "648622c4ecd42d84",
+      "is_baseline": 1,
+      "first_seen_at": "2026-12-26T09:03:16+00:00",
+      "last_seen_at": "2026-12-26T09:03:16+00:00",
+      "source_name_ja": "米国・NDC 機密解除リスト",
+      "source_name_orig": "National Declassification Center (NARA)",
+      "source_official_url": "https://www.archives.gov/declassification/ndc/release-lists",
+      "source_terms_note": "2026-12-25 200 OK",
+      "aliases": [],
+      "subject_countries": [
+        "US"
+      ],
+      "topics": [
+        "PRA予告"
+      ],
+      "events": [
+        {
+          "id": 120,
+          "record_id": 70,
+          "event_type": "baseline",
+          "event_date": "2026-12-28",
+          "date_precision": "day",
+          "observed_at": "2026-12-26T09:03:16+00:00",
+          "source_url": "https://www.archives.gov/files/foia/pra-notifications/pdf/bidenvp/rn-pabvp-2026-119.pdf",
+          "note": "NARA公開意向通知の日付。延長・特権主張による変更の可能性あり。",
+          "diff_hash": "03e51925fb728e28"
         }
       ]
     },
