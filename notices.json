@@ -26,12 +26,12 @@
     },
     "DE": {
       "url": "https://www.ifz-muenchen.de/aapd",
-      "status": "error",
+      "status": "ok",
       "success": "2026-12-26"
     },
     "KR": {
       "url": "https://diplomaticarchives.mofa.go.kr/new/board/notice.jsp",
-      "status": "error",
+      "status": "ok",
       "success": "2026-12-26"
     }
   },
