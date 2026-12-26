@@ -45,7 +45,7 @@ flowchart LR
 ```
 
 - [NARAの館別一覧](https://www.archives.gov/findingaid/presidential-library-explorer/list)の2026年12月26日取得分を使用。全体の公開率は、公開スキャン数合計3,100,563 ÷ 推定ページ数合計673,521,400 × 100 ≈ **0.460%** です。NARA目録に未掲載の電子化資料は含みません。
-- [単体パネルの取得時点のデータ](https://github.com/ACHIINA/presidential-libraries-panel/blob/34895bc2411e3acb2e5fd7a516a548d60d99c3f4/index.html#L238)を [static/digitization.json](static/digitization.json) に転記しています。史料の再巡回では更新されません。更新時は原表の取得日と14館の件数を同時に差し替え、公開用ファイルを再出力します。
+- 原表から取得した館別の数値、取得日、出典URLを [static/digitization.json](static/digitization.json) に保存しています。史料の再巡回では更新されません。更新時は原表の取得日と14館の件数を同時に差し替え、公開用ファイルを再出力します。
 
 ## 起動 / Local usage
 
