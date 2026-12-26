@@ -91,9 +91,26 @@
 
     <!-- Upcoming Releases Tab -->
     <section id="tab-upcoming" class="tab-panel">
-      <div id="upcomingNote" class="panel-note"></div>
-      <details id="noticeStatus"></details>
+      <div class="cal-toolbar">
+        <div id="calNavigation">
+          <div class="month-pager">
+            <button id="calPrev" type="button">‹</button>
+            <button id="calNext" type="button">›</button>
+          </div>
+          <h2 id="calMonth" aria-live="polite"></h2>
+          <span id="calCount"></span>
+          <button id="calToday" type="button" data-i18n="calToday">今日</button>
+        </div>
+        <h2 id="listHeading"></h2>
+        <div class="view-switch" id="releaseViews">
+          <button type="button" data-mode="calendar" data-i18n="calView">カレンダー</button>
+          <button type="button" data-mode="list" data-i18n="calList">一覧</button>
+        </div>
+      </div>
+      <div id="releaseCalendar"></div>
       <div id="upcomingList" class="record-list"></div>
+      <div id="upcomingNote"></div>
+      <details id="noticeStatus"></details>
     </section>
 
     <section id="tab-digitization" class="tab-panel">
@@ -136,6 +153,7 @@
     </section>
   </main>
 
+  <script src="./calendar.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

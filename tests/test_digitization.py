@@ -32,5 +32,5 @@ class DigitizationTest(unittest.TestCase):
             init_db(db)
             with patch.object(exporter, "DIST_DIR", out):
                 exporter.export_dist(db)
-            for name in ("digitization.json", "notices.json", "index.html", "app.js", "style.css"):
+            for name in ("digitization.json", "notices.json", "index.html", "calendar.js", "app.js", "style.css"):
                 self.assertEqual((out / name).read_bytes(), (exporter.STATIC_DIR / name).read_bytes())

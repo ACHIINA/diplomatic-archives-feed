@@ -28,6 +28,10 @@ A Japanese–English catalog of diplomatic records, declassification notices, di
 
 ## 公開予定 / Upcoming releases
 
+月間カレンダーは日曜始まりで、最初に直近の予定日を選択します。日付を選ぶと、その日の全件と原典へのリンクを表示します。矢印キーで日を移動でき、「前の予定日」「次の予定日」で月をまたいで移動できます。「一覧」は全期間の予定を日付順に表示します。
+
+「今日」は日本時間で判定します。タブの件数は今日以降の全予定、年月の横はその月の予定、日付に付いた数字はその日の予定件数です。
+
 [公開予定タブ](https://diplomatic-archives-feed.archive-notes.workers.dev/#upcoming)は、基礎目録と[予告の巡回結果](https://github.com/ACHIINA/diplomatic-archives-feed/blob/notice-data/notices.json)を原典IDで突き合わせます。新規の予告はこのタブに反映し、基礎目録の史料件数やSQLiteの確認状態には影響しません。
 
 - **公式予告**と**年次見込み**のうち、日本時間で今日以降の日付があるものが件数の対象です。過ぎた予定と日付未確定の情報は別に表示します。公開済みへの自動変更はありません。
@@ -55,6 +59,9 @@ flowchart LR
     api --> merge
     merge --> upcoming
     upcoming --> plans[公式予告・年次見込み]
+    plans --> calendar[月間カレンダー]
+    calendar -->|日付を選択| daily[当日の予定と原典]
+    plans --> list[日付順の一覧]
     upcoming --> review[審査情報・日付未確定]
     upcoming --> past[予定日経過・公開未確認]
     nav --> dig[電子化状況]

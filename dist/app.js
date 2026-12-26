@@ -5,6 +5,7 @@ const I18N = {
     brandScope: "日米英・韓豪独瑞",
     tabRecords: "史料一覧",
     tabUpcoming: "公開予定",
+    calView: "カレンダー", calList: "一覧", calToday: "今日",
     tabDigitization: "電子化状況",
     digTitle: "米国大統領図書館のオンライン公開率",
     digSort: "並び順", digOrder: "年代順", digByPages: "推定ページ数順",
@@ -111,6 +112,7 @@ const I18N = {
     brandScope: "US · UK · JP · KR · AU · DE · CH",
     tabRecords: "Releases",
     tabUpcoming: "Upcoming",
+    calView: "Calendar", calList: "List", calToday: "Today",
     tabDigitization: "Digitization",
     digTitle: "U.S. presidential libraries · Online coverage",
     digSort: "Sort by", digOrder: "Chronology", digByPages: "Estimated pages",
@@ -524,9 +526,94 @@ function noticeKey(r) {
   return match ? "pa:" + match[1] : r.origin_id;
 }
 
+const upcomingView = { mode: "calendar", selected: null };
+
+function calendarLabel(row) {
+  const title = displayTitle(row).replace(/^【公開予定】/, "");
+  const name = state.lang === "ja"
+    ? title.match(/^(.+?)(?:副大統領|大統領|政権|図書館)/)?.[1]
+    : title.split(/ · | Library | PA /)[0];
+  if (row.source_country === "US" && name && name.length <= 14) return name;
+  return t()[row.source_country] || row.source_country;
+}
+
+function renderReleaseCalendar(scheduled, today, entry) {
+  const ja = state.lang === "ja";
+  const ui = upcomingView;
+  const cal = ReleaseCalendar.build(scheduled, ui.selected, today);
+  const lines = cal.groups.get(cal.day) || [];
+  const root = document.getElementById("releaseCalendar");
+  const focusDay = root.contains(document.activeElement) && document.activeElement.dataset.day;
+  const fmt = options => new Intl.DateTimeFormat(ja ? "ja-JP" : "en-US", { ...options, timeZone: "UTC" });
+  const fullDate = fmt({ dateStyle: "full" });
+  const shortDate = fmt({ month: "short", day: "numeric", weekday: "short" });
+  const count = n => ja ? n + "件" : n + (n === 1 ? " notice" : " notices");
+  const weekdays = ja ? ["日","月","火","水","木","金","土"] : ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const inMonth = d => d.startsWith(cal.month);
+  const dayCell = d => {
+    const items = cal.groups.get(d) || [];
+    const number = Number(d.slice(-2));
+    const text = fullDate.format(ReleaseCalendar.parse(d)) + " · " + count(items.length);
+    const label = !inMonth(d) && number === 1 ? Number(d.slice(5,7)) + "/1" : number;
+    return `<button type="button" data-day="${d}" class="cal-day${inMonth(d) ? "" : " outside"}${items.length ? " booked" : ""}"
+        aria-label="${esc(text)}" aria-pressed="${d === cal.day}" tabindex="${d === cal.day ? 0 : -1}"
+        ${d === today ? 'aria-current="date"' : ""}>
+        <span class="day-num">${label}</span>
+        ${items.length ? `<span class="cal-qty">${items.length}</span>` : ""}
+        ${items.slice(0,2).map(r => `<span class="cal-tag badge-${esc(r.source_country)}" title="${esc(displayTitle(r))}">${esc(calendarLabel(r))}</span>`).join("")}
+      </button>`;
+  };
+  document.getElementById("calMonth").textContent = monthKey(cal.day);
+  document.getElementById("calCount").textContent = count(cal.count);
+  root.innerHTML = `
+    <div class="cal-board">
+      <div class="cal-week">${weekdays.map(d => `<span>${d}</span>`).join("")}</div>
+      <div class="cal-grid" role="group" aria-labelledby="calMonth">${cal.cells.map(dayCell).join("")}</div>
+    </div>
+    <aside class="cal-agenda" aria-labelledby="agendaDay">
+      <div class="agenda-head" aria-live="polite">
+        <h3 id="agendaDay">${shortDate.format(ReleaseCalendar.parse(cal.day))}</h3>
+        <span>${count(lines.length)}</span>
+      </div>
+      <div class="agenda-jump">
+        <button type="button" data-move="previous" ${cal.previous ? "" : "disabled"}>${ja ? "← 前の予定日" : "← Previous date"}</button>
+        <button type="button" data-move="next" ${cal.next ? "" : "disabled"}>${ja ? "次の予定日 →" : "Next date →"}</button>
+      </div>
+      ${lines.map(entry).join("") || `<p class="agenda-empty">${ja ? "この日の公開予定はありません。" : "No releases scheduled for this day."}</p>`}
+    </aside>`;
+  function select(day, focus) {
+    if (!day) return;
+    ui.selected = day;
+    renderReleaseCalendar(scheduled, today, entry);
+    if (!focus) return;
+    const target = root.querySelector(focus);
+    if (target && !target.disabled) target.focus({ preventScroll: true });
+    else root.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+  }
+  document.getElementById("calPrev").onclick = () => select(cal.firstInMonth(-1));
+  document.getElementById("calNext").onclick = () => select(cal.firstInMonth(1));
+  document.getElementById("calToday").onclick = () => select(today);
+  root.onclick = e => {
+    const button = e.target.closest("button");
+    if (!button) return;
+    const { day, move } = button.dataset;
+    if (day) select(day, '[aria-pressed="true"]');
+    if (move) select(cal[move], `[data-move="${move}"]`);
+  };
+  root.onkeydown = e => {
+    const day = e.target.dataset.day;
+    if (!day || e.altKey || e.ctrlKey || e.metaKey) return;
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowDown: 7, ArrowUp: -7 }[e.key];
+    if (step === undefined) return;
+    e.preventDefault();
+    select(ReleaseCalendar.shiftDay(day, step), '[aria-pressed="true"]');
+  };
+  if (focusDay) root.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+}
+
 function renderUpcoming() {
   const ja = state.lang === "ja";
-  const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  const today = ReleaseCalendar.today();
   const index = new Map((noticeReport?.items || []).map(r => [noticeKey(r), r]));
   for (const r of state.allRecords) {
     const key = noticeKey(r);
@@ -564,7 +651,7 @@ function renderUpcoming() {
           ${countryBadge(r.source_country)}
         </div>
         <div class="row-main">
-          <h3 class="row-title"><a href="${safeHref(r.url)}" target="_blank" rel="noopener noreferrer">${esc(heading)} ↗</a></h3>
+          <h3 class="row-title"><a href="${safeHref(r.url)}" target="_blank" rel="noopener noreferrer">${esc(heading)}&nbsp;↗</a></h3>
           ${summary ? `<p class="notice-summary">${esc(summary)}</p>` : ""}
           <div class="row-foot">
             <span class="badge ${r.kind === "notice" ? "badge-ok" : "badge-warn"}">${kind}</span>
@@ -576,10 +663,23 @@ function renderUpcoming() {
   const section = (rows, label) => rows.length
     ? `<section><h2 class="sub-heading">${label}（${rows.length}）</h2>${rows.map(entry).join("")}</section>` : "";
   const list = document.getElementById("upcomingList");
-  list.innerHTML = section(scheduled, ja ? "公開予定" : "Upcoming releases") +
+  const calendar = upcomingView.mode === "calendar";
+  document.getElementById("calNavigation").hidden = !calendar;
+  const heading = document.getElementById("listHeading");
+  heading.classList.toggle("compact-only", calendar);
+  heading.textContent = ja ? "全" + scheduled.length + "件" : scheduled.length + " scheduled";
+  document.getElementById("releaseCalendar").hidden = !calendar;
+  document.getElementById("calPrev").setAttribute("aria-label", ja ? "前の月" : "Previous month");
+  document.getElementById("calNext").setAttribute("aria-label", ja ? "次の月" : "Next month");
+  document.querySelectorAll("#releaseViews button").forEach(b => {
+    b.setAttribute("aria-pressed", String(b.dataset.mode === upcomingView.mode));
+  });
+  if (calendar) renderReleaseCalendar(scheduled, today, entry);
+  else document.getElementById("releaseCalendar").replaceChildren();
+  list.innerHTML = (calendar ? "" : scheduled.map(entry).join("")) +
     section(other, ja ? "審査・日付未確定" : "Under review or undated") +
     section(late, ja ? "予定日経過・公開未確認" : "Past target date · opening unconfirmed");
-  if (!list.innerHTML) list.textContent = t().noMatches;
+  if (!calendar && !list.innerHTML) list.textContent = t().noMatches;
 
   const status = document.getElementById("noticeStatus");
   if (!noticeReport) {
@@ -1026,6 +1126,12 @@ function bindTabs() {
 
 function bindEvents() {
   bindTabs();
+  document.querySelectorAll("#releaseViews button").forEach(button => {
+    button.addEventListener("click", () => {
+      upcomingView.mode = button.dataset.mode;
+      renderUpcoming();
+    });
+  });
   document.getElementById("digSort").addEventListener("change", renderDigitization);
   document.getElementById("digScale").addEventListener("change", renderDigitization);
 

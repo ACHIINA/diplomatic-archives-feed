@@ -519,7 +519,7 @@ def export_dist(db_path: Path = DEFAULT_DB_PATH) -> None:
     if DIST_DIR.exists():
         shutil.rmtree(DIST_DIR)
     (DIST_DIR / "data").mkdir(parents=True, exist_ok=True)
-    for name in ("index.html", "style.css", "app.js", "digitization.json", "notices.json"):
+    for name in ("index.html", "style.css", "calendar.js", "app.js", "digitization.json", "notices.json"):
         shutil.copy2(STATIC_DIR / name, DIST_DIR / name)
 
     with closing_conn(db_path) as conn:
