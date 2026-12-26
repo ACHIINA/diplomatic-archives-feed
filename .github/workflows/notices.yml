@@ -15,15 +15,19 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      base: ${{ steps.previous.outputs.base }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Read the previous report
+        id: previous
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api "repos/$GITHUB_REPOSITORY/contents/notices.json?ref=notice-data" --jq .content | base64 --decode > notices.json
+          echo "base=$(git hash-object notices.json)" >> "$GITHUB_OUTPUT"
           python3 -c 'import json; assert json.load(open("notices.json"))["items"]'
       - name: Read notices and extract dates
         run: |
@@ -52,7 +56,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           endpoint="repos/$GITHUB_REPOSITORY/contents/notices.json"
-          sha=$(gh api "$endpoint?ref=notice-data" --jq .sha)
+          sha="${{ needs.collect.outputs.base }}"
+          test -n "$sha"
           if [ "$sha" = "$(git hash-object notices.json)" ]; then
             echo 'No change'
             exit 0

@@ -18,7 +18,7 @@ const I18N = {
     digMethod: "推計方法", digData: "集計データ（JSON）",
     digLoading: "館別データを読み込み中…", digError: "館別データを読み込めませんでした。", digRetry: "再試行",
     tabSources: "巡回状況",
-    upcomingNote: "公式予告・20年/30年ルールに基づく予定一覧です。期日到来だけで「公開済み」へは自動変更せず、公式目録で確認後に切り替えます。",
+    upcomingNote: "公式予告と年次公開の見込みを掲載しています。米国の通知書にある公開予定日は延長などで変更される場合があります。審査情報と予定日を過ぎた未確認分は件数に含みません。",
     copyFontes: "Fontes用JSONコピー",
     copiedFontes: "Scan Pending JSONをコピー済",
     digOnline: "全文オンライン",
@@ -27,7 +27,7 @@ const I18N = {
     digPlanned: "予定",
     syncBtn: "再巡回",
     syncing: "巡回中…",
-    staticSnapshotNote: "公開スナップショット閲覧モード（最新データ取得日時：{date}）",
+    staticSnapshotNote: "史料一覧の出力日時　{date}",
     all: "全て",
     US: "米国",
     GB: "英国",
@@ -124,7 +124,7 @@ const I18N = {
     digMethod: "Methodology", digData: "Source data (JSON)",
     digLoading: "Loading library data…", digError: "Could not load library data.", digRetry: "Retry",
     tabSources: "Sources",
-    upcomingNote: "Scheduled releases based on official PRA notifications and 20/30-year rules. Items are never marked 'opened' automatically when the date arrives.",
+    upcomingNote: "Official notices and annual estimates. U.S. release dates may change. Counts exclude undated items and unconfirmed past dates.",
     copyFontes: "Copy for Fontes",
     copiedFontes: "Copied Scan Pending JSON",
     digOnline: "Online full",
@@ -133,7 +133,7 @@ const I18N = {
     digPlanned: "Scheduled",
     syncBtn: "Refresh",
     syncing: "Syncing…",
-    staticSnapshotNote: "Public static snapshot mode (exported: {date})",
+    staticSnapshotNote: "Catalog exported on {date}",
     all: "All",
     US: "US",
     GB: "UK",
@@ -422,9 +422,7 @@ function renderSummaryAndSources() {
   const s = state.summary;
   const c = s.by_country || {};
   const releasedCount = state.allRecords.filter((r) => r.release_kind !== "公開予定").length;
-  const upcomingCount = state.allRecords.filter((r) => r.release_kind === "公開予定").length;
   document.getElementById("tabTotalCount").textContent = releasedCount;
-  document.getElementById("tabUpcomingCount").textContent = upcomingCount;
   document.getElementById("cnt-all").textContent = releasedCount;
   for (const code of ["US", "GB", "JP", "KR", "AU", "DE", "CH"]) {
     const el = document.getElementById(`cnt-${code}`);
@@ -495,40 +493,113 @@ function renderSummaryAndSources() {
   `).join("");
 }
 
-function renderUpcoming() {
-  const tr = t();
-  const list = document.getElementById("upcomingList");
-  const items = state.allRecords
-    .filter((r) => r.release_kind === "公開予定")
-    .sort((a, b) => String(a.event_date || "9999").localeCompare(String(b.event_date || "9999")));
-  if (items.length === 0) {
-    list.innerHTML = `<div class="list-empty">${esc(tr.noMatches)}</div>`;
-    return;
+const REPORT_URL = "https://raw.githubusercontent.com/ACHIINA/diplomatic-archives-feed/notice-data/notices.json";
+let noticeReport = null;
+let reportOffline = false;
+
+async function loadNoticeReport() {
+  const read = async (url) => {
+    const report = await fetchJson(url, { signal: AbortSignal.timeout(8000), referrerPolicy: "no-referrer" });
+    if (!report.sources || !Array.isArray(report.items) || !report.checked) throw Error("Invalid notice data");
+    return report;
+  };
+  try {
+    noticeReport = await read("./notices.json");
+    renderUpcoming();
+  } catch { /* The dated snapshot still contains the manually checked notices. */ }
+  if (location.protocol === "https:") {
+    try {
+      const live = await read(REPORT_URL);
+      if (!noticeReport || live.checked >= noticeReport.checked) noticeReport = live;
+      else reportOffline = true;
+    } catch {
+      reportOffline = true;
+    }
   }
-  list.innerHTML = items.map((r) => {
-    const about = displayAbout(r);
+  renderUpcoming();
+}
+
+function noticeKey(r) {
+  const match = /^nara-pra:.*-(\d{4}-\d{3})$/.exec(r.origin_id);
+  return match ? "pa:" + match[1] : r.origin_id;
+}
+
+function renderUpcoming() {
+  const ja = state.lang === "ja";
+  const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  const index = new Map((noticeReport?.items || []).map(r => [noticeKey(r), r]));
+  for (const r of state.allRecords) {
+    const key = noticeKey(r);
+    if (r.release_kind !== "公開予定") {
+      index.delete(key);
+      continue;
+    }
+    const live = index.get(key);
+    // Keep curated descriptions unless a newer notice changes the target or URL.
+    if (!live || (live.url === r.url && live.event_date === r.event_date)) {
+      index.set(key, { ...r, kind: r.source_country === "AU" ? "estimate" : "notice" });
+    }
+  }
+  const all = [...index.values()].sort((a, b) =>
+    (a.event_date || "9999").localeCompare(b.event_date || "9999") ||
+    a.origin_id.localeCompare(b.origin_id));
+  const scheduled = all.filter(r => r.event_date && r.event_date >= today);
+  const late = all.filter(r => r.event_date && r.event_date < today);
+  const other = all.filter(r => !r.event_date);
+  document.getElementById("tabUpcomingCount").textContent = scheduled.length;
+
+  function entry(r) {
+    const kind = r.kind === "estimate" ? (ja ? "年次見込み" : "Annual estimate")
+      : r.kind === "review" ? (ja ? "審査情報" : "Review")
+      : r.kind === "check" ? (ja ? "要確認" : "Check source")
+      : (ja ? "公式予告" : "Official notice");
+    const code = noticeKey(r);
+    const ref = code.startsWith("pa:") ? "NARA · PA " + code.slice(3) : "";
+    const heading = displayTitle(r).replace(/^【公開予定】/, "").replace(/[（(]PA \d{4}-\d{3}[）)]$/, "").trim();
+    const summary = displaySummary(r);
     return `
-      <article class="record-row" data-upcoming-id="${r.id}">
+      <article class="record-row" data-upcoming-id="${esc(code)}">
         <div class="row-date-col">
-          <span class="row-date">${fmtDate(r.event_date)}</span>
+          <span class="row-date">${fmtDate(r.event_date, ja ? "日付未確定" : "Undated")}</span>
           ${countryBadge(r.source_country)}
         </div>
         <div class="row-main">
-          <div class="title-line">
-            <h3 class="row-title">${esc(displayTitle(r))}</h3>
-            ${about ? `<span class="about-tag">${esc(about)}</span>` : ""}
-          </div>
-          <p class="row-orig">${esc(displaySummary(r))}</p>
+          <h3 class="row-title"><a href="${safeHref(r.url)}" target="_blank" rel="noopener noreferrer">${esc(heading)} ↗</a></h3>
+          ${summary ? `<p class="notice-summary">${esc(summary)}</p>` : ""}
           <div class="row-foot">
-            <span class="row-id">${esc(r.origin_id)}</span>
-            <span>${esc(displaySourceName(r))}</span>
-            ${digitalBadge(r)}
-            <a href="${safeHref(r.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${esc(tr.openSource)}</a>
+            <span class="badge ${r.kind === "notice" ? "badge-ok" : "badge-warn"}">${kind}</span>
+            <span>${esc(ref || displaySourceName(r) || "")}</span>
           </div>
         </div>
-      </article>
-    `;
-  }).join("");
+      </article>`;
+  }
+  const section = (rows, label) => rows.length
+    ? `<section><h2 class="sub-heading">${label}（${rows.length}）</h2>${rows.map(entry).join("")}</section>` : "";
+  const list = document.getElementById("upcomingList");
+  list.innerHTML = section(scheduled, ja ? "公開予定" : "Upcoming releases") +
+    section(other, ja ? "審査・日付未確定" : "Under review or undated") +
+    section(late, ja ? "予定日経過・公開未確認" : "Past target date · opening unconfirmed");
+  if (!list.innerHTML) list.textContent = t().noMatches;
+
+  const status = document.getElementById("noticeStatus");
+  if (!noticeReport) {
+    status.textContent = ja ? "巡回情報を取得できていません。" : "No monitoring report available.";
+    return;
+  }
+  const sources = Object.entries(noticeReport.sources);
+  const failed = sources.filter(([, s]) => s.status !== "ok").map(([key]) => t()[key]);
+  const stale = reportOffline || Date.parse(today) - Date.parse(noticeReport.checked) > 2 * 86400000;
+  const note = stale ? (ja ? "保存済みデータを表示" : "Showing saved data") : "";
+  const issue = failed.length ? (ja ? "取得失敗・一部未確認　" : "Failed or incomplete · ") + failed.join(" · ") : "";
+  const label = [ja ? "予告の巡回" : "Notice check", noticeReport.checked, issue, note].filter(Boolean).join("　");
+  status.innerHTML = `<summary>${esc(label)}</summary><ul>${sources.map(([key,s]) => {
+    const stateLabel = s.status === "ok" ? (ja ? "取得成功" : "Retrieved")
+      : s.status === "partial" ? (ja ? "一部未確認" : "Partial")
+      : (ja ? "取得失敗・前回分を保持" : "Unavailable · saved data retained");
+    const last = s.success ? (ja ? "最終成功 " : "Last success ") + s.success : "";
+    return `<li><a href="${safeHref(s.url)}" target="_blank" rel="noopener noreferrer">${esc(t()[key])} ↗</a>
+      ${stateLabel} ${esc(last)}</li>`;
+  }).join("")}</ul>`;
 }
 
 function filterRecords() {
@@ -1074,6 +1145,7 @@ function bindEvents() {
   bindEvents();
   applyI18nChrome();
   loadDigitization();
+  loadNoticeReport();
   await loadInitialData();
   rerenderAll();
 })();

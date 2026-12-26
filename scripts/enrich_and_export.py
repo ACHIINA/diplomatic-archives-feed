@@ -519,7 +519,7 @@ def export_dist(db_path: Path = DEFAULT_DB_PATH) -> None:
     if DIST_DIR.exists():
         shutil.rmtree(DIST_DIR)
     (DIST_DIR / "data").mkdir(parents=True, exist_ok=True)
-    for name in ("index.html", "style.css", "app.js", "digitization.json"):
+    for name in ("index.html", "style.css", "app.js", "digitization.json", "notices.json"):
         shutil.copy2(STATIC_DIR / name, DIST_DIR / name)
 
     with closing_conn(db_path) as conn:
@@ -583,7 +583,7 @@ def export_dist(db_path: Path = DEFAULT_DB_PATH) -> None:
         "  X-Frame-Options: DENY\n"
         "  Referrer-Policy: strict-origin-when-cross-origin\n"
         "  Permissions-Policy: camera=(), microphone=(), geolocation=()\n"
-        "  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'\n",
+        "  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com/ACHIINA/diplomatic-archives-feed/notice-data/notices.json; object-src 'none'; base-uri 'self'; frame-ancestors 'none'\n",
         encoding="utf-8",
     )
     print(f"Exported {len(records)} records and {len(sources)} sources to {DIST_DIR / 'data' / 'snapshot.json'}")

@@ -869,3 +869,17 @@ code {
   .dig-head h2 { font-size: 15px; }
   .source-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Dated release notices and committee decisions */
+#noticeStatus { color: var(--text-secondary); font-size: 12px; }
+#noticeStatus summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+#noticeStatus ul { display: flex; flex-wrap: wrap; gap: 6px 20px; list-style: none; padding: 0; }
+#noticeStatus a, #upcomingList a { color: var(--accent); text-underline-offset: 3px; }
+#upcomingList a { text-decoration-color: var(--border-strong); }
+#upcomingList a:hover { text-decoration-color: currentColor; }
+#upcomingList .record-row { cursor: auto; grid-template-columns: 100px minmax(0, 1fr); }
+#upcomingList .notice-summary { margin: 4px 0 0; color: var(--text-secondary); font-size: 12.5px; }
+#upcomingList .row-main { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  #upcomingList .record-row { grid-template-columns: 1fr; }
+}

@@ -77,7 +77,7 @@ def nara(page, old, today):
             continue
         number, subject = match.groups()
         # The most recent older notices were checked at the initial import.
-        if number < "2026-119":
+        if number < "2026-119" or number == "2026-123":  # 123 was due on 21 December 2026
             continue
         count += 1
         if count > 40:
