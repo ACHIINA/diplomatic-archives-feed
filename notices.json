@@ -1,10 +1,10 @@
 {
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "sources": {
     "US": {
       "url": "https://www.archives.gov/foia/pra-notifications",
       "status": "ok",
-      "success": "2026-12-31"
+      "success": "2027-01-01"
     },
     "JP": {
       "url": "https://www.mofa.go.jp/mofaj/public/suishiniinkai.html",
@@ -13,7 +13,7 @@
     "CH": {
       "url": "https://www.dodis.ch/de",
       "status": "ok",
-      "success": "2026-12-31"
+      "success": "2027-01-01"
     },
     "AU": {
       "url": "https://www.naa.gov.au/about-us/media/annual-cabinet-records",
@@ -22,17 +22,17 @@
     "GB": {
       "url": "https://www.nationalarchives.gov.uk/news/document-releases/",
       "status": "ok",
-      "success": "2026-12-31"
+      "success": "2027-01-01"
     },
     "DE": {
       "url": "https://www.ifz-muenchen.de/aapd",
       "status": "ok",
-      "success": "2026-12-31"
+      "success": "2027-01-01"
     },
     "KR": {
       "url": "https://diplomaticarchives.mofa.go.kr/new/board/notice.jsp",
       "status": "ok",
-      "success": "2026-12-31"
+      "success": "2027-01-01"
     }
   },
   "items": [
